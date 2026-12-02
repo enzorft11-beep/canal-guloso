@@ -18,6 +18,7 @@ from multiprocessing import Pool
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+import criacao
 from episodios import EPISODIOS, tempos
 
 W, H, FPS = 1080, 1920, 30
@@ -237,8 +238,6 @@ def gerar(ep):
     cenas = []
     for i, ((_, fala, tela), d, ini) in enumerate(zip(ep["cenas"], durs, inicios)):
         tam = 96 if i == 0 else 88
-        titulo = sprite_texto(tela.upper(), FONTE_TITULO, tam,
-                              titulo_cor, 5)
         partes = pedacos(fala)
         pesos = [len(p.split()) + 0.8 for p in partes]
         acum, leg = 0.0, []
@@ -246,8 +245,28 @@ def gerar(ep):
             leg.append((ini + d * acum / sum(pesos),
                         sprite_texto(p, FONTE_LEGENDA, 66, (255, 255, 255, 255), 7)))
             acum += w
+        # títulos em sequência (separados por "|") e marcos da animação
+        anim = ep.get("animacoes", {}).get(i)
+        textos = tela.split("|")
+        marco = 0.0  # fração da cena em que a animação "acontece"
+        if anim == "luz":
+            marco = next((li - ini) / d for li, (pt) in zip([x[0] for x in leg], partes)
+                         if pt.startswith("Aí"))
+            inicios_tit = [ini, ini + marco * d]
+        elif anim == "planeta":
+            # cada dia começa quando a legenda dele aparece
+            chaves = ["A luz", "O céu", "A terra", "O sol", "Peixes", "Os animais"]
+            marco = [next((li - ini) / d for li, pt in zip([x[0] for x in leg], partes)
+                          if pt.startswith(k)) for k in chaves] + [1.0]
+            inicios_tit = [ini] + [ini + m * d for m in marco[1:6]]
+        else:
+            inicios_tit = [ini + d * k / len(textos) for k in range(len(textos))]
+        titulos = [(ti, sprite_texto(tx.upper(), FONTE_TITULO, tam if len(textos) == 1 else 76,
+                                     titulo_cor, 5))
+                   for ti, tx in zip(inicios_tit, textos)]
         cenas.append({
-            "ini": ini, "dur": d, "titulo": titulo, "legendas": leg,
+            "anim": anim, "marco": marco, "titulos": titulos,
+            "ini": ini, "dur": d, "legendas": leg,
             "fundo": fundo(ep["paleta"], ep["n"] * 100 + i),
             "zoom_in": i % 2 == 0,
             "dx": (-1) ** i,
@@ -270,6 +289,12 @@ def gerar(ep):
 
     def quadro_fundo(c, t):
         p = np.clip((t - c["ini"]) / c["dur"], 0, 1)
+        if c["anim"] == "luz":
+            return criacao.render_luz(p, t, c["marco"])
+        if c["anim"] == "planeta":
+            m = c["marco"]  # 7 marcos: início de cada dia + fim da cena
+            estagio = float(np.interp(p, m, range(7), left=0.0, right=6.0))
+            return criacao.render_planeta(estagio, t)
         z = 1.0 + 0.10 * (ease(p) if c["zoom_in"] else 1 - ease(p))
         cw, ch = BW / z, BH / z
         cx = BW / 2 + c["dx"] * (BW - cw) / 2 * (p - 0.5)
@@ -305,12 +330,13 @@ def gerar(ep):
             d.ellipse((px - r, py - r, px + r, py + r), fill=luz + (a,))
 
         # título da cena, entra com fade e sobe levemente
-        a_tit = ease(min(1, local / 0.45))
-        tit = c["titulo"]
+        ini_tit, tit = [x for x in c["titulos"] if x[0] <= t + 1e-6][-1]
+        a_tit = ease(min(1, (t - ini_tit) / 0.45))
         if a_tit < 1:
             tit = tit.copy()
             tit.putalpha(tit.getchannel("A").point(lambda v: int(v * a_tit)))
-        quadro.alpha_composite(tit, (0, int(Y_TITULO - tit.height / 2 + 18 * (1 - a_tit))))
+        y_tit = 430 if c["anim"] == "planeta" else Y_TITULO
+        quadro.alpha_composite(tit, (0, int(y_tit - tit.height / 2 + 18 * (1 - a_tit))))
 
         # legenda atual
         atual = None

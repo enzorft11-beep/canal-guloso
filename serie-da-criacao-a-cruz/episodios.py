@@ -13,16 +13,20 @@ EPISODIOS = [
         "titulo": "Uma Pergunta",
         "ref": "Gênesis 1 a 3; Gênesis 5 e 6",
         "paleta": ("#1b2a1a", "#c9a94b"),  # verde jardim + dourado
+        # cenas com animação própria (índice da cena: nome) e duração mínima
+        "animacoes": {1: "luz", 2: "planeta"},
+        "dur_min": {1: 7.5, 2: 11.0},
         "cenas": [
             ("Fruta brilhando na árvore, câmera aproxima devagar. Sombra de serpente se mexe no galho.",
              "A humanidade perdeu o paraíso por causa de uma única pergunta.",
              "Paraíso perdido por 1 pergunta"),
-            ("Escuridão total sobre águas. De repente, um clarão de luz rasga o céu.",
+            ("Oceano escuro sob um céu preto, névoa pairando sobre as águas. Quando Deus fala, um ponto de luz explode no céu e ilumina o mar.",
              "No começo, a Bíblia diz que não havia nada. Só escuridão e água. Aí Deus falou. E a luz apareceu.",
-             "Haja luz"),
-            ("Montagem rápida: mares se separando, plantas brotando, estrelas acendendo, animais correndo.",
-             "Em 6 dias, céu, mar, plantas, estrelas e animais.",
-             "6 dias"),
+             "No princípio|Haja luz"),
+            ("Câmera se afasta e mostra o planeta se formando dia a dia: esfera escura que acende, atmosfera azul e nuvens, continentes surgindo e ficando verdes, sol, lua e estrelas, aves passando, e a câmera mergulha no planeta.",
+             "Em 6 dias, o mundo tomou forma. A luz. O céu. A terra e as plantas. O sol, a lua e as estrelas. Peixes e aves. Os animais.",
+             "|".join(["Dia 1: luz", "Dia 2: céu e águas", "Dia 3: terra e plantas",
+                       "Dia 4: sol, lua e estrelas", "Dia 5: peixes e aves", "Dia 6: animais"])),
             ("Mão de luz moldando um homem de barro. Um sopro dourado entra pelo nariz. Ele abre os olhos.",
              "No fim, Deus formou um homem do pó da terra e soprou vida nele. Adão. Depois, de uma costela dele, fez Eva.",
              "Do pó, a vida"),
@@ -446,5 +450,7 @@ def palavras(texto):
 def tempos(ep, total=DURACAO_TOTAL):
     """Duração de cada cena proporcional às palavras, com mínimo de 2,5 s."""
     pesos = [max(palavras(fala), 6) + 1.5 for _, fala, _ in ep["cenas"]]
-    soma = sum(pesos)
-    return [total * p / soma for p in pesos]
+    fixos = ep.get("dur_min", {})
+    livre = total - sum(fixos.values())
+    soma = sum(p for i, p in enumerate(pesos) if i not in fixos)
+    return [fixos[i] if i in fixos else livre * p / soma for i, p in enumerate(pesos)]

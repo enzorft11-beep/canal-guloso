@@ -38,6 +38,7 @@ O Instagram e o TikTok entregam um vídeo para mais gente quando as pessoas **as
 | `episodios.py` | A fonte de tudo. Mude um texto aqui. |
 | `gerar_videos.py` | Recria os vídeos: `python3 gerar_videos.py` (todos) ou `python3 gerar_videos.py 3` (só o 3). Precisa de Python 3, Pillow, NumPy e ffmpeg. |
 | `gerar_roteiros.py` | Recria o `ROTEIROS.md`. |
+| `criacao.py` | Animações da criação no Ep. 1: o oceano escuro onde a luz explode quando Deus fala, e o planeta se formando nos 6 dias (luz, céu, terra e plantas, sol/lua/estrelas, aves, mergulho no planeta). |
 
 **Sobre os vídeos:** estão no formato "história em legenda" (texto grande do momento + legenda da narração, fundo cinematográfico animado, barra de progresso, trilha épica). Dá para postar assim, porque muita gente assiste Reels sem som. Para a versão mais forte, use o vídeo como **guia de tempo**: grave a voz lendo o `ROTEIROS.md`, troque os fundos por imagens ou cenas de IA (coluna "o que aparece") e monte no CapCut por cima.
 

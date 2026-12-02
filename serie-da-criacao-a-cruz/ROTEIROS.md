@@ -5,7 +5,7 @@ Gerado a partir de `episodios.py`. Para mudar um texto, edite lá e rode `python
 ## Episódio 1: Uma Pergunta
 
 **Base bíblica:** Gênesis 1 a 3; Gênesis 5 e 6  
-**Duração:** 1min20s · 15 cenas · 216 palavras
+**Duração:** 1min20s · 15 cenas · 235 palavras
 
 **Gancho (0 a 2 s):** A humanidade perdeu o paraíso por causa de uma única pergunta.
 
@@ -13,7 +13,7 @@ Gerado a partir de `episodios.py`. Para mudar um texto, edite lá e rode `python
 
 A humanidade perdeu o paraíso por causa de uma única pergunta.  
 No começo, a Bíblia diz que não havia nada. Só escuridão e água. Aí Deus falou. E a luz apareceu.  
-Em 6 dias, céu, mar, plantas, estrelas e animais.  
+Em 6 dias, o mundo tomou forma. A luz. O céu. A terra e as plantas. O sol, a lua e as estrelas. Peixes e aves. Os animais.  
 No fim, Deus formou um homem do pó da terra e soprou vida nele. Adão. Depois, de uma costela dele, fez Eva.  
 Eles tinham um jardim inteiro. Comida, paz, e Deus andando com eles. Só existia 1 regra.  
 Uma árvore. Não comam dela.  
@@ -31,20 +31,20 @@ E tudo começou com uma pergunta.
 
 | # | tempo | o que aparece | fala | texto na tela |
 |---|---|---|---|---|
-| 1 | 0:00 a 0:04 | Fruta brilhando na árvore, câmera aproxima devagar. Sombra de serpente se mexe no galho. | A humanidade perdeu o paraíso por causa de uma única pergunta. | Paraíso perdido por 1 pergunta |
-| 2 | 0:04 a 0:11 | Escuridão total sobre águas. De repente, um clarão de luz rasga o céu. | No começo, a Bíblia diz que não havia nada. Só escuridão e água. Aí Deus falou. E a luz apareceu. | Haja luz |
-| 3 | 0:11 a 0:14 | Montagem rápida: mares se separando, plantas brotando, estrelas acendendo, animais correndo. | Em 6 dias, céu, mar, plantas, estrelas e animais. | 6 dias |
-| 4 | 0:14 a 0:22 | Mão de luz moldando um homem de barro. Um sopro dourado entra pelo nariz. Ele abre os olhos. | No fim, Deus formou um homem do pó da terra e soprou vida nele. Adão. Depois, de uma costela dele, fez Eva. | Do pó, a vida |
-| 5 | 0:22 a 0:28 | Jardim exuberante, rios, luz dourada. Adão e Eva de costas, caminhando em paz. | Eles tinham um jardim inteiro. Comida, paz, e Deus andando com eles. Só existia 1 regra. | Só 1 regra |
-| 6 | 0:28 a 0:31 | A árvore no centro do jardim. Luz fria sobre ela. | Uma árvore. Não comam dela. | Não comam |
-| 7 | 0:31 a 0:38 | Serpente desliza pelo galho até a altura do rosto de Eva. Close no olho da serpente. | Até que uma serpente chegou perto de Eva e fez a pergunta mais perigosa da história: É assim que Deus disse? | "É assim que Deus disse?" |
-| 8 | 0:38 a 0:41 | Close no rosto de Eva, em dúvida. Reflexo da fruta nos olhos dela. | Ela não mandou desobedecer. Só plantou a dúvida. | Só plantou a dúvida |
-| 9 | 0:41 a 0:45 | Mão de Eva pega a fruta. Corte para Adão recebendo e mordendo. | Eva olhou. Achou bonito. Comeu. Deu para Adão. Ele comeu também. | Comeram |
-| 10 | 0:45 a 0:52 | A luz do jardim fica cinza. Os dois se escondem atrás das árvores, envergonhados. | Na hora, sentiram vergonha pela primeira vez. E se esconderam de Deus. E Deus chamou: Onde você está? | "Onde você está?" |
-| 11 | 0:52 a 0:57 | Portão do jardim se fechando. Querubins e uma espada de fogo girando na entrada. | Eles foram expulsos. Querubins e uma espada de fogo fecharam o caminho de volta. | Expulsos |
-| 12 | 0:57 a 1:04 | Pé humano sobre a cabeça de uma serpente, em silhueta contra a luz. | Mas antes, Deus fez uma promessa estranha: um descendente da mulher ia esmagar a cabeça da serpente. Quem? Guarda isso. | Guarda essa promessa |
-| 13 | 1:04 a 1:10 | Céu escurecendo sobre cidades antigas. Nuvens pesadas se formando. | 10 gerações depois, o mundo ficou tão ruim que Deus se arrependeu de ter feito o homem. | 10 gerações depois |
-| 14 | 1:10 a 1:17 | Silhueta de um homem martelando uma tábua gigante. Trovão ao fundo. | Parte 2: o homem que construiu um barco gigante para uma chuva que o mundo nunca tinha visto. | Parte 2 amanhã |
+| 1 | 0:00 a 0:03 | Fruta brilhando na árvore, câmera aproxima devagar. Sombra de serpente se mexe no galho. | A humanidade perdeu o paraíso por causa de uma única pergunta. | Paraíso perdido por 1 pergunta |
+| 2 | 0:03 a 0:11 | Oceano escuro sob um céu preto, névoa pairando sobre as águas. Quando Deus fala, um ponto de luz explode no céu e ilumina o mar. | No começo, a Bíblia diz que não havia nada. Só escuridão e água. Aí Deus falou. E a luz apareceu. | No princípio/Haja luz |
+| 3 | 0:11 a 0:22 | Câmera se afasta e mostra o planeta se formando dia a dia: esfera escura que acende, atmosfera azul e nuvens, continentes surgindo e ficando verdes, sol, lua e estrelas, aves passando, e a câmera mergulha no planeta. | Em 6 dias, o mundo tomou forma. A luz. O céu. A terra e as plantas. O sol, a lua e as estrelas. Peixes e aves. Os animais. | Dia 1: luz/Dia 2: céu e águas/Dia 3: terra e plantas/Dia 4: sol, lua e estrelas/Dia 5: peixes e aves/Dia 6: animais |
+| 4 | 0:22 a 0:29 | Mão de luz moldando um homem de barro. Um sopro dourado entra pelo nariz. Ele abre os olhos. | No fim, Deus formou um homem do pó da terra e soprou vida nele. Adão. Depois, de uma costela dele, fez Eva. | Do pó, a vida |
+| 5 | 0:29 a 0:34 | Jardim exuberante, rios, luz dourada. Adão e Eva de costas, caminhando em paz. | Eles tinham um jardim inteiro. Comida, paz, e Deus andando com eles. Só existia 1 regra. | Só 1 regra |
+| 6 | 0:34 a 0:36 | A árvore no centro do jardim. Luz fria sobre ela. | Uma árvore. Não comam dela. | Não comam |
+| 7 | 0:36 a 0:43 | Serpente desliza pelo galho até a altura do rosto de Eva. Close no olho da serpente. | Até que uma serpente chegou perto de Eva e fez a pergunta mais perigosa da história: É assim que Deus disse? | "É assim que Deus disse?" |
+| 8 | 0:43 a 0:46 | Close no rosto de Eva, em dúvida. Reflexo da fruta nos olhos dela. | Ela não mandou desobedecer. Só plantou a dúvida. | Só plantou a dúvida |
+| 9 | 0:46 a 0:49 | Mão de Eva pega a fruta. Corte para Adão recebendo e mordendo. | Eva olhou. Achou bonito. Comeu. Deu para Adão. Ele comeu também. | Comeram |
+| 10 | 0:49 a 0:55 | A luz do jardim fica cinza. Os dois se escondem atrás das árvores, envergonhados. | Na hora, sentiram vergonha pela primeira vez. E se esconderam de Deus. E Deus chamou: Onde você está? | "Onde você está?" |
+| 11 | 0:55 a 1:00 | Portão do jardim se fechando. Querubins e uma espada de fogo girando na entrada. | Eles foram expulsos. Querubins e uma espada de fogo fecharam o caminho de volta. | Expulsos |
+| 12 | 1:00 a 1:06 | Pé humano sobre a cabeça de uma serpente, em silhueta contra a luz. | Mas antes, Deus fez uma promessa estranha: um descendente da mulher ia esmagar a cabeça da serpente. Quem? Guarda isso. | Guarda essa promessa |
+| 13 | 1:06 a 1:11 | Céu escurecendo sobre cidades antigas. Nuvens pesadas se formando. | 10 gerações depois, o mundo ficou tão ruim que Deus se arrependeu de ter feito o homem. | 10 gerações depois |
+| 14 | 1:11 a 1:17 | Silhueta de um homem martelando uma tábua gigante. Trovão ao fundo. | Parte 2: o homem que construiu um barco gigante para uma chuva que o mundo nunca tinha visto. | Parte 2 amanhã |
 | 15 | 1:17 a 1:20 | Volta para a fruta brilhando na árvore, igual ao começo. | E tudo começou com uma pergunta. | 1 pergunta |
 
 ### Legenda do post
