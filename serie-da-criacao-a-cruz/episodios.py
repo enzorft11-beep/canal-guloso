@@ -598,6 +598,7 @@ ESPECIAIS = [
         "voz": None,  # ao gravar a voz, salve em vozes/parte3.mp3 e troque por "vozes/parte3.mp3"
         "titulo": "Caim e Abel",
         "ref": "Gênesis 4",
+        "y_legenda": 1130,  # legenda da fala 50 px acima do padrão, para ficar dentro da zona segura
         "paleta": ("#1c1214", "#e0b85c"),
         "cenas": [
             ("Campo de trigo ao entardecer. Dois irmãos lado a lado. Abel some numa luz, Caim fica sozinho olhando o chão.",

@@ -14,7 +14,7 @@ render(i, p, t) vem de animacao2d.render(..., ep="parte3").
 """
 import math
 
-from animacao2d import (MOODS, RS, VH, VW, Tela, arvore, bicho, ceu_e_colinas, chao, ease, mix,
+from animacao2d import (MOODS, PELE_ADAO, RS, VH, VW, Tela, arvore, bicho, ceu_e_colinas, chao, ease, mix,
                         pessoa, seg)
 
 # ------------------------------------------------------------------ cores e personagens
@@ -25,8 +25,9 @@ MOODS["noite"] = dict(ceu=["#141A2B", "#1B2338", "#242E48", "#2F3B5A"], sol="#8D
                       col1="#161C2C", col2="#10151F", chao="#0F131C", chao2="#0B0F16",
                       tronco="#14141C", folha="#1B2230")
 
-CAIM = dict(quem="caim", veste="pele", roupa="#8E3B2E", cabelo="#1E1410", pele="#B97A4B")
-ABEL = dict(quem="abel", veste="pele", roupa="#EADFC6", cabelo="#6A4328", pele="#D09468")
+# irmãos: mesmo tom de pele do pai (Adão). A diferença é só roupa e cabelo, nunca a cor da pele.
+CAIM = dict(quem="caim", veste="pele", roupa="#8E3B2E", cabelo="#1E1410", pele=PELE_ADAO)
+ABEL = dict(quem="abel", veste="pele", roupa="#EADFC6", cabelo="#6A4328", pele=PELE_ADAO)
 OURO = "#E0B85C"
 SIL = "#12070B"
 
@@ -291,7 +292,7 @@ def cena_6(p, t):   # a luz se apaga; Caim abraça Abel pelo ombro e os dois ent
     pessoa(c, x + 18 * s, y + 3, s * 0.86, t=t, costas=costas, expr="calma", olhar=(-1, 0),
            bracos=(10, 12), caminhar=t * 3.4 * anda + 1.0, fase=1.0, **ABEL)
     # mão de Caim no ombro de Abel
-    c.circ(x - 14 * s, y - 120 * s, 6 * s, mix("#B97A4B", "#000000", 0.1))
+    c.circ(x - 14 * s, y - 120 * s, 6 * s, mix(PELE_ADAO, "#000000", 0.1))
     campo(c, t, 628, 660, linhas=1, escuro=0.3)
     return c.saida()
 

@@ -402,7 +402,7 @@ def gerar(ep):
             ini, spr = atual
             pop = min(1, (t - ini) / 0.12)
             dy = int(10 * (1 - pop))
-            quadro.alpha_composite(spr, (0, Y_LEGENDA + dy))
+            quadro.alpha_composite(spr, (0, ep.get("y_legenda", Y_LEGENDA) + dy))
 
         # selo, referência e barra de progresso
         quadro.alpha_composite(selo, (0, 228))
