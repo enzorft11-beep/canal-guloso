@@ -20,3 +20,4 @@ bin-release/
 # Python e temporários
 __pycache__/
 serie-da-criacao-a-cruz/videos/*.wav
+serie-da-criacao-a-cruz/pacotes/
