@@ -356,6 +356,13 @@ def pessoa(c, x, y, s, quem, t=0.0, caminhar=0.0, bracos=(8, 8), expr="calma", o
                 px = cx + (k - 2) * 11 * s
                 c.poly([(px - 7 * s, sh_y + 14 * s), (px + 7 * s, sh_y + 14 * s), (px, sh_y + 40 * s)], FOLHA2 if k % 2 else FOLHA)
 
+    # mechas de Eva caindo na frente dos ombros (ficam sempre visíveis, mesmo com túnica)
+    if not adao and not costas:
+        bal = math.sin(t * 2.0 + fase - 0.6) * 3 * s
+        for sg in (-1, 1):
+            c.poly([(cx + sg * 17 * s, cabeca_y + 6 * s), (cx + sg * 27 * s, cabeca_y + 8 * s),
+                    (cx + sg * 30 * s + bal, sh_y + 52 * s), (cx + sg * 22 * s + bal, sh_y + 60 * s),
+                    (cx + sg * 15 * s + bal, sh_y + 50 * s)], cab)
     # cabeça
     r = 22 * s
     c.circ(cx, cabeca_y, r, pele)
