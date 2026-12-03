@@ -595,7 +595,7 @@ ESPECIAIS = [
         "arquivo": "parte3_caim_e_abel",
         "estilo": "2d",
         "selo": "PARTE 3",
-        "voz": None,  # ao gravar a voz, salve em vozes/parte3.mp3 e troque por "vozes/parte3.mp3"
+        "voz": "vozes/parte3.mp3",  # narração Felix (Speechma); cenas seguem a voz
         "titulo": "Caim e Abel",
         "ref": "Gênesis 4",
         "y_legenda": 1130,  # legenda da fala 50 px acima do padrão, para ficar dentro da zona segura
