@@ -529,6 +529,7 @@ ESPECIAIS = [
         "id": "parte2",
         "n": 12,
         "arquivo": "parte2_adao_e_eva",
+        "estilo": "2d",
         "selo": "PARTE 2",
         "voz": None,  # ao gravar a voz, salve em vozes/parte2.mp3 e troque por "vozes/parte2.mp3"
         "titulo": "Adão e Eva",

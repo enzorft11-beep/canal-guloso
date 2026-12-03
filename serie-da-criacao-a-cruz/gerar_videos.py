@@ -18,6 +18,7 @@ from multiprocessing import Pool
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+import animacao2d
 import criacao
 import voz
 from episodios import EPISODIOS, ESPECIAIS, tempos
@@ -310,7 +311,8 @@ def gerar(ep):
         cenas.append({
             "anim": anim, "marco": marco, "titulos": titulos,
             "ini": ini, "dur": d, "legendas": leg,
-            "fundo": fundo(ep["paleta"], ep["n"] * 100 + i),
+            "i": i, "estilo2d": ep.get("estilo") == "2d",
+            "fundo": None if ep.get("estilo") == "2d" else fundo(ep["paleta"], ep["n"] * 100 + i),
             "zoom_in": i % 2 == 0,
             "dx": (-1) ** i,
         })
@@ -332,6 +334,8 @@ def gerar(ep):
 
     def quadro_fundo(c, t):
         p = np.clip((t - c["ini"]) / c["dur"], 0, 1)
+        if c["estilo2d"]:
+            return animacao2d.render(c["i"], float(p), t)
         if isinstance(c["anim"], tuple):
             a = c["anim"]
             if a[0] == "luz":
@@ -386,7 +390,7 @@ def gerar(ep):
             tit = tit.copy()
             tit.putalpha(tit.getchannel("A").point(lambda v: int(v * a_tit)))
         no_planeta = c["anim"] == "planeta" or (isinstance(c["anim"], tuple) and c["anim"][0] == "planeta")
-        y_tit = 455 if no_planeta else Y_TITULO
+        y_tit = 455 if (no_planeta or c["estilo2d"]) else Y_TITULO
         quadro.alpha_composite(tit, (0, int(y_tit - tit.height / 2 + 18 * (1 - a_tit))))
 
         # legenda atual
