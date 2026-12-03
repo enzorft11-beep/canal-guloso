@@ -927,3 +927,118 @@ Qual dia da criação você acha mais impressionante? Comenta o número.
 ```
 
 ---
+
+## Episódio 12: Adão e Eva
+
+### 1. Narração (texto para a voz)
+
+```
+Deus deu tudo ao homem. Só pediu 1 coisa. E é aí que tudo muda.
+Adão foi formado do pó da terra. Deus soprou vida nele e o colocou num jardim, o Éden.
+Rios, frutas, animais. Ele deu nome a cada um. Mas nenhum era como ele.
+Então Deus fez Adão dormir, tirou uma costela e formou Eva. Adão disse: esta, sim, é osso dos meus ossos.
+Eles andavam com Deus no jardim, na brisa da tarde. Sem medo e sem vergonha.
+Podiam comer de tudo. Menos de uma árvore. Deus avisou: no dia em que comerem, vão morrer.
+Até que a serpente chegou e fez a pergunta mais perigosa da história: é assim que Deus disse?
+Ela não mandou desobedecer. Só plantou a dúvida: vocês não vão morrer. Vão ser como Deus.
+Eva olhou. Achou bonito. Comeu. Deu para Adão, que estava ali. E ele comeu também.
+Na hora, sentiram vergonha. Se esconderam de Deus. E Deus chamou: onde você está?
+Adão culpou Eva. Eva culpou a serpente. Ninguém assumiu.
+Mas Deus fez uma promessa: um descendente da mulher vai esmagar a cabeça da serpente. Guarda isso.
+E Deus mesmo fez roupas de pele para cobrir os dois. Mas eles foram expulsos. Querubins e uma espada de fogo guardaram o caminho.
+Parte 3: dois irmãos. E um deles não volta para casa.
+E tudo começou com uma pergunta.
+```
+
+### 2. Cena por cena
+
+```
+CENA 1 (0:00 a 0:05)
+Imagem: Fruta brilhando na árvore, câmera aproxima devagar. Sombra de serpente no galho.
+Fala: Deus deu tudo ao homem. Só pediu 1 coisa. E é aí que tudo muda.
+Texto na tela: Só 1 coisa
+
+CENA 2 (0:05 a 0:11)
+Imagem: Mão de luz moldando um homem de barro. Um sopro dourado entra pelo nariz. Ele abre os olhos num jardim.
+Fala: Adão foi formado do pó da terra. Deus soprou vida nele e o colocou num jardim, o Éden.
+Texto na tela: O jardim do Éden
+
+CENA 3 (0:11 a 0:16)
+Imagem: Rios, frutas e animais. Adão estende a mão e os animais passam, um a um.
+Fala: Rios, frutas, animais. Ele deu nome a cada um. Mas nenhum era como ele.
+Texto na tela: Nenhum era como ele
+
+CENA 4 (0:16 a 0:23)
+Imagem: Adão dormindo sob a luz. Uma luz dourada forma Eva ao lado dele. Ele acorda e sorri.
+Fala: Então Deus fez Adão dormir, tirou uma costela e formou Eva. Adão disse: esta, sim, é osso dos meus ossos.
+Texto na tela: Eva
+
+CENA 5 (0:23 a 0:28)
+Imagem: Os dois de costas, caminhando no jardim ao pôr do sol. Uma brisa move as folhas.
+Fala: Eles andavam com Deus no jardim, na brisa da tarde. Sem medo e sem vergonha.
+Texto na tela: Sem medo e sem vergonha
+
+CENA 6 (0:28 a 0:34)
+Imagem: A árvore no centro do jardim, com luz fria sobre ela. Frutos brilham.
+Fala: Podiam comer de tudo. Menos de uma árvore. Deus avisou: no dia em que comerem, vão morrer.
+Texto na tela: Só 1 regra
+
+CENA 7 (0:34 a 0:40)
+Imagem: Serpente desliza pelo galho até o rosto de Eva. Close no olho da serpente.
+Fala: Até que a serpente chegou e fez a pergunta mais perigosa da história: é assim que Deus disse?
+Texto na tela: "É assim que Deus disse?"
+
+CENA 8 (0:40 a 0:46)
+Imagem: Close no rosto de Eva, em dúvida. Reflexo da fruta nos olhos dela.
+Fala: Ela não mandou desobedecer. Só plantou a dúvida: vocês não vão morrer. Vão ser como Deus.
+Texto na tela: Só plantou a dúvida
+
+CENA 9 (0:46 a 0:51)
+Imagem: Mão de Eva pega a fruta. Corte para Adão recebendo e mordendo.
+Fala: Eva olhou. Achou bonito. Comeu. Deu para Adão, que estava ali. E ele comeu também.
+Texto na tela: Comeram
+
+CENA 10 (0:51 a 0:56)
+Imagem: A luz do jardim fica cinza. Os dois se escondem atrás das árvores, envergonhados.
+Fala: Na hora, sentiram vergonha. Se esconderam de Deus. E Deus chamou: onde você está?
+Texto na tela: "Onde você está?"
+
+CENA 11 (0:56 a 0:59)
+Imagem: Adão aponta para Eva, Eva aponta para a serpente. Sombras longas no chão.
+Fala: Adão culpou Eva. Eva culpou a serpente. Ninguém assumiu.
+Texto na tela: Ninguém assumiu
+
+CENA 12 (0:59 a 1:05)
+Imagem: Pé humano sobre a cabeça de uma serpente, em silhueta contra a luz.
+Fala: Mas Deus fez uma promessa: um descendente da mulher vai esmagar a cabeça da serpente. Guarda isso.
+Texto na tela: Guarda essa promessa
+
+CENA 13 (1:05 a 1:13)
+Imagem: Deus veste os dois com roupas de pele. O portão do jardim se fecha. Querubins e espada de fogo.
+Fala: E Deus mesmo fez roupas de pele para cobrir os dois. Mas eles foram expulsos. Querubins e uma espada de fogo guardaram o caminho.
+Texto na tela: Expulsos do Éden
+
+CENA 14 (1:13 a 1:17)
+Imagem: Dois irmãos no campo. Um altar de pedras. Um deles olha para trás, em silêncio.
+Fala: Parte 3: dois irmãos. E um deles não volta para casa.
+Texto na tela: Parte 3 em breve
+
+CENA 15 (1:17 a 1:20)
+Imagem: Volta para a fruta brilhando na árvore, igual ao começo.
+Fala: E tudo começou com uma pergunta.
+Texto na tela: 1 pergunta
+```
+
+### 3. Legenda do post
+
+```
+Deus deu tudo ao homem. Só pediu 1 coisa. E tudo começou com uma pergunta.
+
+Da Criação à Cruz | Parte 2: Adão e Eva
+
+Você já tinha reparado que a serpente não mandou desobedecer, só perguntou? Comenta aqui.
+
+#biblia #adaoeeva #genesis #historiasdabiblia #fe
+```
+
+---

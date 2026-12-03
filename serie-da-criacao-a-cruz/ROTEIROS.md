@@ -475,3 +475,62 @@ Qual dia da criação você acha mais impressionante? Comenta o número.
 ```
 
 ---
+
+## Episódio 12: Adão e Eva
+
+**Base bíblica:** Gênesis 2 e 3  
+**Duração:** 1min20s · 15 cenas · 229 palavras
+
+**Gancho (0 a 2 s):** Deus deu tudo ao homem. Só pediu 1 coisa. E é aí que tudo muda.
+
+### Roteiro falado (para gravar a voz)
+
+Deus deu tudo ao homem. Só pediu 1 coisa. E é aí que tudo muda.  
+Adão foi formado do pó da terra. Deus soprou vida nele e o colocou num jardim, o Éden.  
+Rios, frutas, animais. Ele deu nome a cada um. Mas nenhum era como ele.  
+Então Deus fez Adão dormir, tirou uma costela e formou Eva. Adão disse: esta, sim, é osso dos meus ossos.  
+Eles andavam com Deus no jardim, na brisa da tarde. Sem medo e sem vergonha.  
+Podiam comer de tudo. Menos de uma árvore. Deus avisou: no dia em que comerem, vão morrer.  
+Até que a serpente chegou e fez a pergunta mais perigosa da história: é assim que Deus disse?  
+Ela não mandou desobedecer. Só plantou a dúvida: vocês não vão morrer. Vão ser como Deus.  
+Eva olhou. Achou bonito. Comeu. Deu para Adão, que estava ali. E ele comeu também.  
+Na hora, sentiram vergonha. Se esconderam de Deus. E Deus chamou: onde você está?  
+Adão culpou Eva. Eva culpou a serpente. Ninguém assumiu.  
+Mas Deus fez uma promessa: um descendente da mulher vai esmagar a cabeça da serpente. Guarda isso.  
+E Deus mesmo fez roupas de pele para cobrir os dois. Mas eles foram expulsos. Querubins e uma espada de fogo guardaram o caminho.  
+Parte 3: dois irmãos. E um deles não volta para casa.  
+E tudo começou com uma pergunta.  
+
+### Tabela de cenas
+
+| # | tempo | o que aparece | fala | texto na tela |
+|---|---|---|---|---|
+| 1 | 0:00 a 0:05 | Fruta brilhando na árvore, câmera aproxima devagar. Sombra de serpente no galho. | Deus deu tudo ao homem. Só pediu 1 coisa. E é aí que tudo muda. | Só 1 coisa |
+| 2 | 0:05 a 0:11 | Mão de luz moldando um homem de barro. Um sopro dourado entra pelo nariz. Ele abre os olhos num jardim. | Adão foi formado do pó da terra. Deus soprou vida nele e o colocou num jardim, o Éden. | O jardim do Éden |
+| 3 | 0:11 a 0:16 | Rios, frutas e animais. Adão estende a mão e os animais passam, um a um. | Rios, frutas, animais. Ele deu nome a cada um. Mas nenhum era como ele. | Nenhum era como ele |
+| 4 | 0:16 a 0:23 | Adão dormindo sob a luz. Uma luz dourada forma Eva ao lado dele. Ele acorda e sorri. | Então Deus fez Adão dormir, tirou uma costela e formou Eva. Adão disse: esta, sim, é osso dos meus ossos. | Eva |
+| 5 | 0:23 a 0:28 | Os dois de costas, caminhando no jardim ao pôr do sol. Uma brisa move as folhas. | Eles andavam com Deus no jardim, na brisa da tarde. Sem medo e sem vergonha. | Sem medo e sem vergonha |
+| 6 | 0:28 a 0:34 | A árvore no centro do jardim, com luz fria sobre ela. Frutos brilham. | Podiam comer de tudo. Menos de uma árvore. Deus avisou: no dia em que comerem, vão morrer. | Só 1 regra |
+| 7 | 0:34 a 0:40 | Serpente desliza pelo galho até o rosto de Eva. Close no olho da serpente. | Até que a serpente chegou e fez a pergunta mais perigosa da história: é assim que Deus disse? | "É assim que Deus disse?" |
+| 8 | 0:40 a 0:46 | Close no rosto de Eva, em dúvida. Reflexo da fruta nos olhos dela. | Ela não mandou desobedecer. Só plantou a dúvida: vocês não vão morrer. Vão ser como Deus. | Só plantou a dúvida |
+| 9 | 0:46 a 0:51 | Mão de Eva pega a fruta. Corte para Adão recebendo e mordendo. | Eva olhou. Achou bonito. Comeu. Deu para Adão, que estava ali. E ele comeu também. | Comeram |
+| 10 | 0:51 a 0:56 | A luz do jardim fica cinza. Os dois se escondem atrás das árvores, envergonhados. | Na hora, sentiram vergonha. Se esconderam de Deus. E Deus chamou: onde você está? | "Onde você está?" |
+| 11 | 0:56 a 0:59 | Adão aponta para Eva, Eva aponta para a serpente. Sombras longas no chão. | Adão culpou Eva. Eva culpou a serpente. Ninguém assumiu. | Ninguém assumiu |
+| 12 | 0:59 a 1:05 | Pé humano sobre a cabeça de uma serpente, em silhueta contra a luz. | Mas Deus fez uma promessa: um descendente da mulher vai esmagar a cabeça da serpente. Guarda isso. | Guarda essa promessa |
+| 13 | 1:05 a 1:13 | Deus veste os dois com roupas de pele. O portão do jardim se fecha. Querubins e espada de fogo. | E Deus mesmo fez roupas de pele para cobrir os dois. Mas eles foram expulsos. Querubins e uma espada de fogo guardaram o caminho. | Expulsos do Éden |
+| 14 | 1:13 a 1:17 | Dois irmãos no campo. Um altar de pedras. Um deles olha para trás, em silêncio. | Parte 3: dois irmãos. E um deles não volta para casa. | Parte 3 em breve |
+| 15 | 1:17 a 1:20 | Volta para a fruta brilhando na árvore, igual ao começo. | E tudo começou com uma pergunta. | 1 pergunta |
+
+### Legenda do post
+
+```
+Deus deu tudo ao homem. Só pediu 1 coisa. E tudo começou com uma pergunta.
+
+Da Criação à Cruz | Parte 2: Adão e Eva
+
+Você já tinha reparado que a serpente não mandou desobedecer, só perguntou? Comenta aqui.
+
+#biblia #adaoeeva #genesis #historiasdabiblia #fe
+```
+
+---
