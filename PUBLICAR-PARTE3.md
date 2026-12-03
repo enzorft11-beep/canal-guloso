@@ -1,20 +1,16 @@
 # Pacote: Parte 3 "Caim e Abel" (Gênesis 4)
 
 Arquivos (pasta `serie-da-criacao-a-cruz/`):
-- `videos/parte3_caim_e_abel.mp4` (1080x1920, legendas e trilha). **A versão final precisa da sua voz**, veja o passo 1.
+- `videos/parte3_caim_e_abel.mp4` (1080x1920, 1min32s, legendas, trilha e narração Felix).
 - `capas/capa_parte3_caim_e_abel.png`
 - Texto da voz: `VOZ-PARTE3.md` (na raiz). Roteiro, câmera, cor e conferência bíblica: `ROTEIRO-PARTE3.md`.
-
-## Passo 1: a voz (obrigatório antes de postar)
-1. Abra `VOZ-PARTE3.md`, gere a narração no Speechma com a voz Felix, a mesma das Partes 1 e 2.
-2. Me mande o mp3. Eu ligo a voz ao vídeo (cenas e legendas ficam sincronizadas com a fala) e gero a versão final.
-Sem a voz o vídeo até funciona (muita gente assiste sem som), mas a série inteira tem voz.
 
 ## Configuração do post
 - Tipo: Reel, aparecer no feed ligado
 - Rótulo "Criado com IA": ligado (a voz é de IA)
 - Áudio: original, não trocar a música
-- Horário sugerido: **sexta-feira 04/12 às 10h (Brasília)**. Quinta e sexta às 10h têm os maiores valores nos dados do Metricool da conta. A Parte 2 sai hoje às 18h, então a Parte 3 fica a 16 horas de distância, dentro do "1 a 2 partes por dia, sem postar todas juntas".
+- Horário: **HOJE, quinta-feira 03/12, às 22h (Brasília)**. Instagram, TikTok e YouTube Shorts já estão agendados no Metricool (ids 452994625, 452994886 e 452994956). Kwai é manual.
+- A Parte 2 sai hoje às 18h, então a Parte 3 fica 4 horas depois. Se quiser espaçar mais, mude o horário no planner do Metricool.
 
 ## Legenda (cole exatamente)
 ```

@@ -1,7 +1,7 @@
 # Postar no Kwai: Parte 3, Caim e Abel
 
-Horário sugerido: sexta-feira 04/12/2026, às 10h (Brasília), junto com Instagram, TikTok e YouTube.
-Importante: só poste depois de gerar a voz (`VOZ-PARTE3.md`) e eu entregar a versão final do vídeo com ela.
+Horário: HOJE, quinta-feira 03/12/2026, às 22h (Brasília), junto com Instagram, TikTok e YouTube.
+O vídeo já tem a narração Felix.
 
 Arquivos:
 - Vídeo: serie-da-criacao-a-cruz/videos/parte3_caim_e_abel.mp4
@@ -26,5 +26,5 @@ Passo a passo:
 2. Não troque a música: o vídeo já tem a narração.
 3. Capa: se o app não deixar subir o PNG, escolha o quadro do título "Só 1 voltou" no começo do vídeo.
 4. Cole a legenda e ligue o rótulo de conteúdo feito com IA, se aparecer.
-5. Publique às 10h e fixe o primeiro comentário.
+5. Publique às 22h e fixe o primeiro comentário.
 6. Fique 30 minutos respondendo comentários.
