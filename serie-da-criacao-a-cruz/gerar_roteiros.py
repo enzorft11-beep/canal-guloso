@@ -34,3 +34,32 @@ for ep in EPISODIOS + ESPECIAIS:
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ROTEIROS.md"), "w") as f:
     f.write("\n".join(linhas))
 print("ROTEIROS.md gerado")
+
+# ---------------------------------------------------------------------------
+# Versão "copia e cola": cada bloco é texto puro dentro de uma caixa de código,
+# que no GitHub e no app do Claude ganha um botão de copiar.
+copiar = ["# Roteiros para copiar e colar", "",
+          "Cada caixa abaixo é texto puro. Toque/clique no botão de copiar da caixa "
+          "(ou selecione tudo dentro dela) e cole onde quiser.", ""]
+
+for ep in EPISODIOS + ESPECIAIS:
+    durs = tempos(ep)
+    cab = f"Episódio {ep['n']}: {ep['titulo']}" if ep["n"] else f"Especial: {ep['titulo']}"
+    copiar += [f"## {cab}", "", "### 1. Narração (texto para a voz)", "", "```"]
+    copiar += [fala for _, fala, _ in ep["cenas"]]
+    copiar += ["```", "", "### 2. Cena por cena", "", "```"]
+    t = 0.0
+    for i, ((visual, fala, tela), d) in enumerate(zip(ep["cenas"], durs), 1):
+        ini, fim = t, t + d
+        copiar += [f"CENA {i} ({int(ini)//60}:{int(ini)%60:02d} a {int(fim)//60}:{int(fim)%60:02d})",
+                   f"Imagem: {visual}",
+                   f"Fala: {fala}",
+                   f"Texto na tela: {tela.replace('/', ' / ')}", ""]
+        t = fim
+    copiar[-1:] = ["```", "", "### 3. Legenda do post", "", "```",
+                   ep["legenda"][0], "", ep["legenda"][1], "", ep["legenda"][2], "", ep["legenda"][3],
+                   "```", "", "---", ""]
+
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ROTEIROS_COPIAR.md"), "w") as f:
+    f.write("\n".join(copiar))
+print("ROTEIROS_COPIAR.md gerado")
