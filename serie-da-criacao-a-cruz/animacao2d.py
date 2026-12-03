@@ -63,31 +63,41 @@ MOODS = {
 
 
 class Tela:
-    """Desenha em coordenadas virtuais 540x960."""
+    """Desenha em coordenadas virtuais 540x960. zoom(k, ax, ay) amplia o que vier a seguir."""
 
     def __init__(self, fundo=(0, 0, 0)):
         self.img = Image.new("RGB", (CW, CH), fundo)
         self.d = ImageDraw.Draw(self.img, "RGBA")
+        self.k, self.ax, self.ay = 1.0, 0.0, 0.0
+
+    def zoom(self, k=1.0, ax=0.0, ay=0.0):
+        self.k, self.ax, self.ay = k, ax, ay
+
+    def T(self, x, y):
+        return ((self.ax + (x - self.ax) * self.k) * RS, (self.ay + (y - self.ay) * self.k) * RS)
 
     def P(self, pts):
-        return [(x * RS, y * RS) for x, y in pts]
+        return [self.T(x, y) for x, y in pts]
 
     def poly(self, pts, fill):
         self.d.polygon(self.P(pts), fill=fill)
 
     def circ(self, x, y, r, fill):
-        self.d.ellipse(((x - r) * RS, (y - r) * RS, (x + r) * RS, (y + r) * RS), fill=fill)
+        self.elip(x, y, r, r, fill)
 
     def elip(self, x, y, rx, ry, fill):
-        self.d.ellipse(((x - rx) * RS, (y - ry) * RS, (x + rx) * RS, (y + ry) * RS), fill=fill)
+        (X, Y), k = self.T(x, y), self.k * RS
+        self.d.ellipse((X - rx * k, Y - ry * k, X + rx * k, Y + ry * k), fill=fill)
 
     def rect(self, x0, y0, x1, y1, fill):
-        self.d.rectangle((x0 * RS, y0 * RS, x1 * RS, y1 * RS), fill=fill)
+        (X0, Y0), (X1, Y1) = self.T(x0, y0), self.T(x1, y1)
+        self.d.rectangle((X0, Y0, X1, Y1), fill=fill)
 
     def linha(self, pts, w, fill):
         P = self.P(pts)
-        self.d.line(P, fill=fill, width=max(1, int(w * RS)), joint="curve")
-        r = w * RS / 2
+        w = max(1, int(w * RS * self.k))
+        self.d.line(P, fill=fill, width=w, joint="curve")
+        r = w / 2
         for x, y in (P[0], P[-1]):
             self.d.ellipse((x - r, y - r, x + r, y + r), fill=fill)
 
@@ -332,6 +342,15 @@ def pessoa(c, x, y, s, quem, t=0.0, caminhar=0.0, bracos=(8, 8), expr="calma", o
             c.poly([(px - 6 * s, corpo_y - 4 * s), (px + 6 * s, corpo_y - 4 * s),
                     (px + 5 * s + bal, corpo_y - 4 * s + alt), (px + bal, corpo_y + alt + 6 * s), (px - 5 * s + bal, corpo_y - 4 * s + alt)],
                    FOLHA if k % 2 else FOLHA2)
+        if not adao and veste == "pequena":   # folhas e cipó cobrindo o peito
+            for sg in (-1, 1):
+                lx, ly = cx + sg * 10 * s, sh_y + 17 * s
+                bal = math.sin(t * 2.5 + fase + sg) * 1.2 * s
+                c.poly([(lx - 9 * s, ly - 9 * s), (lx + 9 * s, ly - 9 * s), (lx + 7 * s + bal, ly + 6 * s),
+                        (lx + bal, ly + 13 * s), (lx - 7 * s + bal, ly + 6 * s)], FOLHA if sg > 0 else FOLHA2)
+                c.linha([(lx, ly - 8 * s), (lx, ly + 10 * s)], 1.0 * s, mix(FOLHA, "#000000", 0.35))
+            c.linha([(cx - 22 * s, sh_y + 4 * s), (cx - 10 * s, sh_y + 9 * s), (cx + 10 * s, sh_y + 9 * s), (cx + 22 * s, sh_y + 4 * s)],
+                    1.6 * s, mix(FOLHA, "#000000", 0.3))
         if veste == "grande":
             for k in range(5):
                 px = cx + (k - 2) * 11 * s
@@ -418,28 +437,70 @@ def cena_2(p, t):   # animais passam, Adão dá nome
     return c.saida()
 
 
-def cena_3(p, t):   # Adão dorme, Eva surge da luz
+def cena_3(p, t):   # Adão dorme profundamente, Deus tira a costela, Eva surge da luz
     M = MOODS["tarde"]
     c = Tela(); ceu_e_colinas(c, M, t); chao(c, M)
     arvore(c, M, 70, 480, 200, t, 0.1); arvore(c, M, 470, 485, 180, t, 1.7)
-    # Adão deitado (retângulos): corpo, cabeça, folhas
-    c.rect(115, 520, 285, 548, PELE_ADAO)
-    c.circ(300, 534, 22, PELE_ADAO)
-    c.elip(300, 524, 24, 14, CAB_ADAO)
-    c.linha([(293, 536), (302, 536)], 1.5, "#2A1A12")
+    resp = math.sin(t * 1.8) * 1.6          # respiração lenta de quem dorme
+    chao_y = 566
+    c.zoom(1.55, 275, chao_y)           # Adão grande, em primeiro plano
+    # sombra e "cama" de grama e flores
+    c.elip(205, chao_y + 4, 125, 9, (0, 0, 0, 70))
+    c.elip(205, chao_y - 3, 112, 9, mix(M["chao"], "#8FBF5A", 0.5))
+    for k in range(7):
+        fx = 110 + k * 28
+        c.linha([(fx, chao_y - 4), (fx + 2, chao_y - 14 - (k % 3) * 3)], 1.3, "#3E8E4A")
+        c.circ(fx + 2, chao_y - 15 - (k % 3) * 3, 2.6, ("#F5E6C8", "#F2B6C8", "#FFD36B")[k % 3])
+    # pernas (deitado de costas, cabeça à direita): coxa e canela levemente dobradas
+    c.linha([(150, chao_y - 12), (196, chao_y - 15)], 15, PELE_ADAO)
+    c.linha([(122, chao_y - 10), (152, chao_y - 12)], 12, PELE_ADAO)
+    c.elip(114, chao_y - 9, 9, 5, mix(PELE_ADAO, "#000000", 0.15))
+    # tronco (sobe e desce ao respirar) e braço ao lado
+    c.poly([(190, chao_y - 4), (190, chao_y - 30 - resp), (268, chao_y - 34 - resp), (268, chao_y - 4)], PELE_ADAO)
+    c.linha([(262, chao_y - 18), (216, chao_y - 12), (190, chao_y - 10)], 10, mix(PELE_ADAO, "#000000", 0.08))
+    c.circ(188, chao_y - 10, 6, mix(PELE_ADAO, "#000000", 0.12))
+    # folhas na cintura
     for k in range(5):
-        c.poly([(150 + k * 12, 520), (160 + k * 12, 520), (156 + k * 12, 545)], FOLHA if k % 2 else FOLHA2)
-    pulo = max(0.0, math.sin(t * 2.2)) * 1.5
-    c.rect(115, 548, 285, 556, mix(M["chao2"], "#000000", 0.25))
-    # coluna de luz e Eva surgindo (cresce de 0 a 1 com um "pop" no final)
-    k = ease(seg(p, 0.25, 0.75))
-    for w, a in ((60, 70), (42, 90), (26, 120)):
-        c.poly([(400 - w * 0.4, 280), (400 + w * 0.4, 280), (400 + w, 560), (400 - w, 560)], (255, 236, 160, int(a * min(1, k * 2))))
-    if k > 0.02:
-        over = 1 + 0.12 * math.sin(min(1, k) * math.pi)
-        pessoa(c, 400, 560, 0.95 * k * over, "eva", t, bracos=(10 + 30 * k, 10 + 30 * k), expr="espanto" if k < 1 else "calma")
-    if p > 0.85:  # Adão acorda: coração de luz
-        c.circ(318, 500, 5 + 3 * math.sin(t * 6), (255, 120, 140, 220))
+        c.poly([(196 + k * 9, chao_y - 32 - resp), (206 + k * 9, chao_y - 30 - resp), (203 + k * 9, chao_y - 10)],
+               FOLHA if k % 2 else FOLHA2)
+    # pescoço e cabeça (de lado, olhando para cima), cabelo e rosto adormecido
+    c.rect(266, chao_y - 30 - resp, 280, chao_y - 10, mix(PELE_ADAO, "#000000", 0.08))
+    hx, hy = 298, chao_y - 20 - resp * 0.5
+    c.circ(hx, hy, 21, PELE_ADAO)
+    c.poly([(hx - 20, hy - 4), (hx - 14, hy - 20), (hx + 6, hy - 22), (hx + 20, hy - 8), (hx + 8, hy - 12), (hx - 8, hy - 10)], CAB_ADAO)
+    c.linha([(hx + 2, hy - 2), (hx + 12, hy - 4)], 1.6, "#2A1A12")        # olho fechado
+    c.linha([(hx + 4, hy - 9), (hx + 14, hy - 10)], 1.4, "#2A1A12")
+    c.linha([(hx + 8, hy + 10), (hx + 15, hy + 10)], 1.4, "#7A2A22")
+    # "z z z" subindo
+    for k in range(3):
+        u = (t * 0.35 + k / 3) % 1
+        zx, zy = hx + 18 + u * 14, hy - 30 - u * 50
+        sz = 7 + k * 2
+        for dd in (0, 1.2):
+            c.linha([(zx - sz * 0.5, zy - sz * 0.5 + dd), (zx + sz * 0.5, zy - sz * 0.5 + dd),
+                     (zx - sz * 0.5, zy + sz * 0.5 + dd), (zx + sz * 0.5, zy + sz * 0.5 + dd)], 1.4,
+                    (255, 255, 255, int(220 * (1 - u))))
+    # Deus tira a costela: luz dourada no lado do Adão e a costela sobe em arco
+    k = seg(p, 0.08, 0.38)
+    if 0 < k < 1:
+        for r, a in ((26, 60), (16, 110)):
+            c.circ(232, chao_y - 20, r * (0.6 + k), (255, 226, 130, int(a * math.sin(k * math.pi))))
+        rx = 232 + 110 * ease(k)
+        ry = chao_y - 34 - 130 * math.sin(k * math.pi * 0.9) - 40 * ease(k)
+        c.linha([(rx - 7, ry + 8), (rx - 8, ry), (rx, ry - 6), (rx + 8, ry)], 3.2, (255, 244, 200, 255))
+    c.zoom(1.0)
+    # coluna de luz e Eva surgindo com um "pop" (escala passa um pouco do tamanho final)
+    e = ease(seg(p, 0.35, 0.8))
+    for w, a in ((62, 70), (44, 90), (28, 120)):
+        c.poly([(448 - w * 0.4, 260), (448 + w * 0.4, 260), (448 + w, 565), (448 - w, 565)], (255, 236, 160, int(a * min(1, e * 2))))
+    if e > 0.02:
+        over = 1 + 0.12 * math.sin(min(1, e) * math.pi)
+        pessoa(c, 448, 568, 0.95 * e * over, "eva", t, bracos=(12 + 28 * e, 12 + 28 * e),
+               expr="espanto" if e < 0.9 else "calma", olhar=(-1, 0), fase=0.6)
+    # no fim, Adão acorda sorrindo: coração de luz sobe
+    if p > 0.85:
+        u = seg(p, 0.85, 1.0)
+        c.circ(300, chao_y - 70 - 30 * u, 6 + 2 * math.sin(t * 6), (255, 120, 150, int(230 * (1 - u * 0.6))))
     return c.saida()
 
 
