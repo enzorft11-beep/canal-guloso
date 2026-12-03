@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import criacao
+import voz
 from episodios import EPISODIOS, ESPECIAIS, tempos
 
 W, H, FPS = 1080, 1920, 30
@@ -218,6 +219,27 @@ def salvar_wav(caminho, dados):
         w.writeframes(dados.tobytes())
 
 
+def mixar(musica, arquivo_voz):
+    """Põe a narração por cima da trilha e abaixa a música enquanto a voz fala."""
+    if not arquivo_voz:
+        return musica
+    v = voz.carregar(arquivo_voz, SR)
+    v = v / (np.max(np.abs(v)) + 1e-9) * 0.95
+    fala = np.zeros(len(musica), np.float32)
+    a = int(voz.ATRASO * SR)
+    fala[a:a + len(v)] = v[:len(musica) - a]
+    # envelope da voz (suavizado ~0,4 s) controla o "ducking" da música
+    env = np.abs(fala)
+    janela = int(0.4 * SR)
+    env = np.convolve(env, np.ones(janela) / janela, mode="same")
+    env = np.clip(env / (np.percentile(env[env > 0], 90) + 1e-9), 0, 1)
+    ganho_musica = 0.55 - 0.33 * env      # 0,55 sem voz, ~0,22 com voz
+    m = musica.astype(np.float32) / 32767 * ganho_musica[:, None]
+    mix = m + fala[:, None] * 0.9
+    mix /= max(1.0, np.max(np.abs(mix)) / 0.97)
+    return (mix * 32767).astype(np.int16)
+
+
 # ---------------------------------------------------------------- vídeo
 def ease(x):
     return x * x * (3 - 2 * x)
@@ -225,12 +247,19 @@ def ease(x):
 
 def gerar(ep):
     os.makedirs(SAIDA, exist_ok=True)
-    durs = tempos(ep)
-    inicios = list(np.cumsum([0] + durs[:-1]))
-    total = sum(durs)
+    arquivo_voz = os.path.join(AQUI, ep["voz"]) if ep.get("voz") else None
+    if arquivo_voz:
+        # cenas e legendas seguem a narração gravada
+        inicios, total, trechos = voz.alinhar(arquivo_voz, len(ep["cenas"]))
+        durs = [b - a for a, b in zip(inicios, inicios[1:] + [total])]
+    else:
+        durs = tempos(ep)
+        inicios = list(np.cumsum([0] + durs[:-1]))
+        total = sum(durs)
+        trechos = None
     nome = ep.get("arquivo") or f"ep{ep['n']:02d}_{ep['titulo'].lower().replace(' ', '_')}"
     wav = os.path.join(SAIDA, nome + ".wav")
-    salvar_wav(wav, trilha(ep, inicios, total))
+    salvar_wav(wav, mixar(trilha(ep, inicios, total), arquivo_voz))
 
     luz = tuple(int(c) for c in hex_rgb(ep["paleta"][1]))
     titulo_cor = tuple(min(255, int(c * 0.6 + 255 * 0.4)) for c in luz) + (255,)
@@ -239,12 +268,14 @@ def gerar(ep):
     for i, ((_, fala, tela), d, ini) in enumerate(zip(ep["cenas"], durs, inicios)):
         tam = 96 if i == 0 else 88
         partes = pedacos(fala)
-        pesos = [len(p.split()) + 0.8 for p in partes]
-        acum, leg = 0.0, []
-        for p, w in zip(partes, pesos):
-            leg.append((ini + d * acum / sum(pesos),
-                        sprite_texto(p, FONTE_LEGENDA, 66, (255, 255, 255, 255), 7)))
-            acum += w
+        if trechos:
+            tempos_leg = voz.inicios_legenda(fala, partes, trechos[i])
+            tempos_leg[0] = ini  # a primeira legenda entra junto com a cena
+        else:
+            pesos = [len(p.split()) + 0.8 for p in partes]
+            tempos_leg = [ini + d * sum(pesos[:k]) / sum(pesos) for k in range(len(partes))]
+        leg = [(tl, sprite_texto(p, FONTE_LEGENDA, 66, (255, 255, 255, 255), 7))
+               for tl, p in zip(tempos_leg, partes)]
         # títulos em sequência (separados por "|") e marcos da animação
         anim = ep.get("animacoes", {}).get(i)
         textos = tela.split("|")
@@ -256,6 +287,8 @@ def gerar(ep):
                     (li - ini) / d for li, pt in zip([x[0] for x in leg], partes)
                     if pt.startswith(anim[1]))
             inicios_tit = [ini + d * k / len(textos) for k in range(len(textos))]
+            if anim[0] == "luz" and len(textos) == 2 and marco < 1:
+                inicios_tit = [ini, ini + marco * d]  # 2º título entra junto com a luz
         elif anim == "luz":
             marco = next((li - ini) / d for li, (pt) in zip([x[0] for x in leg], partes)
                          if pt.startswith("Aí"))

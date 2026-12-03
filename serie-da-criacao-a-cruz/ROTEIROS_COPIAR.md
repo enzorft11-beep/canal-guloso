@@ -871,7 +871,7 @@ Texto na tela: No princípio
 CENA 3 (0:11 a 0:18)
 Imagem: A névoa se move sobre as águas. Quando Deus fala, a luz explode no céu e ilumina o mar.
 Fala: E o Espírito de Deus pairava sobre as águas. Aí Deus disse: Haja luz. E houve luz.
-Texto na tela: Haja luz
+Texto na tela: Sobre as águas|Haja luz
 
 CENA 4 (0:18 a 0:25)
 Imagem: Câmera se afasta: esfera escura de água no espaço. Um anel de luz acende em volta.

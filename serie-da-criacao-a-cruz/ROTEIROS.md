@@ -452,7 +452,7 @@ E tudo começou com 1 palavra. O que veio depois está na série Da Criação à
 |---|---|---|---|---|
 | 1 | 0:00 a 0:05 | O planeta pronto, girando no espaço, com sol, lua e estrelas. Começa pelo fim. | Esse é o mundo. E a Bíblia conta como ele foi feito. Dia por dia. | Como o mundo foi feito |
 | 2 | 0:05 a 0:11 | Oceano escuro sob céu preto, névoa sobre as águas. Nenhuma luz. | No começo, a terra era sem forma e vazia. A escuridão cobria tudo. | No princípio |
-| 3 | 0:11 a 0:18 | A névoa se move sobre as águas. Quando Deus fala, a luz explode no céu e ilumina o mar. | E o Espírito de Deus pairava sobre as águas. Aí Deus disse: Haja luz. E houve luz. | Haja luz |
+| 3 | 0:11 a 0:18 | A névoa se move sobre as águas. Quando Deus fala, a luz explode no céu e ilumina o mar. | E o Espírito de Deus pairava sobre as águas. Aí Deus disse: Haja luz. E houve luz. | Sobre as águas/Haja luz |
 | 4 | 0:18 a 0:25 | Câmera se afasta: esfera escura de água no espaço. Um anel de luz acende em volta. | Deus separou a luz das trevas. Chamou a luz de dia. E as trevas, de noite. Primeiro dia. | Dia 1: luz |
 | 5 | 0:25 a 0:32 | A atmosfera azul surge em volta da esfera. Nuvens se formam. O oceano clareia. | No segundo dia, Deus fez o céu. Separou as águas de cima das águas de baixo. | Dia 2: céu e águas |
 | 6 | 0:32 a 0:40 | Continentes emergem do oceano, primeiro marrons, depois ficam verdes. | No terceiro, as águas se juntaram e apareceu a terra seca. E a terra se cobriu de plantas e árvores. | Dia 3: terra e plantas |
