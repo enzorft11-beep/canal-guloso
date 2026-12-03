@@ -257,6 +257,9 @@ def rosto(c, x, y, r, expr, olhar=(0, 0), piscar=False, pele=PELE_ADAO):
     # sobrancelhas
     for sg in (-1, 1):
         bx, by = x + sg * r * 0.38, y - r * 0.38
+        if expr == "raiva":   # sobrancelhas franzidas: ponta de dentro desce
+            c.linha([(bx - sg * r * 0.2, by + r * 0.16), (bx + sg * r * 0.2, by - r * 0.1)], 2.2, "#2A1A12")
+            continue
         if expr == "duvida":
             dy = -r * 0.14 if sg > 0 else r * 0.02
         elif expr in ("espanto", "vergonha"):
@@ -274,17 +277,20 @@ def rosto(c, x, y, r, expr, olhar=(0, 0), piscar=False, pele=PELE_ADAO):
                 else [(x - r * 0.2, y + r * 0.48), (x + r * 0.2, y + r * 0.42)], 1.6, "#7A2A22")
     elif expr == "dorme":
         c.linha([(x - r * 0.12, y + r * 0.45), (x + r * 0.12, y + r * 0.45)], 1.4, "#7A2A22")
+    elif expr == "raiva":
+        c.linha([(x - r * 0.24, y + r * 0.52), (x - r * 0.05, y + r * 0.44), (x + r * 0.24, y + r * 0.5)], 2.2, "#7A2A22")
     else:
         c.linha([(x - r * 0.2, y + r * 0.4), (x, y + r * 0.52), (x + r * 0.2, y + r * 0.4)], 1.6, "#7A2A22")
 
 
 def pessoa(c, x, y, s, quem, t=0.0, caminhar=0.0, bracos=(8, 8), expr="calma", olhar=(0, 0),
-           inclina=0.0, veste="pequena", pele=None, cabeca_baixa=0.0, costas=False, fase=0.0):
+           inclina=0.0, veste="pequena", pele=None, cabeca_baixa=0.0, costas=False, fase=0.0,
+           cabelo=None, roupa=None):
     """x,y = pés. s=1 -> ~190 de altura. bracos: ângulos (esq, dir) 0=pendurado, 90=aberto, 180=para cima."""
     s *= 1.15
-    adao = quem == "adao"
+    adao = quem in ("adao", "caim", "abel")   # caim e abel usam o corpo masculino
     pele = pele or (PELE_ADAO if adao else PELE_EVA)
-    cab = CAB_ADAO if adao else CAB_EVA
+    cab = cabelo or (CAB_ADAO if adao else CAB_EVA)
     resp = math.sin(t * 2.2 + fase) * 1.2 * s            # respiração: ação secundária
     ombro_l = 34 if adao else 22                          # quadrado vs círculo
     quadril = 20 if adao else 25
@@ -328,10 +334,11 @@ def pessoa(c, x, y, s, quem, t=0.0, caminhar=0.0, bracos=(8, 8), expr="calma", o
 
     # roupa: folhas (antes pequenas; depois grandes) ou túnica de pele
     if veste == "pele":
+        cor_roupa = roupa or PELE_ROUPA
         c.poly([(cx - ombro_l * s, sh_y + 2 * s), (cx + ombro_l * s, sh_y + 2 * s),
-                (x + (quadril + 9) * s, y - 20 * s), (x - (quadril + 9) * s, y - 20 * s)], PELE_ROUPA)
+                (x + (quadril + 9) * s, y - 20 * s), (x - (quadril + 9) * s, y - 20 * s)], cor_roupa)
         for k in range(5):
-            c.circ(x - 18 * s + k * 9 * s, y - 20 * s, 4.5 * s, PELE_ROUPA)
+            c.circ(x - 18 * s + k * 9 * s, y - 20 * s, 4.5 * s, cor_roupa)
     else:
         n = 6 if veste == "pequena" else 9
         alt = 24 * s if veste == "pequena" else 40 * s
@@ -746,7 +753,10 @@ CENAS = [cena_0, cena_1, cena_2, cena_3, cena_4, cena_5, cena_6, cena_7, cena_8,
          cena_10, cena_11, cena_12, cena_13, cena_14]
 
 
-def render(i, p, t):
+def render(i, p, t, ep="parte2"):
+    if ep == "parte3":
+        import animacao2d_p3
+        return animacao2d_p3.CENAS[i](min(max(p, 0.0), 1.0), t)
     return CENAS[i](min(max(p, 0.0), 1.0), t)
 
 

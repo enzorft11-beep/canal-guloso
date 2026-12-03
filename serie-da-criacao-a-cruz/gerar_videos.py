@@ -311,7 +311,7 @@ def gerar(ep):
         cenas.append({
             "anim": anim, "marco": marco, "titulos": titulos,
             "ini": ini, "dur": d, "legendas": leg,
-            "i": i, "estilo2d": ep.get("estilo") == "2d",
+            "i": i, "ep": ep.get("id"), "estilo2d": ep.get("estilo") == "2d",
             "fundo": None if ep.get("estilo") == "2d" else fundo(ep["paleta"], ep["n"] * 100 + i),
             "zoom_in": i % 2 == 0,
             "dx": (-1) ** i,
@@ -335,7 +335,7 @@ def gerar(ep):
     def quadro_fundo(c, t):
         p = np.clip((t - c["ini"]) / c["dur"], 0, 1)
         if c["estilo2d"]:
-            return animacao2d.render(c["i"], float(p), t)
+            return animacao2d.render(c["i"], float(p), t, c["ep"] or "parte2")
         if isinstance(c["anim"], tuple):
             a = c["anim"]
             if a[0] == "luz":
