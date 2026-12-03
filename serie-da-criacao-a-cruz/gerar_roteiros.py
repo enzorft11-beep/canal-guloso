@@ -1,16 +1,17 @@
 """Gera ROTEIROS.md a partir de episodios.py."""
 import os
 
-from episodios import EPISODIOS, palavras, tempos
+from episodios import EPISODIOS, ESPECIAIS, palavras, tempos
 
 linhas = ["# Roteiros: Da Criação à Cruz", "",
           "Gerado a partir de `episodios.py`. Para mudar um texto, edite lá e rode "
           "`python3 gerar_roteiros.py` e `python3 gerar_videos.py N`.", ""]
 
-for ep in EPISODIOS:
+for ep in EPISODIOS + ESPECIAIS:
     durs = tempos(ep)
     total_p = sum(palavras(f) for _, f, _ in ep["cenas"])
-    linhas += [f"## Episódio {ep['n']}: {ep['titulo']}", "",
+    cab = f"Episódio {ep['n']}: {ep['titulo']}" if ep["n"] else f"Especial: {ep['titulo']}"
+    linhas += [f"## {cab}", "",
                f"**Base bíblica:** {ep['ref']}  ",
                f"**Duração:** 1min20s · {len(ep['cenas'])} cenas · {total_p} palavras", "",
                f"**Gancho (0 a 2 s):** {ep['cenas'][0][1]}", "",

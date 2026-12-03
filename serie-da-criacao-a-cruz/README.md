@@ -34,7 +34,7 @@ O Instagram e o TikTok entregam um vídeo para mais gente quando as pessoas **as
 | Arquivo | O que é |
 |---|---|
 | `ROTEIROS.md` | Os 7 roteiros completos: fala para gravar, tabela de cenas com tempo, texto na tela e legenda pronta do post. |
-| `videos/` | Os 7 vídeos MP4 prontos (1080x1920, 80 s, com trilha). |
+| `videos/` | Os 7 vídeos MP4 prontos (1080x1920, 80 s, com trilha) + o especial `especial_os_7_dias_da_criacao.mp4`, 80 s só do mundo se formando. Gere de novo com `python3 gerar_videos.py especial`. |
 | `episodios.py` | A fonte de tudo. Mude um texto aqui. |
 | `gerar_videos.py` | Recria os vídeos: `python3 gerar_videos.py` (todos) ou `python3 gerar_videos.py 3` (só o 3). Precisa de Python 3, Pillow, NumPy e ffmpeg. |
 | `gerar_roteiros.py` | Recria o `ROTEIROS.md`. |

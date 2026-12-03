@@ -19,7 +19,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import criacao
-from episodios import EPISODIOS, tempos
+from episodios import EPISODIOS, ESPECIAIS, tempos
 
 W, H, FPS = 1080, 1920, 30
 ESCALA = 1.12  # margem para o zoom lento
@@ -228,7 +228,7 @@ def gerar(ep):
     durs = tempos(ep)
     inicios = list(np.cumsum([0] + durs[:-1]))
     total = sum(durs)
-    nome = f"ep{ep['n']:02d}_{ep['titulo'].lower().replace(' ', '_')}"
+    nome = ep.get("arquivo") or f"ep{ep['n']:02d}_{ep['titulo'].lower().replace(' ', '_')}"
     wav = os.path.join(SAIDA, nome + ".wav")
     salvar_wav(wav, trilha(ep, inicios, total))
 
@@ -249,7 +249,14 @@ def gerar(ep):
         anim = ep.get("animacoes", {}).get(i)
         textos = tela.split("|")
         marco = 0.0  # fração da cena em que a animação "acontece"
-        if anim == "luz":
+        if isinstance(anim, tuple):
+            # ("luz", chave ou None) | ("planeta", dia_inicial, dia_final, opções)
+            if anim[0] == "luz":
+                marco = 2.0 if anim[1] is None else next(
+                    (li - ini) / d for li, pt in zip([x[0] for x in leg], partes)
+                    if pt.startswith(anim[1]))
+            inicios_tit = [ini + d * k / len(textos) for k in range(len(textos))]
+        elif anim == "luz":
             marco = next((li - ini) / d for li, (pt) in zip([x[0] for x in leg], partes)
                          if pt.startswith("Aí"))
             inicios_tit = [ini, ini + marco * d]
@@ -261,7 +268,10 @@ def gerar(ep):
             inicios_tit = [ini] + [ini + m * d for m in marco[1:6]]
         else:
             inicios_tit = [ini + d * k / len(textos) for k in range(len(textos))]
-        titulos = [(ti, sprite_texto(tx.upper(), FONTE_TITULO, tam if len(textos) == 1 else 76,
+        planeta = anim == "planeta" or (isinstance(anim, tuple) and anim[0] == "planeta")
+        if planeta or len(textos) > 1:
+            tam = 72
+        titulos = [(ti, sprite_texto(tx.upper(), FONTE_TITULO, tam,
                                      titulo_cor, 5))
                    for ti, tx in zip(inicios_tit, textos)]
         cenas.append({
@@ -272,7 +282,7 @@ def gerar(ep):
             "dx": (-1) ** i,
         })
 
-    selo = sprite_texto(f"DA CRIAÇÃO À CRUZ  ·  EP {ep['n']}/7", FONTE_PEQUENA, 34,
+    selo = sprite_texto("DA CRIAÇÃO À CRUZ  ·  " + ep.get("selo", f"EP {ep['n']}/7"), FONTE_PEQUENA, 34,
                         (255, 255, 255, 200), 2, sombra=False)
     ref = sprite_texto(ep["ref"], FONTE_PEQUENA, 30, (255, 255, 255, 170), 2, sombra=False)
 
@@ -289,6 +299,13 @@ def gerar(ep):
 
     def quadro_fundo(c, t):
         p = np.clip((t - c["ini"]) / c["dur"], 0, 1)
+        if isinstance(c["anim"], tuple):
+            a = c["anim"]
+            if a[0] == "luz":
+                return criacao.render_luz(p, t, c["marco"])
+            s0, s1 = a[1], a[2]
+            opc = a[3] if len(a) > 3 else {}
+            return criacao.render_planeta(s0 + (s1 - s0) * float(p), t, **opc)
         if c["anim"] == "luz":
             return criacao.render_luz(p, t, c["marco"])
         if c["anim"] == "planeta":
@@ -335,7 +352,8 @@ def gerar(ep):
         if a_tit < 1:
             tit = tit.copy()
             tit.putalpha(tit.getchannel("A").point(lambda v: int(v * a_tit)))
-        y_tit = 430 if c["anim"] == "planeta" else Y_TITULO
+        no_planeta = c["anim"] == "planeta" or (isinstance(c["anim"], tuple) and c["anim"][0] == "planeta")
+        y_tit = 455 if no_planeta else Y_TITULO
         quadro.alpha_composite(tit, (0, int(y_tit - tit.height / 2 + 18 * (1 - a_tit))))
 
         # legenda atual
@@ -366,8 +384,9 @@ def gerar(ep):
 
 
 if __name__ == "__main__":
-    escolhidos = [int(a) for a in sys.argv[1:]] or [e["n"] for e in EPISODIOS]
-    eps = [e for e in EPISODIOS if e["n"] in escolhidos]
+    todos = EPISODIOS + ESPECIAIS
+    escolhidos = sys.argv[1:] or [str(e["n"]) for e in EPISODIOS]
+    eps = [e for e in todos if str(e["n"]) in escolhidos or e.get("id") in escolhidos]
     with Pool(min(len(eps), max(1, (os.cpu_count() or 2)))) as pool:
         for caminho in pool.imap_unordered(gerar, eps):
             print("pronto:", caminho, flush=True)

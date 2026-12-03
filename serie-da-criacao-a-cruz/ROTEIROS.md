@@ -424,3 +424,54 @@ Qual episódio te marcou mais? Comenta o número de 1 a 7. E manda a série pra 
 ```
 
 ---
+
+## Especial: Os 7 Dias da Criação
+
+**Base bíblica:** Gênesis 1:1 a 2:3  
+**Duração:** 1min20s · 11 cenas · 182 palavras
+
+**Gancho (0 a 2 s):** Esse é o mundo. E a Bíblia conta como ele foi feito. Dia por dia.
+
+### Roteiro falado (para gravar a voz)
+
+Esse é o mundo. E a Bíblia conta como ele foi feito. Dia por dia.  
+No começo, a terra era sem forma e vazia. A escuridão cobria tudo.  
+E o Espírito de Deus pairava sobre as águas. Aí Deus disse: Haja luz. E houve luz.  
+Deus separou a luz das trevas. Chamou a luz de dia. E as trevas, de noite. Primeiro dia.  
+No segundo dia, Deus fez o céu. Separou as águas de cima das águas de baixo.  
+No terceiro, as águas se juntaram e apareceu a terra seca. E a terra se cobriu de plantas e árvores.  
+No quarto, Deus acendeu o sol para o dia. A lua para a noite. E as estrelas.  
+No quinto, os mares se encheram de peixes. E o céu, de aves.  
+No sexto, vieram os animais. E por último, o homem, feito à imagem de Deus. E era muito bom.  
+No sétimo dia, Deus terminou a obra. E descansou. E abençoou aquele dia.  
+E tudo começou com 1 palavra. O que veio depois está na série Da Criação à Cruz. Esse é o mundo.  
+
+### Tabela de cenas
+
+| # | tempo | o que aparece | fala | texto na tela |
+|---|---|---|---|---|
+| 1 | 0:00 a 0:05 | O planeta pronto, girando no espaço, com sol, lua e estrelas. Começa pelo fim. | Esse é o mundo. E a Bíblia conta como ele foi feito. Dia por dia. | Como o mundo foi feito |
+| 2 | 0:05 a 0:11 | Oceano escuro sob céu preto, névoa sobre as águas. Nenhuma luz. | No começo, a terra era sem forma e vazia. A escuridão cobria tudo. | No princípio |
+| 3 | 0:11 a 0:18 | A névoa se move sobre as águas. Quando Deus fala, a luz explode no céu e ilumina o mar. | E o Espírito de Deus pairava sobre as águas. Aí Deus disse: Haja luz. E houve luz. | Haja luz |
+| 4 | 0:18 a 0:25 | Câmera se afasta: esfera escura de água no espaço. Um anel de luz acende em volta. | Deus separou a luz das trevas. Chamou a luz de dia. E as trevas, de noite. Primeiro dia. | Dia 1: luz |
+| 5 | 0:25 a 0:32 | A atmosfera azul surge em volta da esfera. Nuvens se formam. O oceano clareia. | No segundo dia, Deus fez o céu. Separou as águas de cima das águas de baixo. | Dia 2: céu e águas |
+| 6 | 0:32 a 0:40 | Continentes emergem do oceano, primeiro marrons, depois ficam verdes. | No terceiro, as águas se juntaram e apareceu a terra seca. E a terra se cobriu de plantas e árvores. | Dia 3: terra e plantas |
+| 7 | 0:40 a 0:48 | O sol acende de lado, a lua aparece, o céu se enche de estrelas. Sombra de dia e noite no planeta. | No quarto, Deus acendeu o sol para o dia. A lua para a noite. E as estrelas. | Dia 4: sol, lua e estrelas |
+| 8 | 0:48 a 0:55 | Águas turquesa perto das costas. Um bando de aves cruza a tela. | No quinto, os mares se encheram de peixes. E o céu, de aves. | Dia 5: peixes e aves |
+| 9 | 0:55 a 1:03 | A câmera mergulha em direção ao planeta. | No sexto, vieram os animais. E por último, o homem, feito à imagem de Deus. E era muito bom. | Dia 6: animais e o homem |
+| 10 | 1:03 a 1:10 | O planeta inteiro de novo, envolto numa luz dourada e calma. | No sétimo dia, Deus terminou a obra. E descansou. E abençoou aquele dia. | Dia 7: descanso |
+| 11 | 1:10 a 1:20 | O planeta girando na luz dourada, igual ao começo. | E tudo começou com 1 palavra. O que veio depois está na série Da Criação à Cruz. Esse é o mundo. | Tudo começou com 1 palavra |
+
+### Legenda do post
+
+```
+Esse é o mundo. E a Bíblia conta como ele foi feito, dia por dia.
+
+Da Criação à Cruz | Especial: os 7 dias da criação
+
+Qual dia da criação você acha mais impressionante? Comenta o número.
+
+#biblia #criacao #genesis #historiasdabiblia #fe
+```
+
+---

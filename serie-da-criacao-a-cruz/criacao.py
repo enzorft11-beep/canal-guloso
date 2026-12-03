@@ -102,15 +102,16 @@ def _campo(px, py, pz, dirs, freqs, fases, amps=None):
     return total
 
 
-def render_planeta(s, t):
-    """s: estágio contínuo 0..6 (um por dia de Gênesis 1)."""
+def render_planeta(s, t, aves=True, dourado=0.0):
+    """s: estágio contínuo 0..6 (um por dia de Gênesis 1).
+    aves: mostra o bando no dia 5. dourado: 0..1, luz quente do 7º dia."""
     d1, d2, d3 = _ease(s), _ease(s - 1), _ease((s - 2) / 0.9)
     d4, d5, d6 = _ease((s - 3) / 0.7), _ease(s - 4), _ease((s - 5) / 1.0)
 
     # câmera: no dia 6 mergulha no planeta
     zoom = 1 + 1.6 * d6 ** 1.6
-    R = 150 * zoom
-    cx, cy = 270.0, 425.0 + 200 * d6 ** 1.5
+    R = 140 * zoom
+    cx, cy = 270.0, 445.0 + 200 * d6 ** 1.5
 
     img = np.zeros((LH, LW, 3), np.float32)
     # estrelas (dia 4) e sol / lua
@@ -138,7 +139,7 @@ def render_planeta(s, t):
     px, py, pz = x * c + z * sn, y, -x * sn + z * c
 
     relevo = _campo(px, py, pz, _DIR_TERRA, _FREQ_TERRA, _FASE_TERRA, _AMP_TERRA) / 3.2
-    limiar = 1.2 - 1.12 * d3  # terra emerge no dia 3
+    limiar = 1.6 - 1.52 * d3  # terra emerge no dia 3
     terra = relevo > limiar
     altura = (relevo - limiar).clip(0, 1)
 
@@ -156,7 +157,7 @@ def render_planeta(s, t):
 
     # nuvens (dia 2 em diante)
     nuv = _campo(px * c - pz * sn * 0.2, py, pz, _DIR_NUVEM, _FREQ_NUVEM, _FASE_NUVEM + t * 0.05) / 4
-    nuv = (nuv - 0.32).clip(0, 1) * 2.6 * d2
+    nuv = np.clip((nuv - 0.32) * 2.6, 0, 0.9) * d2
     cor = cor * (1 - nuv[..., None]) + nuv[..., None] * 235
 
     # iluminação: luz difusa (dia 1) que vira sol direcional (dia 4)
@@ -179,12 +180,17 @@ def render_planeta(s, t):
     # brilho geral do "haja luz" no dia 1
     img += (np.exp(-np.abs(np.sqrt(r2) - 1) * 8) * d1 * (1 - d2) * 0.7)[..., None] * np.array([255, 230, 170])
 
+    if dourado > 0:
+        dc = np.sqrt((_XX - cx) ** 2 + (_YY - cy) ** 2) / R
+        aura = np.exp(-np.abs(dc - 1) * 3.5) * dourado
+        img = img * (1 + 0.25 * dourado) + aura[..., None] * np.array([255, 200, 110]) * 0.8
+        img += dourado * np.array([30, 20, 5])
     quadro = _final(img)
 
     # aves no dia 5 (bando em V atravessando a tela)
-    if 0 < d5 and d6 < 0.9:
+    if aves and 0 < d5 and d6 < 0.9:
         dr = ImageDraw.Draw(quadro)
-        prog = (s - 4) / 1.6
+        prog = (s - 4) / 1.05
         for k in range(11):
             lado = (k % 2) * 2 - 1
             fila = (k + 1) // 2
