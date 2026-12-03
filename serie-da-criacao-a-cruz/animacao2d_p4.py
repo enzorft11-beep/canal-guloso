@@ -104,26 +104,134 @@ def cena_0(p, t):   # gancho: a porta da arca se fecha sozinha numa luz dourada,
     return c.saida()
 
 
-def cena_1(p, t):   # o mundo piorou: cidade em silhuetas, céu cinza, fenda de luz triste
+# --- cidade antiga (cena 2): tijolo e barro, muralha, torre em degraus, ídolo, fogo e briga ---
+def casa_barro(c, x, yb, w, h, cor, luz=0.0, telhado=True):
+    """Casa de tijolo de barro de teto plano. luz: 0..1 de calor da janela acesa."""
+    c.rect(x, yb - h, x + w, yb, cor)
+    c.rect(x - 3, yb - h - 5, x + w + 3, yb - h, mix(cor, "#000000", 0.25))
+    c.linha([(x + w * 0.5, yb - h), (x + w * 0.5, yb)], 1.2, (0, 0, 0, 40))
+    if luz > 0:
+        c.rect(x + w * 0.22, yb - h * 0.62, x + w * 0.22 + 9, yb - h * 0.62 + 14, mix("#3A2418", "#F0A04A", luz))
+    c.rect(x + w * 0.62, yb - 26, x + w * 0.62 + 12, yb, "#0F0D10")
+
+
+def ziguirate(c, cx, yb, w=190, andares=5, cor="#2B2A31"):
+    """Torre em degraus (zigurate): o templo do ídolo."""
+    h = 34
+    for i in range(andares):
+        ww = w * (1 - i * 0.17)
+        c.rect(cx - ww / 2, yb - h * (i + 1), cx + ww / 2, yb - h * i, mix(cor, "#000000", 0.1 * i))
+        c.rect(cx - ww / 2, yb - h * (i + 1), cx + ww / 2, yb - h * (i + 1) + 4, mix(cor, "#FFFFFF", 0.07))
+    # escadaria central
+    topo = yb - h * andares
+    c.poly([(cx - 16, yb), (cx + 16, yb), (cx + 5, topo), (cx - 5, topo)], "#1A191F")
+    return topo
+
+
+def idolo(c, x, yb, s=1.0, t=0.0):
+    """Estátua escura sobre um pedestal, com brasa nos olhos."""
+    c.rect(x - 16 * s, yb - 20 * s, x + 16 * s, yb, "#15141A")
+    c.poly([(x - 14 * s, yb - 20 * s), (x + 14 * s, yb - 20 * s), (x + 10 * s, yb - 74 * s), (x - 10 * s, yb - 74 * s)], "#1B1A21")
+    c.circ(x, yb - 86 * s, 12 * s, "#1B1A21")
+    c.poly([(x - 12 * s, yb - 94 * s), (x - 5 * s, yb - 112 * s), (x, yb - 98 * s), (x + 5 * s, yb - 112 * s), (x + 12 * s, yb - 94 * s)], "#1B1A21")
+    olho = 150 + int(70 * math.sin(t * 3))
+    for sg in (-1, 1):
+        c.circ(x + sg * 4.5 * s, yb - 86 * s, 1.8 * s, (255, 120, 50, olho))
+
+
+def fogueira(c, x, y, t, s=1.0):
+    brilho(c, x, y - 10 * s, 52 * s, (255, 150, 60), int(46 + 14 * math.sin(t * 9 + x)), 3)
+    for k in range(3):
+        f = 0.8 + 0.25 * math.sin(t * 11 + k * 2 + x)
+        c.poly([(x + (k - 1) * 7 * s - 6 * s, y), (x + (k - 1) * 7 * s + 6 * s, y),
+                (x + (k - 1) * 5 * s, y - 28 * f * s)], (255, 170 - 40 * k, 60, 235))
+    c.rect(x - 11 * s, y - 2 * s, x + 11 * s, y + 3 * s, "#241811")
+
+
+def multidao(c, t):
+    """Povo em silhueta: cada um por si, alguns brigando, um com lança, um ajoelhado diante do ídolo."""
+    cor = "#0E0D12"
+    # fundo (menores, mais claros)
+    for k in range(9):
+        sil_pessoa(c, 24 + k * 62 + math.sin(t * 0.8 + k) * 3, 690 + (k % 3) * 8, 0.26,
+                   braco=(35 if k % 4 == 0 else 0), t=t + k, cor="#1A1920")
+    # briga 1 (esquerda): dois se empurrando, braço erguido
+    for sg, x in ((1, 78), (-1, 128)):
+        golpe = 100 + 55 * abs(math.sin(t * 4.5 + (0 if sg > 0 else 1.7)))
+        sil_pessoa(c, x + sg * 3 * math.sin(t * 4.5), 790, 0.52, braco=golpe, t=t, cor=cor)
+    # lança no meio
+    sil_pessoa(c, 232, 800, 0.5, braco=170, t=t + 2, cor=cor)
+    c.linha([(244, 770), (246, 668)], 2.6, "#0E0D12")
+    c.poly([(240, 672), (246, 646), (252, 672)], "#0E0D12")
+    # ajoelhado/curvado diante do ídolo (quem fica de fora da briga)
+    sil_pessoa(c, 330, 770, 0.46, braco=150, t=t + 4, cor=cor)
+    # briga 2 (direita), mais perto
+    for sg, x in ((1, 408), (-1, 466)):
+        golpe = 90 + 60 * abs(math.sin(t * 5 + (0 if sg > 0 else 1.1)))
+        sil_pessoa(c, x + sg * 3 * math.sin(t * 5), 815, 0.6, braco=golpe, t=t + 1, cor=cor)
+    # alguém correndo, carregando algo
+    sil_pessoa(c, 20 + (t * 22) % 560, 842, 0.5, braco=35, t=t * 2.2, cor=cor)
+
+
+def cena_1(p, t):   # o mundo piorou: cidade antiga em silhuetas, céu cinza, fenda de luz triste
     M = MOODS["cinza"]
     c = Tela()
-    c.zoom(1 + 0.04 * ease(p), 270, 480)
-    ceu_faixas(c, M, 0, 560)
-    nuvens_pesadas(c, t, 8, 70, (60, 62, 70, 230))
-    c.poly([(255, 0), (285, 0), (300, 140), (240, 140)], (255, 235, 190, int(55 * (1 - 0.5 * ease(p)))))
-    c.rect(0, 560, VW, VH, "#2A2B31")
-    alturas = [90, 150, 110, 190, 130, 170, 100, 160, 120, 180, 95, 140]
-    for k, h in enumerate(alturas):
-        x = k * 46 - 10
-        c.rect(x, 560 - h, x + 44, 560, "#17181D")
-        for j in range(int(h // 34)):
-            if (k + j) % 3:
-                c.rect(x + 8, 560 - h + 12 + j * 34, x + 16, 560 - h + 24 + j * 34, "#6A2D2D")
-    for k in range(10):   # fumaça subindo
-        u = (t * 0.18 + k / 10) % 1
-        c.elip(30 + k * 54 + math.sin(u * 5 + k) * 8, 540 - u * 260, 10 + 12 * u, 8 + 9 * u, (40, 40, 46, int(130 * (1 - u))))
-    for k in range(7):   # figuras pequenas no chão
-        sil_pessoa(c, 40 + k * 78 + math.sin(t + k) * 4, 770 + (k % 2) * 40, 0.42, braco=70 * (k % 2), t=t + k, cor="#101015")
+    c.zoom(1 + 0.06 * ease(p), 270, 560)
+    # céu pesado: faixas escuras no alto, mais claras perto do horizonte
+    ceu_faixas(c, {"ceu": ["#4D5058", "#5F636C", "#767A83", "#8E929A"]}, 0, 600)
+    # nuvens grossas (blocos de círculos, como nas outras cenas, só que escuras)
+    for k, (cx0, cy, s) in enumerate(((60, 80, 1.5), (300, 40, 1.8), (470, 120, 1.3), (180, 190, 1.1), (400, 250, 0.9))):
+        x = (cx0 + t * (5 + k * 2)) % (VW + 360) - 180
+        cn = mix("#4A4D56", "#2E3037", 0.2 * (k % 3))
+        for dx, dy, r in ((0, 0, 30), (32, -12, 38), (70, 0, 30), (34, 14, 28), (-24, 10, 22), (98, 8, 20)):
+            c.circ(x + dx * s, cy + dy * s, r * s, cn)
+    # fenda de luz triste: uma rachadura pálida entre as nuvens e um feixe fraco que não alcança o chão
+    f = 1 - 0.55 * ease(p)
+    c.poly([(222, 0), (292, 0), (300, 70), (270, 150), (252, 70)], (255, 238, 196, int(95 * f)))
+    c.poly([(238, 40), (276, 40), (330, 520), (180, 520)], (255, 235, 190, int(26 * f)))
+    # colinas ao longe
+    c.poly([(0, 600), (0, 540), (120, 520), (260, 548), (420, 515), (540, 538), (540, 600)], "#6A6E78")
+    # cidade ao fundo (neblina): casas pequenas e claras
+    for k in range(13):
+        h = 34 + (k * 37) % 46
+        casa_barro(c, k * 44 - 8, 600, 40, h, "#5A5D68")
+    # torre alta à esquerda, com tocha
+    c.rect(36, 360, 78, 600, "#25242B")
+    c.rect(30, 350, 84, 362, "#2D2C34")
+    for k in range(4):
+        c.rect(36 + k * 12, 338, 36 + k * 12 + 8, 350, "#2D2C34")
+    c.rect(52, 420, 62, 440, mix("#2A1810", "#F0A04A", 0.6 + 0.3 * math.sin(t * 3)))
+    # zigurate com ídolo no topo, à direita
+    topo = ziguirate(c, 385, 600, 220, 5, "#2C2B33")
+    idolo(c, 385, topo, 0.9, t)
+    brilho(c, 385, topo - 80, 50, (255, 110, 40), 22, 3)
+    # muralha com ameias, sobre a casaria do meio
+    c.rect(0, 540, VW, 604, "#1E1D24")
+    for k in range(18):
+        c.rect(k * 31, 524, k * 31 + 17, 541, "#1E1D24")
+    c.rect(150, 548, 190, 604, "#0C0B0F")   # portão
+    c.poly([(150, 548), (170, 530), (190, 548)], "#0C0B0F")
+    # casas do meio, com janelas acesas pelo fogo (laranja, não vermelho)
+    for k, (x, w, h) in enumerate(((20, 58, 72), (88, 50, 96), (215, 62, 66), (284, 54, 108), (470, 56, 80))):
+        casa_barro(c, x, 604, w, h, "#2B2A31", luz=0.55 + 0.35 * math.sin(t * 2 + k), telhado=True)
+    # fumaça: colunas grossas que sobem e se juntam às nuvens
+    for col, x0 in enumerate((58, 255, 500)):
+        for k in range(9):
+            u = (t * 0.14 + k / 9 + col * 0.31) % 1
+            c.elip(x0 + math.sin(u * 5 + col) * 12 + u * 34, 520 - u * 330, 10 + 20 * u, 8 + 14 * u,
+                   (34, 34, 40, int(150 * (1 - u))))
+    # chão de terra batida
+    c.rect(0, 600, VW, VH, "#2A2830")
+    c.rect(0, 690, VW, VH, "#222027")
+    c.rect(0, 800, VW, VH, "#1A191F")
+    # fogueiras e tochas dando a luz quente
+    fogueira(c, 160, 758, t, 0.9)
+    fogueira(c, 365, 744, t, 0.8)
+    fogueira(c, 40, 880, t, 1.0)
+    multidao(c, t)
+    # escurece as bordas (vinheta leve), mantém o foco no centro
+    for k in range(5):
+        c.rect(0, VH - 16 * (k + 1) * 3, VW, VH, (0, 0, 0, 14))
     return c.saida()
 
 

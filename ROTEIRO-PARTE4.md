@@ -24,7 +24,7 @@ Série **Da Criação à Cruz**. Vertical 1080x1920, animação 2D plana (mesmo 
 | # | O que aparece | Fala | Texto na tela |
 |---|---|---|---|
 | 1 | Arca gigante na colina, a porta lateral enorme se fecha sozinha numa luz dourada. Noé dentro, olhando. | Só 8 pessoas entraram no barco. Quem fechou a porta não foi ele. | Quem fechou a porta? |
-| 2 | Cidade em silhuetas escuras, céu cinza, uma fenda de luz triste no alto. | Depois de Caim, o mundo só piorou. A maldade cresceu tanto que Deus se entristeceu. | O mundo piorou |
+| 2 | Cidade antiga em silhuetas escuras (muralha, torre, torre em degraus com um ídolo, fogueiras e fumaça), povo brigando, céu cinza, uma fenda de luz triste no alto. | Depois de Caim, o mundo só piorou. A maldade cresceu tanto que Deus se entristeceu. | O mundo piorou |
 | 3 | Noé sozinho em campo aberto, um feixe de luz dourada cai só sobre ele. | Mas um homem achou graça aos olhos de Deus: Noé. | Noé achou graça |
 | 4 | Noé e os filhos montando a estrutura da arca, madeira, martelo, o casco crescendo. | Deus mandou: faz uma arca. 135 metros de comprimento, 3 andares, uma só porta. E Noé fez tudo como Deus mandou. | 135 m · 3 andares · 1 porta |
 | 5 | Pares de animais subindo a rampa em fila. | Vieram os animais, 2 a 2. Ninguém precisou chamar. | 2 a 2 |
@@ -73,4 +73,4 @@ Série **Da Criação à Cruz**. Vertical 1080x1920, animação 2D plana (mesmo 
 | "Eu sou a porta" | Jo 10:9. Ligar a porta da arca a Jesus é uma **leitura simbólica tradicional**, não está dita em Gênesis. |
 | Parte 5: Torre de Babel | Gn 11:1-9 |
 
-O que **não** está na Bíblia e foi feito como imagem: a mão de luz fechando a porta, a cidade em silhuetas, a luz dourada sobre Noé, a contagem de 8 luzinhas. A Bíblia não descreve como Deus fechou a porta.
+O que **não** está na Bíblia e foi feito como imagem: a mão de luz fechando a porta, a cidade antiga com o ídolo, as brigas e as fogueiras (a violência vem de Gn 6:11; o ídolo e a torre em degraus são imagem, a Bíblia não descreve a cidade), a luz dourada sobre Noé, a contagem de 8 luzinhas. A Bíblia não descreve como Deus fechou a porta.
