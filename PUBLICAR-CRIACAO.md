@@ -39,3 +39,46 @@ Comece pelo especial: Os 7 Dias da Criação.
 
 Fixar no perfil: 1) este Reel, 2) Ep. 1, 3) o Reel com mais comentários depois de 48h.
 Destaques (4): Começa aqui, Criação, Série, Sobre.
+
+---
+
+# Reformulação dos 3 canais para a Bíblia
+
+Você edita cada campo no app. Nada foi alterado nas contas.
+
+## Nome de usuário (@), em ordem de preferência
+Eu não consigo ver se estão livres. Teste no app (o Instagram avisa na hora).
+1. `historiasdabiblia`
+2. `dacriacaoacruz`
+3. `biblia.em.1.minuto`
+Se os três estiverem ocupados, use `historiasdabiblia.oficial`.
+
+## Instagram (conta @lendasdaarquibancada)
+Nome (30 caracteres): `Histórias da Bíblia | Gênesis`
+Bio (150 caracteres no máximo):
+```
+A Bíblia contada em ordem, em vídeos de 1 minuto.
+Série Da Criação à Cruz: 7 episódios.
+Comece pelo especial: Os 7 Dias da Criação.
+```
+
+## TikTok (conta enzoy142)
+Nome: `Histórias da Bíblia`
+Bio (80 caracteres no máximo):
+```
+A Bíblia em 1 minuto, em ordem. Comece pelos 7 dias da criação.
+```
+Legenda do especial: use a mesma do Instagram e deixe as 5 hashtags.
+
+## YouTube
+Nome do canal: `Histórias da Bíblia | Da Criação à Cruz`
+Descrição:
+```
+A Bíblia contada em ordem, em vídeos curtos. A série Da Criação à Cruz tem 7 episódios. Comece pelo especial Os 7 Dias da Criação, de Gênesis 1.
+```
+Título do Short do especial: `Os 7 Dias da Criação em 77 segundos | Gênesis 1`
+
+## Como apagar vídeos já postados (pelo app, um por um)
+- Instagram: abra o Reel, toque nos três pontinhos, Excluir. Dá para "Arquivar" no lugar, que esconde sem perder.
+- TikTok: abra o vídeo, toque nos três pontinhos, Excluir.
+- YouTube: YouTube Studio, Conteúdo, marque os vídeos, Mais ações, Excluir para sempre. Alternativa: mude a visibilidade para Privado.
