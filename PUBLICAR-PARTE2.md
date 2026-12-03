@@ -1,7 +1,7 @@
 # Pacote: Parte 2 "Adão e Eva" (Gênesis 2 e 3)
 
 Arquivos (pasta `serie-da-criacao-a-cruz/`):
-- `videos/parte2_adao_e_eva.mp4` (80 s, 1080x1920, legendas e trilha, ainda SEM voz)
+- `videos/parte2_adao_e_eva.mp4` (1min45s, 1080x1920, legendas, trilha e narração Felix)
 - `capas/capa_parte2_adao_e_eva.png`
 
 ## Voz (passo importante)

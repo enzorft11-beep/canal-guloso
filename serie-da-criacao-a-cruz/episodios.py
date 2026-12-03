@@ -531,7 +531,7 @@ ESPECIAIS = [
         "arquivo": "parte2_adao_e_eva",
         "estilo": "2d",
         "selo": "PARTE 2",
-        "voz": None,  # ao gravar a voz, salve em vozes/parte2.mp3 e troque por "vozes/parte2.mp3"
+        "voz": "vozes/parte2.mp3",  # narração Felix (Speechma); cenas seguem a voz
         "titulo": "Adão e Eva",
         "ref": "Gênesis 2 e 3",
         "paleta": ("#14221a", "#e0b85c"),
