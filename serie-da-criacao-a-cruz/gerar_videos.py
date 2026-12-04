@@ -158,7 +158,7 @@ def freq(semitom_de_a4):
 def trilha(ep, inicios, total):
     n = int(total * SR)
     t = np.arange(n) / SR
-    raiz = NOTAS[TONS[(ep["n"] - 1) % len(TONS)]] - 9 - 12  # semitons relativos ao A4, oitava 3
+    raiz = NOTAS[ep.get("tom") or TONS[(ep["n"] - 1) % len(TONS)]] - 9 - 12  # semitons relativos ao A4, oitava 3
     # progressão menor i - VI - III - VII
     progressao = [(0, 3, 7), (-4, 0, 3), (3, 7, 10), (-2, 2, 5)]
     dur_acorde = 5.0
