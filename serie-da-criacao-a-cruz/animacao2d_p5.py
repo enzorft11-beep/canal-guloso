@@ -564,8 +564,8 @@ def cena_6(p, t):   # a torre vai subindo andar por andar; o dia corre do amanhe
         sil_pessoa(c, 150 + u * 150, 654 - u * (654 - topo - 10) * 0.95, 0.08, braco=60, t=t + k, cor="#2A1A14")
     # povo no chão
     for k in range(8):
-        sil_pessoa(c, 30 + k * 66, 790 + (k % 2) * 30, 0.42, braco=(80 + 60 * abs(math.sin(t * 3 + k))) if k % 2 else 20,
-                   t=t + k, cor="#241A18")
+        sil_cor(c, 30 + k * 66, 790 + (k % 2) * 30, 0.42, 0.1, braco=(80 + 60 * abs(math.sin(t * 3 + k))) if k % 2 else 20,
+                t=t + k, nevoa=(214, 150, 96), luz=(255, 228, 160, 190), esc=0.1 + 0.45 * seg(p, 0.55, 1.0))
     # fim do dia: o céu vai escurecendo e as primeiras estrelas aparecem
     noite = seg(p, 0.72, 1.0)
     if noite > 0:
