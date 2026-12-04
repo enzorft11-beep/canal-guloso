@@ -103,6 +103,46 @@ def sombra_nuvem(c, t, y=800, a=22):
         c.elip((t * (10 + 4 * k) + k * 260) % (VW + 360) - 120, y + k * 46, 150, 22, (0, 0, 0, a))
 
 
+def _tom(cor, alvo, k, a=255):
+    """mistura uma cor #hex com um alvo (r,g,b) e devolve (r,g,b,a)."""
+    h = cor.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return (int(r + (alvo[0] - r) * k), int(g + (alvo[1] - g) * k), int(b + (alvo[2] - b) * k), a)
+
+
+def sil_cor(c, x, y, s, k, braco=0.0, t=0.0, nevoa=(200, 150, 100), luz=None, esc=0.0):
+    """Gente de costas, de longe: roupa e pele de verdade, tingidas pela névoa (k) e escurecidas pela noite (esc);
+    luz = cor da luz de contorno que desenha um fio claro nos ombros e na cabeça."""
+    pv = POVO[int(abs(x * 0.07 + y * 0.13)) % len(POVO)]
+    roupa = _tom(pv["roupa"], nevoa, k)
+    roupa = tuple(int(v * (1 - esc)) for v in roupa[:3]) + (255,)
+    pele = _tom(pv["pele"], nevoa, k)
+    pele = tuple(int(v * (1 - esc)) for v in pele[:3]) + (255,)
+    cab = _tom(pv["cabelo"], nevoa, k * 0.8)
+    cab = tuple(int(v * (1 - esc * 0.8)) for v in cab[:3]) + (255,)
+    resp = math.sin(t * 2) * 1.0 * s
+    # pernas
+    for sg in (-1, 1):
+        c.linha([(x + sg * 10 * s, y - 70 * s), (x + sg * 12 * s, y - 3 * s)], 13 * s, pele)
+    # corpo (roupa) e braço parado
+    c.poly([(x - 32 * s, y - 138 * s + resp), (x + 32 * s, y - 138 * s + resp),
+            (x + 26 * s, y - 62 * s), (x - 26 * s, y - 62 * s)], roupa)
+    c.linha([(x - 30 * s, y - 132 * s), (x - 36 * s, y - 80 * s)], 12 * s, pele)
+    # braço levantado
+    a = math.radians(braco)
+    ox, oy = x + 30 * s, y - 132 * s + resp
+    ex, ey = ox + math.sin(a) * 40 * s, oy + math.cos(a) * 40 * s
+    hx, hy = ex + math.sin(a) * 36 * s, ey + math.cos(a) * 36 * s
+    c.linha([(ox, oy), (ex, ey), (hx, hy)], 12 * s, pele)
+    # cabeça (cabelo por cima, de costas)
+    c.circ(x, y - 158 * s + resp, 20 * s, pele)
+    c.circ(x, y - 161 * s + resp, 20 * s, cab)
+    if luz:
+        c.linha([(x - 32 * s, y - 138 * s + resp), (x + 32 * s, y - 138 * s + resp)], 2.2 * s, luz)
+        c.linha([(x - 17 * s, y - 174 * s + resp), (x + 17 * s, y - 174 * s + resp)], 2.2 * s, luz)
+    return hx, hy
+
+
 # ------------------------------------------------------------------ adereços novos
 def torre(c, cx, yb, w=200, n=6.0, h=46, cor=TIJOLO, rampa=True, t=0.0):
     """Torre em degraus de tijolo. n = quantidade de andares (pode ser fracionária: o último ainda está subindo).
@@ -426,7 +466,7 @@ def cena_3(p, t):   # tijolos queimados no forno; betume no lugar da argamassa
     pilha_tijolos(c, 400, 770, 5, 4, 20, 10)
     caldeirao(c, 470, 800, 1.1, t)
     # luz do forno avermelhando quem está perto
-    brilho(c, 150, 780, 150, (255, 130, 50), 22, 3)
+    brilho(c, 150, 770, 200, (255, 170, 80), 9, 3)
     poeira(c, t, 16, 600, 900, (255, 200, 140), 100, 0.3)
     return c.saida()
 
@@ -483,14 +523,15 @@ def cena_5(p, t):   # "fazer um nome" e "ficar juntos": multidão de mãos dadas
             c.circ(360 + r * math.cos(ang), 316 + r * math.sin(ang) + 30 * final * final, 2.2 * (1 - final) + 0.6,
                    (255, 225, 150, int(240 * (1 - final))))
         anel(c, 360, 316, 30 + 110 * final, 180 * (1 - final), 3)
-    # filas de gente de mãos dadas, vibrando e erguendo os braços em onda
-    for fila, (y, s, cor) in enumerate(((690, 0.34, "#3A2A2A"), (740, 0.44, "#2A1E24"), (800, 0.56, "#1A1218"))):
+    # filas de gente de mãos dadas (de costas), vibrando e erguendo os braços em onda; quanto mais longe, mais névoa
+    for fila, (y, s, k, esc) in enumerate(((690, 0.34, 0.55, 0.0), (740, 0.44, 0.3, 0.05), (800, 0.56, 0.0, 0.12))):
         n = 11 - fila * 2
-        for k in range(n):
-            x = 20 + k * (VW - 40) / (n - 1)
-            braco = 20 + 140 * max(0.0, math.sin(t * 3.5 + k * 0.7 - fila)) * (0.35 + 0.65 * sub)
-            sil_pessoa(c, x, y + math.sin(t * 1.5 + k) * 1.5, s, braco=braco, t=t + k + fila, cor=cor)
-        c.linha([(20, y - 84 * s), (VW - 20, y - 84 * s)], 2.2, cor)
+        for q in range(n):
+            x = 20 + q * (VW - 40) / (n - 1)
+            braco = 20 + 140 * max(0.0, math.sin(t * 3.5 + q * 0.7 - fila)) * (0.35 + 0.65 * sub)
+            sil_cor(c, x, y + math.sin(t * 1.5 + q) * 1.5, s, k, braco=braco, t=t + q + fila,
+                    nevoa=(214, 150, 96), luz=(255, 228, 160, 200), esc=esc)
+        c.linha([(20, y - 84 * s), (VW - 20, y - 84 * s)], 2.2, (120, 76, 52, 200))
     poeira(c, t, 16, 560, 900, (255, 225, 170), 90, 0.2)
     return c.saida()
 
@@ -550,8 +591,15 @@ def cena_7(p, t):   # Deus desce para ver: luz imensa, torre minúscula; os oper
     # a luz: um cone enorme vindo do alto até a torre, com raios girando
     k = ease(seg(p, 0.1, 0.8))
     raios(c, 270, 10, 700, 12, t, int(34 * k))
-    c.poly([(240, 0), (300, 0), (400, 600), (140, 600)], (255, 236, 180, int(60 + 50 * k)))
-    c.poly([(255, 0), (285, 0), (330, 600), (210, 600)], (255, 246, 214, int(60 + 70 * k)))
+    c.poly([(222, 0), (318, 0), (440, 600), (100, 600)], (255, 214, 130, int(26 + 24 * k)))
+    c.poly([(240, 0), (300, 0), (400, 600), (140, 600)], (255, 222, 150, int(44 + 40 * k)))
+    c.poly([(255, 0), (285, 0), (330, 600), (210, 600)], (255, 240, 200, int(50 + 70 * k)))
+    # poeira de luz subindo dentro do cone
+    for m in range(34):
+        u = (t * 0.07 + m * 0.0291) % 1
+        xm = 270 + (((m * 53) % 100) - 50) * (0.4 + 2.4 * u) * 0.9
+        ym = 600 - 560 * u
+        c.circ(xm, ym, 1.6 + (m % 3) * 0.7, (255, 236, 170, int(150 * k * min(1, u * 6) * (1 - u * 0.7))))
     brilho(c, 270, 560 - 60 * (1 - k), 120, (255, 240, 190), int(70 * k), 4)
     c.rect(0, 640, VW, VH, "#2A2630")
     c.rect(0, 720, VW, VH, "#1E1B24")
@@ -570,7 +618,8 @@ def cena_7(p, t):   # Deus desce para ver: luz imensa, torre minúscula; os oper
     # os operários param e olham para cima
     for k2 in range(9):
         x = 30 + k2 * 60
-        sil_pessoa(c, x, 840 + (k2 % 2) * 26, 0.4, braco=(150 if k2 in (2, 6) else 10), t=t + k2, cor="#0C0A10")
+        sil_cor(c, x, 840 + (k2 % 2) * 26, 0.4, 0.15, braco=(150 if k2 in (2, 6) else 10), t=t + k2,
+                nevoa=(40, 40, 80), luz=(255, 226, 150, 150 + int(80 * k)), esc=0.55)
     return c.saida()
 
 
