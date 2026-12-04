@@ -156,7 +156,8 @@ def freq(semitom_de_a4):
     return 440.0 * 2 ** (semitom_de_a4 / 12)
 
 
-def trilha(ep, inicios, total):
+def trilha(ep, inicios, total, so_musica=False):
+    """so_musica=True gera só os acordes: sem impactos, sopros de transição nem efeitos sonoros."""
     n = int(total * SR)
     t = np.arange(n) / SR
     raiz = NOTAS[ep.get("tom") or TONS[(ep["n"] - 1) % len(TONS)]] - 9 - 12  # semitons relativos ao A4, oitava 3
@@ -185,7 +186,7 @@ def trilha(ep, inicios, total):
 
     # impactos e "whoosh" nas trocas de cena
     rng = np.random.default_rng(ep["n"])
-    for i, ini in enumerate(inicios):
+    for i, ini in enumerate([] if so_musica else inicios):
         a = int(ini * SR)
         L = int(1.8 * SR)
         if a + L > n:
@@ -202,7 +203,8 @@ def trilha(ep, inicios, total):
             ruido = np.convolve(ruido, np.ones(40) / 40, mode="same")
             env = np.linspace(0, 1, Lw) ** 2
             musica[w0:a] += ruido * env * 0.5
-    musica[:int(total * SR)] += sfx.camada(ep, inicios, total, len(musica))[:len(musica)]
+    if not so_musica:
+        musica[:int(total * SR)] += sfx.camada(ep, inicios, total, len(musica))[:len(musica)]
     # fade in/out
     fade = int(0.04 * SR)
     musica[:fade] *= np.linspace(0, 1, fade)
