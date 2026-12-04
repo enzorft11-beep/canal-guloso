@@ -1,11 +1,11 @@
 # Parte 5: A Torre de Babel, texto para a voz (Speechma, voz Felix)
 
-Cole só o texto do bloco abaixo, com **uma linha em branco entre cada trecho**. São 15 trechos, um por cena do vídeo, 167 palavras.
+Cole só o texto do bloco abaixo, com **uma linha em branco entre cada trecho**. São 15 trechos, um por cena do vídeo, 176 palavras.
 
 ```
 Todo mundo falava a mesma língua. Até que Deus desceu.
 
-Depois do dilúvio, a família de Noé só crescia.
+Depois do dilúvio, a família de Noé não parava de crescer. E todo mundo se entendia.
 
 Viajando juntos, acharam uma planície na terra de Sinar. E ficaram ali.
 
@@ -15,7 +15,7 @@ Aí disseram: vamos construir uma cidade e uma torre até o céu.
 
 Queriam um nome para si. E ficar juntos, para não se espalhar.
 
-A torre foi subindo. Tijolo por tijolo, andar por andar.
+A torre foi subindo, andar por andar. Mas tem um detalhe que quase ninguém percebe.
 
 Então Deus desceu para ver a cidade e a torre.
 
@@ -25,11 +25,11 @@ Então Deus confundiu a língua deles. Um não entendia mais o outro.
 
 As ordens não faziam mais sentido. A obra parou.
 
-E Deus os espalhou por toda a terra. O lugar ficou com o nome de Babel.
+E Deus os espalhou por toda a terra. Por isso o lugar se chama Babel.
 
-Guarda isso: em Atos 2, gente de muitas línguas ouviu a mesma mensagem, cada um na sua.
+Guarda isso: em Atos 2, cada um ouviu a mesma mensagem na sua língua.
 
-Parte 6: um homem sem filhos recebeu uma promessa: engrandecerei o teu nome.
+Parte 6: a um homem sem filhos veio uma promessa. Engrandecerei o teu nome.
 
 Até que Deus desceu.
 ```

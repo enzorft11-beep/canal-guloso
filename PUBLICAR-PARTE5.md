@@ -3,7 +3,7 @@
 **Status:** animação e capa prontas. Falta a narração (Felix) para gerar o vídeo final. Veja `VOZ-PARTE5.md`.
 
 Arquivos (pasta `serie-da-criacao-a-cruz/`):
-- `videos/parte5_torre_de_babel.mp4` (1080x1920). Por enquanto é a versão de teste sem voz (80 s). Com a voz sai o final, de cerca de 80 a 85 s.
+- `videos/parte5_torre_de_babel.mp4` (1080x1920). Por enquanto é a versão de teste sem voz (80 s). Com a voz sai o final, de cerca de 84 a 90 s.
 - `capas/capa_parte5_torre_de_babel.png`
 - Texto da voz: `VOZ-PARTE5.md`. Roteiro, câmera, cor e conferência bíblica: `ROTEIRO-PARTE5.md`.
 

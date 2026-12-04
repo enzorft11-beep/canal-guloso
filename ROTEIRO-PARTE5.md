@@ -1,6 +1,6 @@
 # Parte 5: A Torre de Babel (Gênesis 11:1-9)
 
-Série **Da Criação à Cruz**. Vertical 1080x1920, animação 2D plana (mesmo estilo das Partes 2 a 4). 15 cenas, 167 palavras. Duração prevista: cerca de 80 a 85 s com a voz.
+Série **Da Criação à Cruz**. Vertical 1080x1920, animação 2D plana (mesmo estilo das Partes 2 a 4). 15 cenas, 176 palavras. Duração prevista: cerca de 84 a 90 s com a voz.
 
 ## Por que é assim
 - **Gancho:** "Todo mundo falava a mesma língua. Até que Deus desceu." Nota 85,8 (FORTE) no avaliador de ganchos, a mais alta entre 6 testados. Também é a resposta direta ao final da Parte 4 ("falava a mesma língua. Até começarem a construir uma torre"): quem viu a Parte 4 reconhece a frase e a Parte 5 fecha a pergunta.
@@ -27,19 +27,19 @@ Série **Da Criação à Cruz**. Vertical 1080x1920, animação 2D plana (mesmo 
 | # | O que aparece | Fala | Texto na tela |
 |---|---|---|---|
 | 1 | A torre ao entardecer azul-roxo (igual ao fim da Parte 4). Uma luz desce do alto até o topo. | Todo mundo falava a mesma língua. Até que Deus desceu. | Até que Deus desceu |
-| 2 | Acampamento da família de Noé, a arca pousada no monte lá no fundo. Tendas e pessoas vão aparecendo. | Depois do dilúvio, a família de Noé só crescia. | A família crescia |
+| 2 | Acampamento da família de Noé, a arca pousada no monte lá no fundo. Tendas e pessoas vão aparecendo. | Depois do dilúvio, a família de Noé não parava de crescer. E todo mundo se entendia. | A família crescia |
 | 3 | Caravana atravessa uma planície reta e para. Alguém finca uma estaca com pano. | Viajando juntos, acharam uma planície na terra de Sinar. E ficaram ali. | Planície de Sinar |
 | 4 | Forno de tijolos aceso, tijolos secando, um homem moldando, caldeirão de betume fervendo. | Sem pedra, fizeram tijolos queimados. E betume no lugar da argamassa. | Tijolo, não pedra / Betume, não argamassa |
 | 5 | Roda de gente em volta do desenho da torre riscado no chão. Todos apontam para o alto. | Aí disseram: vamos construir uma cidade e uma torre até o céu. | Uma torre até o céu |
 | 6 | Multidão de mãos dadas diante da torre. Um estandarte com um sol sobe no mastro. | Queriam um nome para si. E ficar juntos, para não se espalhar. | Um nome / Juntos |
-| 7 | A torre cresce andar por andar. Cesto de tijolos sobe na roldana, fila de operários na rampa. | A torre foi subindo. Tijolo por tijolo, andar por andar. | Tijolo por tijolo |
+| 7 | A torre cresce andar por andar. Cesto de tijolos sobe na roldana, fila de operários na rampa. | A torre foi subindo, andar por andar. Mas tem um detalhe que quase ninguém percebe. | Tijolo por tijolo |
 | 8 | Céu noturno. Um cone de luz enorme desce até a torre, minúscula. Os operários param e olham para cima. | Então Deus desceu para ver a cidade e a torre. | Deus desceu para ver |
 | 9 | Corrente humana passando tijolos de mão em mão, rampa acima, tudo no mesmo ritmo. | Um só povo, uma só língua. E nada os impediria. | 1 povo / 1 língua |
 | 10 | Dois homens frente a frente se entendem (mesmo símbolo nos balões). Estala uma luz. Os balões mudam e aparece uma interrogação. | Então Deus confundiu a língua deles. Um não entendia mais o outro. | Ninguém se entendia |
 | 11 | Torre inacabada, andaimes vazios, cesto balançando no vento, tijolos pelo chão. Um vulto se afasta. | As ordens não faziam mais sentido. A obra parou. | A obra parou |
-| 12 | A torre vista de cima. Estradas saem em todas as direções, grupos de cores diferentes se afastam. | E Deus os espalhou por toda a terra. O lugar ficou com o nome de Babel. | Espalhados / Babel = confusão |
-| 13 | Gente de roupas variadas, uma chama sobre cada cabeça, cada um com um balão dourado em língua diferente. | Guarda isso: em Atos 2, gente de muitas línguas ouviu a mesma mensagem, cada um na sua. | Atos 2 |
-| 14 | Noite de estrelas. Um homem de cabelo branco com cajado olha para o alto, sob um feixe de luz. | Parte 6: um homem sem filhos recebeu uma promessa: engrandecerei o teu nome. | Parte 6 em breve |
+| 12 | A torre vista de cima. Estradas saem em todas as direções, grupos de cores diferentes se afastam. | E Deus os espalhou por toda a terra. Por isso o lugar se chama Babel. | Espalhados / Babel = confusão |
+| 13 | Gente de roupas variadas, uma chama sobre cada cabeça, cada um com um balão dourado em língua diferente. | Guarda isso: em Atos 2, cada um ouviu a mesma mensagem na sua língua. | Atos 2 |
+| 14 | Noite de estrelas. Um homem de cabelo branco com cajado olha para o alto, sob um feixe de luz. | Parte 6: a um homem sem filhos veio uma promessa. Engrandecerei o teu nome. | Parte 6 em breve |
 | 15 | Volta à torre e à luz que desce, como na cena 1. | Até que Deus desceu. | Até que Deus desceu |
 
 ## Câmera, cor e luz
