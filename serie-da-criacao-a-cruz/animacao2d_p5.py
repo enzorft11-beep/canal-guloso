@@ -289,7 +289,7 @@ def cena_2(p, t):   # a caravana chega a uma planície em Sinar e fica ali (para
         x = min(base, 60 + k * 44) if p > 0.7 else base
         if x < -60 or x > VW + 60:
             continue
-        y = 700 + (k % 3) * 26
+        y = 795 + (k % 3) * 22      # rostos logo abaixo da faixa da legenda (y 580 a 660)
         anda = (1 - parou)
         if k % 3 == 1:
             bicho(c, x, y - 4, 0.8, "ovelha", t * 1.2 + k, 1)
@@ -300,8 +300,8 @@ def cena_2(p, t):   # a caravana chega a uma planície em Sinar e fica ali (para
     # no fim: uma estaca com pano é fincada no chão, marcando o lugar
     k2 = ease(seg(p, 0.78, 0.98))
     if k2 > 0:
-        c.linha([(400, 760), (400, 760 - 90 * k2)], 3, "#4A2F1A")
-        c.poly([(400, 672), (400 + 30 * k2, 680), (400, 692)], "#B03A3A")
+        c.linha([(410, 850), (410, 850 - 110 * k2)], 3, "#4A2F1A")
+        c.poly([(410, 742), (410 + 34 * k2, 750), (410, 764)], "#B03A3A")
     return c.saida()
 
 
@@ -340,16 +340,13 @@ def cena_4(p, t):   # reunião em volta do desenho da torre no chão: "vamos con
     # a planta da torre riscada na terra
     for k in range(5):
         w = 190 - k * 34
-        c.linha([(270 - w / 2, 800 - k * 7), (270 + w / 2, 800 - k * 7), (270 + w / 2 - 6, 770 - k * 7),
-                 (270 - w / 2 + 6, 770 - k * 7), (270 - w / 2, 800 - k * 7)], 2.0, "#6E4A2A")
+        c.linha([(270 - w / 2, 850 - k * 7), (270 + w / 2, 850 - k * 7), (270 + w / 2 - 6, 820 - k * 7),
+                 (270 - w / 2 + 6, 820 - k * 7), (270 - w / 2, 850 - k * 7)], 2.0, "#6E4A2A")
     sobe = ease(seg(p, 0.35, 0.8))
-    posicoes = [(70, 760, 0.62, 0), (170, 736, 0.6, 1), (370, 736, 0.6, 2), (470, 760, 0.62, 3)]
+    posicoes = [(70, 815, 0.62, 0), (170, 790, 0.6, 1), (370, 790, 0.6, 2), (470, 815, 0.62, 3)]
     for k, (x, y, s, q) in enumerate(posicoes):
         ang = 30 + 125 * sobe if k in (1, 3) else 12 + 30 * sobe
         pessoa(c, x, y, s, t=t, bracos=(12, ang), expr="calma", fase=k, olhar=(1 if x < 270 else -1, -0.5), **POVO[q])
-    # o líder, no centro de trás, aponta para o alto
-    pessoa(c, 270, 700, 0.6, t=t, bracos=(10, 40 + 140 * sobe), expr="calma", olhar=(0, -1), **POVO[3])
-    c.linha([(240, 690), (214, 724)], 3, "#4A2F1A")
     # no ar, o desenho da torre "sobe" em luz: a ideia
     a = int(150 * sobe)
     topo_i = 480
@@ -441,23 +438,22 @@ def cena_8(p, t):   # um só povo, uma só língua: corrente humana passando tij
     c.zoom(1 + 0.1 * ease(p), 270, 600)
     ceu_e_colinas(c, M, t, horizonte=470)
     chao(c, M, 470)
-    torre(c, 370, 600, 180, 5, 46, "#B58A5A", rampa=False)
-    # rampa diagonal com a corrente de pessoas
-    c.poly([(0, 860), (0, 880), (420, 560), (440, 580)], "#6B4527")
+    torre(c, 400, 740, 190, 4.3, 46, "#B58A5A", rampa=False)
+    # rampa baixa com a corrente de pessoas (rostos abaixo da faixa da legenda, y 580 a 660)
+    c.poly([(0, 880), (0, 900), (440, 812), (440, 792)], "#6B4527")
     ciclo = (t * 1.1) % 1
     n = 8
     for k in range(n):
         x = 40 + k * 52
-        y = 846 - k * 36
-        s = 0.42 + 0.0 * k
+        y = 880 - 0.2 * x - 4
         passa = math.sin(ciclo * 2 * math.pi)
-        pessoa(c, x, y, s, t=t, bracos=(60 + 40 * passa, 100 - 40 * passa), expr="calma", fase=0,
+        pessoa(c, x, y, 0.42, t=t, bracos=(60 + 40 * passa, 100 - 40 * passa), expr="calma", fase=0,
                olhar=(1, -0.3), **POVO[k % 6])
     # tijolos viajando de mão em mão (todos no mesmo compasso)
     for j in range(5):
         u = ((t * 0.55) + j / 5) % 1
         px = 56 + u * (n - 1) * 52
-        py = 846 - u * (n - 1) * 36 - 78
+        py = 880 - 0.2 * px - 4 - 78
         tijolo(c, px - 8, py, 16, 8, TIJOLO)
     return c.saida()
 
@@ -474,17 +470,17 @@ def cena_9(p, t):   # confusão: no começo se entendem; a luz estala; depois ca
     expr_b = "calma" if antes else "espanto"
     mudou = ease(seg(p, 0.36, 0.5))
     mexe = 0 if antes else 14 * math.sin(t * 7)
-    pessoa(c, 140, 770, 1.0, t=t, bracos=(14, 70 + 40 * mudou + mexe * 0.3), expr=expr_a, olhar=(1, 0), **POVO[0])
-    pessoa(c, 400, 770, 1.0, t=t, bracos=(70 + 30 * mudou, 14), expr=expr_b, olhar=(-1, 0), fase=1.5, **POVO[1])
+    pessoa(c, 140, 855, 0.85, t=t, bracos=(14, 70 + 40 * mudou + mexe * 0.3), expr=expr_a, olhar=(1, 0), **POVO[0])
+    pessoa(c, 400, 855, 0.85, t=t, bracos=(70 + 30 * mudou, 14), expr=expr_b, olhar=(-1, 0), fase=1.5, **POVO[1])
     if antes:
-        balao(c, 150, 480, "tri", 1.15, 1)
-        balao(c, 390, 480, "tri", 1.15, -1)
+        balao(c, 150, 495, "tri", 1.15, 1)
+        balao(c, 390, 495, "tri", 1.15, -1)
     else:
         a = ease(seg(p, 0.5, 0.62))
-        balao(c, 140, 480, "ondas", 1.15 * (0.5 + 0.5 * a), 1)
-        balao(c, 400, 480, "pontos", 1.15 * (0.5 + 0.5 * a), -1)
+        balao(c, 140, 495, "ondas", 1.15 * (0.5 + 0.5 * a), 1)
+        balao(c, 400, 495, "pontos", 1.15 * (0.5 + 0.5 * a), -1)
         if p > 0.68:
-            balao(c, 270, 400, "interroga", 0.9, 1, fundo=(255, 255, 255, 220))
+            balao(c, 270, 405, "interroga", 0.9, 1, fundo=(255, 255, 255, 220))
     # estalo de luz quando a língua muda
     f = seg(p, 0.36, 0.5)
     if 0 < f < 1:
@@ -564,8 +560,9 @@ def cena_12(p, t):   # Atos 2 (leitura tradicional): chamas sobre cada um, líng
     k = ease(seg(p, 0.1, 0.5))
     feixe(c, 235, 305, 640, 120, 420, int(70 * k), (255, 232, 170))
     brilho(c, 270, 560, 140 * k, (255, 232, 170), int(50 * k), 4)
-    glifos = ["tri", "ondas", "pontos", "quad", "circ", "cruzes", "tri"]
-    pos = [(70, 780, 0.5), (160, 740, 0.52), (250, 790, 0.54), (350, 740, 0.52), (440, 790, 0.52), (110, 700, 0.4), (410, 700, 0.4)]
+    glifos = ["tri", "ondas", "pontos", "quad", "circ"]
+    # rostos, chamas e balões ficam abaixo da faixa da legenda (y 580 a 660)
+    pos = [(70, 885, 0.54), (165, 855, 0.54), (270, 890, 0.56), (375, 855, 0.54), (470, 885, 0.54)]
     for i, (x, y, s) in enumerate(pos):
         pessoa(c, x, y, s, t=t, bracos=(30 + 60 * k, 30 + 60 * k), expr="espanto" if i % 3 == 0 else "calma",
                fase=i, olhar=(0, -1), **POVO[i % 6])
@@ -588,13 +585,13 @@ def cena_13(p, t):   # gancho da Parte 6: um homem sem filhos, noite de estrelas
     c.rect(0, 640, VW, VH, "#10151F")
     c.poly([(0, 700), (120, 640), (270, 620), (420, 650), (540, 690), (540, 960), (0, 960)], "#0C1019")
     a = ease(seg(p, 0.1, 0.6))
-    feixe(c, 240, 300, 740, 200, 340, int(60 * a), (255, 232, 170))
-    brilho(c, 270, 700, 110 * a, (255, 232, 170), int(55 * a), 3)
+    feixe(c, 240, 300, 870, 200, 340, int(60 * a), (255, 232, 170))
+    brilho(c, 270, 800, 110 * a, (255, 232, 170), int(55 * a), 3)
     # tenda pequena ao fundo, acesa por dentro
-    tenda(c, 90, 700, 92, 60, "#3A3040", luz=0.7)
-    # o homem, de cabelo branco, com o cajado, olhando para o alto
-    pessoa(c, 270, 760, 0.95, t=t, bracos=(10, 22), expr="calma", olhar=(0, -1), **ABRAO)
-    c.linha([(318, 760), (322, 560)], 3.4, "#5A3E24")
+    tenda(c, 90, 760, 92, 60, "#3A3040", luz=0.7)
+    # o homem, de cabelo branco, com o cajado, olhando para o alto (rosto abaixo da legenda)
+    pessoa(c, 270, 860, 0.9, t=t, bracos=(10, 22), expr="calma", olhar=(0, -1), **ABRAO)
+    c.linha([(314, 860), (318, 660)], 3.4, "#5A3E24")
     return c.saida()
 
 
