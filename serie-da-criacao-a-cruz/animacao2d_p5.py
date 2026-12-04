@@ -2,20 +2,26 @@
 
 Color script (a cor acompanha a emoção):
   azul-roxo (a torre, igual ao fim da Parte 4) -> dia claro (a família cresce) -> laranja de fim de tarde
-  (a viagem) -> brasa e barro (os tijolos) -> dourado do trabalho (a torre sobe) -> azul-noite com luz
-  dourada (Deus desce) -> cinza frio (a obra para) -> areia vista de cima (espalhados) -> amanhecer
-  dourado (Atos 2) -> noite de estrelas (a promessa a Abrão) -> volta ao azul-roxo (loop).
+  (a viagem) -> brasa e barro (os tijolos) -> dourado do trabalho, o dia correndo até a noite (a torre sobe)
+  -> azul-noite com luz dourada (Deus desce) -> cinza frio (a obra para) -> areia vista de cima (espalhados)
+  -> amanhecer dourado (Atos 2) -> noite de estrelas (a promessa a Abrão) -> volta ao azul-roxo (loop).
 
 Linguagem de formas: o povo é o quadrado/retângulo (tijolo, torre, ordem); a luz é sempre redonda e suave.
 Deus nunca aparece como personagem: só luz (um feixe que desce até a torre).
 Sem violência na tela. Nada do que está aqui afirma o que Gênesis 11 não diz: a Bíblia não diz quem mandou
 construir, nem que a torre caiu. Diz que pararam de construir (Gn 11:8).
 
+Camadas de vida (para a imagem nunca ficar parada): pássaros, poeira, faíscas, sombra sob cada pessoa,
+sombra de nuvem, vento, raios de luz girando, anéis de luz, planos de detalhe dentro das cenas longas.
+
+Rostos sempre abaixo da faixa da legenda (y virtual 580 a 660), ou acima dela.
+
 render(i, p, t) vem de animacao2d.render(..., ep="parte5").
 """
 import math
 
-from animacao2d import (MOODS, PELE_ADAO, VH, VW, Tela, bicho, ceu_e_colinas, chao, ease, mix, pessoa, seg)
+from animacao2d import (MOODS, PELE_ADAO, VH, VW, Tela, bicho, ceu_e_colinas, chao, ease, mix, passaro,
+                        pessoa, seg)
 from animacao2d_p3 import brilho, feixe, lerp_mood, sil_pessoa
 from animacao2d_p4 import arca, casa_barro, ceu_faixas, fogueira, nuvens_pesadas
 
@@ -40,6 +46,61 @@ POVO = [
     dict(quem="adao", veste="pele", roupa="#7A5A9A", cabelo="#1A120C", pele="#8E5A3C"),
 ]
 ABRAO = dict(quem="adao", veste="pele", roupa="#E6DCC4", cabelo="#E8E8E8", pele=PELE_ADAO)
+
+
+# ------------------------------------------------------------------ camadas de vida
+def sombra(c, x, y, s, a=70):
+    """Sombra no chão sob a pessoa: dá peso e profundidade."""
+    c.elip(x, y + 1, 30 * s * 1.15, 6 * s * 1.15, (0, 0, 0, a))
+
+
+def gente(c, x, y, s, **kw):
+    sombra(c, x, y, s)
+    return pessoa(c, x, y, s, **kw)
+
+
+def poeira(c, t, n=24, y0=520, y1=900, cor=(255, 235, 190), a=90, vel=0.2):
+    for k in range(n):
+        u = (t * vel + k / n) % 1
+        x = (k * 73.3 + u * 60) % VW
+        y = y0 + (y1 - y0) * ((k * 37) % 100) / 100 - u * 30
+        c.circ(x, y, 1.2 + (k % 3) * 0.6, cor + (int(a * (1 - u)),))
+
+
+def aves(c, t, n, y, cor="#2B2B33", s=0.9, vel=18.0, fase=0.0):
+    """Bando de pássaros cruzando o céu."""
+    for k in range(n):
+        x = ((t * vel + k * 70 + fase * 100) % (VW + 160)) - 80
+        passaro(c, x, y + 14 * math.sin(t * 1.3 + k * 1.7) + k * 10, s * (0.8 + 0.1 * (k % 3)), t * 3 + k, cor)
+
+
+def raios(c, x, y, r, n, t, a, cor=(255, 236, 180)):
+    """Raios de luz que giram devagar a partir de um ponto."""
+    for k in range(n):
+        ang = t * 0.15 + k * 2 * math.pi / n
+        w = 0.07
+        c.poly([(x, y), (x + r * math.cos(ang - w), y + r * math.sin(ang - w)),
+                (x + r * math.cos(ang + w), y + r * math.sin(ang + w))],
+               cor + (max(0, int(a * (0.6 + 0.4 * math.sin(t * 1.7 + k)))),))
+
+
+def anel(c, x, y, r, a, larg=3.0, cor=(255, 240, 200)):
+    """Anel de luz que se expande (onda de choque)."""
+    if a <= 0 or r <= 0:
+        return
+    c.linha([(x + r * math.cos(i * math.pi / 20), y + r * math.sin(i * math.pi / 20)) for i in range(41)],
+            larg, cor + (int(min(255, a)),))
+
+
+def faiscas(c, x, y, t, n=10, alt=120.0, cor=(255, 190, 80), vel=0.7):
+    for k in range(n):
+        u = (t * vel + k / n) % 1
+        c.circ(x + math.sin(k * 5.1 + u * 6) * 20 * u, y - u * alt, 1.8 * (1 - u) + 0.6, cor + (int(230 * (1 - u)),))
+
+
+def sombra_nuvem(c, t, y=800, a=22):
+    for k in range(3):
+        c.elip((t * (10 + 4 * k) + k * 260) % (VW + 360) - 120, y + k * 46, 150, 22, (0, 0, 0, a))
 
 
 # ------------------------------------------------------------------ adereços novos
@@ -127,7 +188,7 @@ def forno(c, x, yb, s=1.0, t=0.0, fogo=1.0):
     c.rect(x + 36 * s, yb - 104 * s, x + 66 * s, yb - 96 * s, "#6E4630")
     boca = [(x + 26 * s * math.cos(a), yb - 30 * s * math.sin(a)) for a in [i * math.pi / 14 for i in range(15)]]
     c.poly(boca, "#1A0E0A")
-    brilho(c, x, yb - 14 * s, 60 * s * fogo, (255, 150, 60), int(90 * fogo), 3)
+    brilho(c, x, yb - 14 * s, (60 + 6 * math.sin(t * 13)) * s * fogo, (255, 150, 60), int(90 * fogo), 3)
     for k in range(3):
         f = 0.75 + 0.3 * math.sin(t * 10 + k * 2)
         c.poly([(x + (k - 1) * 10 * s - 6 * s, yb), (x + (k - 1) * 10 * s + 6 * s, yb),
@@ -136,6 +197,7 @@ def forno(c, x, yb, s=1.0, t=0.0, fogo=1.0):
         u = (t * 0.18 + k / 8) % 1
         c.elip(x + 51 * s + math.sin(u * 6 + k) * 8 * s + u * 26 * s, yb - 108 * s - u * 190 * s,
                (9 + 22 * u) * s, (7 + 15 * u) * s, (28, 24, 28, int(170 * (1 - u))))
+    faiscas(c, x + 51 * s, yb - 104 * s, t, 9, 150 * s, (255, 170, 70), 0.55)
 
 
 def caldeirao(c, x, yb, s=1.0, t=0.0):
@@ -230,6 +292,8 @@ def cena_0(p, t):   # gancho: a torre ao entardecer azul-roxo (igual ao fim da P
     c.rect(0, 560, VW, VH, "#8C7A5A")
     c.rect(0, 640, VW, VH, "#7A6A4E")
     nuvens_pesadas(c, t, 6, 40, (70, 60, 110, 200))
+    aves(c, t, 5, 150, "#241A38", 0.8, vel=16)
+    sombra_nuvem(c, t, 700, 20)
     topo = torre(c, 270, 640, 300, 6, 56, "#B58A5A", rampa=True, t=t)
     # operários minúsculos subindo e descendo a rampa
     for k in range(7):
@@ -240,10 +304,16 @@ def cena_0(p, t):   # gancho: a torre ao entardecer azul-roxo (igual ao fim da P
     ponta = topo + (0 - topo) * (1 - k) - 2
     c.poly([(262, ponta - 520), (278, ponta - 520), (330, ponta), (210, ponta)], (255, 236, 180, int(78 * k + 20)))
     c.poly([(268, ponta - 520), (272, ponta - 520), (292, ponta), (248, ponta)], (255, 248, 220, int(120 * k)))
+    raios(c, 270, ponta, 260, 9, t, int(46 * k))
     brilho(c, 270, ponta, 64 * (0.4 + 0.6 * k), (255, 232, 170), int(110 * k), 4)
     for i in range(10):
         u = (t * 0.22 + i / 10) % 1
         c.circ(270 + math.sin(u * 7 + i) * 38 * (0.3 + u), ponta + 10 - u * 260 * k, 1.8, (255, 236, 180, int(200 * (1 - u) * k)))
+    # pulso de luz quando a luz toca o topo
+    onda = seg(p, 0.82, 1.0)
+    if 0 < onda < 1:
+        anel(c, 270, topo, 20 + 150 * onda, 190 * (1 - onda), 3.5)
+    poeira(c, t, 18, 560, 880, (230, 210, 255), 60, 0.12)
     return c.saida()
 
 
@@ -252,10 +322,14 @@ def cena_1(p, t):   # recapitulação: depois do dilúvio, a família de Noé s�
     c = Tela()
     c.zoom(1 + 0.08 * ease(p), 270, 560)
     ceu_e_colinas(c, M, t)
+    aves(c, t, 4, 120, "#3A4A5A", 0.8, vel=13, fase=0.3)
     chao(c, M)
     # a arca pousada no monte, lá no fundo, pequena
     c.poly([(0, 520), (70, 470), (160, 440), (250, 480), (300, 520)], mix(M["col2"], "#000000", 0.18))
     arca(c, 140, 458, 120, 44, 1.0, porta=1.0)
+    for k in range(5):    # fumaça de fogueira ao longe
+        u = (t * 0.16 + k / 5) % 1
+        c.elip(235 + math.sin(u * 5) * 6 + u * 14, 740 - u * 90, 4 + 8 * u, 3 + 5 * u, (200, 200, 205, int(120 * (1 - u))))
     # tendas aparecem aos poucos (a família cresce)
     tendas = [(70, 620, 70, 54, "#C9A27A"), (190, 640, 76, 58, "#B88A5C"), (330, 624, 70, 54, "#D4B48A"),
               (450, 646, 80, 60, "#A97D52"), (120, 700, 86, 64, "#C79B6C"), (270, 712, 92, 68, "#B58A5C"),
@@ -270,19 +344,28 @@ def cena_1(p, t):   # recapitulação: depois do dilúvio, a família de Noé s�
     for k, (x, y, s, q) in enumerate(grupos):
         a = seg(p, 0.12 + k * 0.09, 0.3 + k * 0.09)
         if a > 0:
-            pessoa(c, x, y, s * (0.5 + 0.5 * ease(a)), t=t, bracos=(8, 12 + (k % 3) * 20), expr="calma",
-                   fase=k, olhar=(1 if k % 2 else -1, 0), **POVO[q])
+            gente(c, x, y, s * (0.5 + 0.5 * ease(a)), t=t, bracos=(8, 12 + (k % 3) * 20), expr="calma",
+                  fase=k, olhar=(1 if k % 2 else -1, 0), **POVO[q])
+    # criança correndo de um lado ao outro: a vida do acampamento
+    cx_ = (t * 60) % (VW + 80) - 40
+    gente(c, cx_, 870, 0.34, t=t, caminhar=t * 9, bracos=(40, 40), expr="calma", olhar=(1, 0), **POVO[2])
+    poeira(c, t, 16, 600, 900, (255, 255, 220), 80, 0.15)
     return c.saida()
 
 
-def cena_2(p, t):   # a caravana chega a uma planície em Sinar e fica ali (para e finca uma estaca)
+def cena_2(p, t):   # a caravana chega a uma planície em Sinar e fica ali; plano de detalhe na estaca
     M = MOODS["sinar"]
     c = Tela()
-    c.zoom(1 + 0.1 * ease(p), 150 + 240 * p, 600)
+    fim = ease(seg(p, 0.76, 0.97))                       # plano de detalhe: a câmera vai até a estaca
+    zx = 150 + 240 * p
+    ax, ay = zx + (410 - zx) * fim, 600 + (820 - 600) * fim
+    c.zoom(1 + 0.1 * ease(p) + 1.1 * fim, ax, ay)
     ceu_e_colinas(c, M, t, horizonte=520)
+    aves(c, t, 3, 140, "#5A2E2E", 0.8, vel=11, fase=0.6)
     chao(c, M, 520)
     for k in range(10):   # linhas de poeira no horizonte reto
         c.linha([(k * 58, 560 + (k % 3) * 40), (k * 58 + 36, 560 + (k % 3) * 40)], 1.4, (255, 235, 190, 60))
+    sombra_nuvem(c, t, 640, 20)
     parou = ease(seg(p, 0.72, 0.9))
     for k in range(10):
         base = -60 + (p * 1.1 + 0.55) * 560 - k * 52
@@ -291,17 +374,24 @@ def cena_2(p, t):   # a caravana chega a uma planície em Sinar e fica ali (para
             continue
         y = 795 + (k % 3) * 22      # rostos logo abaixo da faixa da legenda (y 580 a 660)
         anda = (1 - parou)
+        if anda > 0.3:               # poeira levantada pelos pés
+            for j in range(3):
+                c.elip(x - 12 - j * 11, y - 2 - j * 2, 5 + j * 2, 3 + j, (230, 205, 150, 80 - 22 * j))
         if k % 3 == 1:
+            sombra(c, x, y, 0.9)
             bicho(c, x, y - 4, 0.8, "ovelha", t * 1.2 + k, 1)
         else:
-            pessoa(c, x, y, 0.6, t=t, caminhar=t * 4.5 * anda + k, bracos=(8, 8), expr="calma",
-                   fase=k, olhar=(1, 0), **POVO[k % 6])
+            gente(c, x, y, 0.6, t=t, caminhar=t * 4.5 * anda + k, bracos=(8, 8), expr="calma",
+                  fase=k, olhar=(1, 0), **POVO[k % 6])
             c.rect(x - 17, y - 98, x + 10, y - 74, "#8B6A3C")     # trouxa nas costas
     # no fim: uma estaca com pano é fincada no chão, marcando o lugar
     k2 = ease(seg(p, 0.78, 0.98))
     if k2 > 0:
+        c.elip(410, 852, 16, 4, (0, 0, 0, 80))
         c.linha([(410, 850), (410, 850 - 110 * k2)], 3, "#4A2F1A")
-        c.poly([(410, 742), (410 + 34 * k2, 750), (410, 764)], "#B03A3A")
+        c.poly([(410, 742), (410 + 34 * k2, 750 + math.sin(t * 5) * 2), (410, 764)], "#B03A3A")
+        brilho(c, 410, 760, 26 * k2, (255, 225, 150), int(60 * k2), 3)
+    poeira(c, t, 20, 540, 900, (255, 225, 170), 90, 0.25)
     return c.saida()
 
 
@@ -317,17 +407,27 @@ def cena_3(p, t):   # tijolos queimados no forno; betume no lugar da argamassa
         for k in range(9):
             tijolo(c, 250 + k * 28 + r * 6, 640 + r * 22, 22, 10, TIJOLO if (k + r) % 2 else TIJOLO2)
     forno(c, 110, 660, 1.15, t, fogo=0.7 + 0.3 * ease(seg(p, 0, 0.3)))
+    # ar tremendo de calor sobre o forno
+    for k in range(5):
+        c.linha([(60 + k * 22 + math.sin(t * 5 + k) * 3, 590 - (t * 20 + k * 11) % 60),
+                 (66 + k * 22 + math.sin(t * 5 + k + 1) * 3, 570 - (t * 20 + k * 11) % 60)], 1.2, (255, 220, 170, 50))
     # operário moldando um tijolo e outro carregando para o forno
     bate = abs(math.sin(t * 4))
-    pessoa(c, 330, 800, 0.62, t=t, bracos=(30, 100 + 30 * bate), expr="calma", olhar=(-1, 0.5), **POVO[0])
+    gente(c, 330, 800, 0.62, t=t, bracos=(30, 100 + 30 * bate), expr="calma", olhar=(-1, 0.5), **POVO[0])
     c.rect(300, 720, 346, 732, "#6B4527")                 # forma de madeira
     tijolo(c, 308, 719 - 6 * bate, 28, 12, TIJOLO)
+    if bate < 0.12:                                       # lasca de barro quando o tijolo bate na forma
+        for k in range(4):
+            c.circ(318 + k * 8, 712 - k % 2 * 5, 1.6, (140, 100, 60, 200))
     u = (t * 0.25) % 1
-    pessoa(c, 250 - 120 * u + 100, 842, 0.5, t=t, caminhar=t * 4, bracos=(60, 60), expr="calma", olhar=(-1, 0), **POVO[1])
+    gente(c, 250 - 120 * u + 100, 842, 0.5, t=t, caminhar=t * 4, bracos=(60, 60), expr="calma", olhar=(-1, 0), **POVO[1])
     for k in range(3):
         tijolo(c, 218 - 120 * u + 100 + k * 6, 762 - k * 6, 18, 8, TIJOLO2)
     pilha_tijolos(c, 400, 770, 5, 4, 20, 10)
     caldeirao(c, 470, 800, 1.1, t)
+    # luz do forno avermelhando quem está perto
+    brilho(c, 150, 780, 150, (255, 130, 50), 22, 3)
+    poeira(c, t, 16, 600, 900, (255, 200, 140), 100, 0.3)
     return c.saida()
 
 
@@ -336,6 +436,7 @@ def cena_4(p, t):   # reunião em volta do desenho da torre no chão: "vamos con
     c = Tela()
     c.zoom(1 + 0.12 * ease(p), 270, 640)
     ceu_e_colinas(c, M, t, horizonte=500)
+    aves(c, t, 3, 130, "#5A2E2E", 0.8, vel=12)
     chao(c, M, 500)
     # a planta da torre riscada na terra
     for k in range(5):
@@ -346,13 +447,20 @@ def cena_4(p, t):   # reunião em volta do desenho da torre no chão: "vamos con
     posicoes = [(70, 815, 0.62, 0), (170, 790, 0.6, 1), (370, 790, 0.6, 2), (470, 815, 0.62, 3)]
     for k, (x, y, s, q) in enumerate(posicoes):
         ang = 30 + 125 * sobe if k in (1, 3) else 12 + 30 * sobe
-        pessoa(c, x, y, s, t=t, bracos=(12, ang), expr="calma", fase=k, olhar=(1 if x < 270 else -1, -0.5), **POVO[q])
-    # no ar, o desenho da torre "sobe" em luz: a ideia
+        gente(c, x, y, s, t=t, bracos=(12, ang), expr="calma", fase=k, olhar=(1 if x < 270 else -1, -0.5), **POVO[q])
+    # no ar, o desenho da torre "sobe" em luz: a ideia; poeira dourada sobe até ele
     a = int(150 * sobe)
     topo_i = 480
     for k in range(6):
         w = 120 - k * 16
         c.rect(270 - w / 2, topo_i - k * 18 + 6, 270 + w / 2, topo_i - k * 18 + 22, (255, 232, 170, a))
+    if sobe > 0.05:
+        faiscas(c, 270, 830, t, 14, 330, (255, 225, 150), 0.5)
+        brilho(c, 270, topo_i - 40, 90 * sobe, (255, 232, 170), int(50 * sobe), 3)
+        onda = seg(p, 0.7, 0.95)
+        if 0 < onda < 1:
+            anel(c, 270, topo_i - 40, 30 + 120 * onda, 150 * (1 - onda), 3)
+    poeira(c, t, 18, 560, 900, (255, 225, 170), 90, 0.2)
     return c.saida()
 
 
@@ -361,26 +469,41 @@ def cena_5(p, t):   # "fazer um nome" e "ficar juntos": multidão de mãos dadas
     c = Tela()
     c.zoom(1 + 0.08 * ease(p), 270, 600)
     ceu_e_colinas(c, M, t, horizonte=480)
+    aves(c, t, 4, 120, "#6A3E2A", 0.8, vel=14, fase=0.5)
     chao(c, M, 480)
     torre(c, 270, 600, 210, 4.2, 54, "#B58A5A", rampa=False)
-    estandarte(c, 330, 600, 330, ease(seg(p, 0.15, 0.85)), t)
-    # filas de gente de mãos dadas
+    sub = ease(seg(p, 0.15, 0.85))
+    estandarte(c, 330, 600, 330, sub, t)
+    # quando a bandeira chega ao alto, explode uma chuva de brilho dourado
+    final = seg(p, 0.85, 1.0)
+    if final > 0:
+        for k in range(30):
+            ang = k * 2 * math.pi / 30 + 0.3
+            r = 20 + 130 * final * (0.5 + 0.5 * ((k * 37) % 10) / 10)
+            c.circ(360 + r * math.cos(ang), 316 + r * math.sin(ang) + 30 * final * final, 2.2 * (1 - final) + 0.6,
+                   (255, 225, 150, int(240 * (1 - final))))
+        anel(c, 360, 316, 30 + 110 * final, 180 * (1 - final), 3)
+    # filas de gente de mãos dadas, vibrando e erguendo os braços em onda
     for fila, (y, s, cor) in enumerate(((690, 0.34, "#3A2A2A"), (740, 0.44, "#2A1E24"), (800, 0.56, "#1A1218"))):
         n = 11 - fila * 2
         for k in range(n):
             x = 20 + k * (VW - 40) / (n - 1)
-            sil_pessoa(c, x, y + math.sin(t * 1.5 + k) * 1.5, s, braco=150 if k % 4 == 0 else 20, t=t + k + fila, cor=cor)
-        # as mãos se dão: linha ligando um ao outro na altura da cintura
+            braco = 20 + 140 * max(0.0, math.sin(t * 3.5 + k * 0.7 - fila)) * (0.35 + 0.65 * sub)
+            sil_pessoa(c, x, y + math.sin(t * 1.5 + k) * 1.5, s, braco=braco, t=t + k + fila, cor=cor)
         c.linha([(20, y - 84 * s), (VW - 20, y - 84 * s)], 2.2, cor)
+    poeira(c, t, 16, 560, 900, (255, 225, 170), 90, 0.2)
     return c.saida()
 
 
-def cena_6(p, t):   # a torre vai subindo, andar por andar; todo mundo trabalhando
-    M = MOODS["dourado"]
+def cena_6(p, t):   # a torre vai subindo andar por andar; o dia corre do amanhecer à noite (tempo passando)
+    pr = ease(p)
+    M = dict(lerp_mood("sinar", "dourado", min(1, pr * 1.6)))
+    M["sx"], M["sy"] = 40 + 460 * pr, 330 - 240 * math.sin(math.pi * pr)
     c = Tela()
     z = 1.6 - 0.6 * ease(p)
     c.zoom(z, 270, 660)
     ceu_e_colinas(c, M, t, horizonte=520)
+    aves(c, t, 3, 110, "#4A3A2A", 0.8, vel=12, fase=0.2)
     chao(c, M, 520)
     n = 3.0 + 4.5 * ease(p)
     topo = torre(c, 270, 660, 250, n, 54, "#B58A5A", rampa=True, t=t)
@@ -402,6 +525,13 @@ def cena_6(p, t):   # a torre vai subindo, andar por andar; todo mundo trabalhan
     for k in range(8):
         sil_pessoa(c, 30 + k * 66, 790 + (k % 2) * 30, 0.42, braco=(80 + 60 * abs(math.sin(t * 3 + k))) if k % 2 else 20,
                    t=t + k, cor="#241A18")
+    # fim do dia: o céu vai escurecendo e as primeiras estrelas aparecem
+    noite = seg(p, 0.72, 1.0)
+    if noite > 0:
+        c.rect(0, 0, VW, VH, (20, 24, 60, int(120 * noite)))
+        estrelas(c, t, 36, 380, 0.2)
+        for k in range(5):   # tochas acesas nos andaimes
+            brilho(c, 372 + (k % 2) * 40, 600 - k * 52, 22, (255, 170, 70), int(90 * noite), 2)
     return c.saida()
 
 
@@ -410,14 +540,16 @@ def cena_7(p, t):   # Deus desce para ver: luz imensa, torre minúscula; os oper
     c = Tela()
     c.zoom(1.0 + 0.35 * ease(p), 270, 640)
     ceu_faixas(c, M, 0, 640)
+    estrelas(c, t, 50, 400, 0.25)
     # nuvens se abrindo ao redor da luz
     ab = ease(seg(p, 0.05, 0.6))
     for k in range(10):
         lado = -1 if k % 2 == 0 else 1
         x = 270 + lado * (70 + 36 * (k // 2) + 110 * ab)
         c.elip(x, 90 + (k // 2) * 50, 90, 32, (28, 34, 60, 235))
-    # a luz: um cone enorme vindo do alto até a torre
+    # a luz: um cone enorme vindo do alto até a torre, com raios girando
     k = ease(seg(p, 0.1, 0.8))
+    raios(c, 270, 10, 700, 12, t, int(34 * k))
     c.poly([(240, 0), (300, 0), (400, 600), (140, 600)], (255, 236, 180, int(60 + 50 * k)))
     c.poly([(255, 0), (285, 0), (330, 600), (210, 600)], (255, 246, 214, int(60 + 70 * k)))
     brilho(c, 270, 560 - 60 * (1 - k), 120, (255, 240, 190), int(70 * k), 4)
@@ -425,6 +557,16 @@ def cena_7(p, t):   # Deus desce para ver: luz imensa, torre minúscula; os oper
     c.rect(0, 720, VW, VH, "#1E1B24")
     topo = torre(c, 270, 700, 180, 6.5, 40, mix("#B58A5A", "#2A1A30", 0.4), rampa=False)
     brilho(c, 270, topo, 70, (255, 236, 180), int(60 + 50 * k), 3)
+    # onda de luz quando Deus chega
+    onda = seg(p, 0.45, 0.8)
+    if 0 < onda < 1:
+        anel(c, 270, topo + 10, 20 + 330 * onda, 210 * (1 - onda), 4)
+        anel(c, 270, topo + 10, 10 + 230 * onda, 150 * (1 - onda), 2.4)
+    # pássaros assustados saem voando para o alto e para fora
+    for i in range(7):
+        u = seg(p, 0.42 + i * 0.012, 1.0)
+        if u > 0:
+            passaro(c, 200 + i * 20 + (i - 3) * 80 * u, 600 - 420 * u - i * 6, 0.8, t * 5 + i, "#06060C")
     # os operários param e olham para cima
     for k2 in range(9):
         x = 30 + k2 * 60
@@ -432,13 +574,16 @@ def cena_7(p, t):   # Deus desce para ver: luz imensa, torre minúscula; os oper
     return c.saida()
 
 
-def cena_8(p, t):   # um só povo, uma só língua: corrente humana passando tijolos, tudo no mesmo ritmo
+def cena_8(p, t):   # um só povo, uma só língua: corrente humana passando tijolos, a torre sobe tijolo a tijolo
     M = MOODS["dourado"]
     c = Tela()
     c.zoom(1 + 0.1 * ease(p), 270, 600)
     ceu_e_colinas(c, M, t, horizonte=470)
+    aves(c, t, 4, 130, "#4A3A2A", 0.8, vel=14, fase=0.7)
     chao(c, M, 470)
-    torre(c, 400, 740, 190, 4.3, 46, "#B58A5A", rampa=False)
+    topo = torre(c, 400, 740, 190, 4.3 + 1.1 * ease(p), 46, "#B58A5A", rampa=False)
+    faiscas(c, 400, topo, t, 8, 50, (255, 225, 150), 0.8)
+    brilho(c, 400, topo, 40, (255, 232, 170), 40, 3)
     # rampa baixa com a corrente de pessoas (rostos abaixo da faixa da legenda, y 580 a 660)
     c.poly([(0, 880), (0, 900), (440, 812), (440, 792)], "#6B4527")
     ciclo = (t * 1.1) % 1
@@ -447,18 +592,20 @@ def cena_8(p, t):   # um só povo, uma só língua: corrente humana passando tij
         x = 40 + k * 52
         y = 880 - 0.2 * x - 4
         passa = math.sin(ciclo * 2 * math.pi)
-        pessoa(c, x, y, 0.42, t=t, bracos=(60 + 40 * passa, 100 - 40 * passa), expr="calma", fase=0,
-               olhar=(1, -0.3), **POVO[k % 6])
+        gente(c, x, y, 0.42, t=t, bracos=(60 + 40 * passa, 100 - 40 * passa), expr="calma", fase=0,
+              olhar=(1, -0.3), **POVO[k % 6])
     # tijolos viajando de mão em mão (todos no mesmo compasso)
     for j in range(5):
         u = ((t * 0.55) + j / 5) % 1
         px = 56 + u * (n - 1) * 52
         py = 880 - 0.2 * px - 4 - 78
+        brilho(c, px, py - 4, 14, (255, 225, 150), 38, 2)
         tijolo(c, px - 8, py, 16, 8, TIJOLO)
+    poeira(c, t, 16, 560, 900, (255, 230, 170), 90, 0.25)
     return c.saida()
 
 
-def cena_9(p, t):   # confusão: no começo se entendem; a luz estala; depois cada fala vira um símbolo diferente
+def cena_9(p, t):   # confusão: no começo se entendem; a luz estala; as palavras viram símbolos que se chocam
     M = lerp_mood("dourado", "frio", ease(seg(p, 0.3, 0.6)))
     c = Tela()
     c.zoom(1.0, 270, 560)
@@ -470,25 +617,51 @@ def cena_9(p, t):   # confusão: no começo se entendem; a luz estala; depois ca
     expr_b = "calma" if antes else "espanto"
     mudou = ease(seg(p, 0.36, 0.5))
     mexe = 0 if antes else 14 * math.sin(t * 7)
-    pessoa(c, 140, 855, 0.85, t=t, bracos=(14, 70 + 40 * mudou + mexe * 0.3), expr=expr_a, olhar=(1, 0), **POVO[0])
-    pessoa(c, 400, 855, 0.85, t=t, bracos=(70 + 30 * mudou, 14), expr=expr_b, olhar=(-1, 0), fase=1.5, **POVO[1])
+    tremor = 0.0 if antes else 0.035 * math.sin(t * 11)
+    gente(c, 140, 855, 0.85, t=t, bracos=(14, 70 + 40 * mudou + mexe * 0.3), expr=expr_a, olhar=(1, 0),
+          inclina=tremor, **POVO[0])
+    gente(c, 400, 855, 0.85, t=t, bracos=(70 + 30 * mudou, 14), expr=expr_b, olhar=(-1, 0), fase=1.5,
+          inclina=-tremor, **POVO[1])
     if antes:
-        balao(c, 150, 495, "tri", 1.15, 1)
-        balao(c, 390, 495, "tri", 1.15, -1)
+        pulso = 1 + 0.05 * math.sin(t * 6)
+        balao(c, 150, 495, "tri", 1.15 * pulso, 1)
+        balao(c, 390, 495, "tri", 1.15 * pulso, -1)
+        # no começo as palavras se encontram no meio e combinam (brilho dourado)
+        for k in range(5):
+            u = (t * 0.6 + k / 5) % 1
+            c.circ(150 + 120 * u, 540 + 8 * math.sin(u * 9 + k), 3.2, (255, 225, 150, int(220 * math.sin(u * math.pi))))
+            c.circ(390 - 120 * u, 540 + 8 * math.sin(u * 9 + k + 2), 3.2, (255, 225, 150, int(220 * math.sin(u * math.pi))))
     else:
         a = ease(seg(p, 0.5, 0.62))
         balao(c, 140, 495, "ondas", 1.15 * (0.5 + 0.5 * a), 1)
         balao(c, 400, 495, "pontos", 1.15 * (0.5 + 0.5 * a), -1)
         if p > 0.68:
             balao(c, 270, 405, "interroga", 0.9, 1, fundo=(255, 255, 255, 220))
+        # símbolos que saem de cada boca, se encontram no meio e se chocam (a língua não casa)
+        tipos_e = ["ondas", "tri", "quad", "ondas", "cruzes"]
+        tipos_d = ["pontos", "circ", "pontos", "cruzes", "circ"]
+        for k in range(5):
+            u = (t * 0.7 + k / 5) % 1
+            alfa = int(255 * min(1, u * 5) * (1 - max(0, (u - 0.8) / 0.2)))
+            y = 520 + 10 * math.sin(u * 8 + k)
+            if u < 0.82:
+                _glifo(c, 160 + 100 * u, y, tipos_e[k], 1.1, (255, 240, 200, alfa))
+                _glifo(c, 380 - 100 * u, y + 14, tipos_d[k], 1.1, (255, 240, 200, alfa))
+            else:   # choque: faíscas vermelhas no ponto do encontro
+                v = (u - 0.82) / 0.18
+                for j in range(6):
+                    ang = j * math.pi / 3 + k
+                    c.circ(270 + 28 * v * math.cos(ang), y + 28 * v * math.sin(ang), 2.4 * (1 - v) + 0.5,
+                           (230, 70, 60, int(230 * (1 - v))))
     # estalo de luz quando a língua muda
     f = seg(p, 0.36, 0.5)
     if 0 < f < 1:
         c.rect(0, 0, VW, VH, (255, 245, 210, int(150 * (1 - f))))
+        anel(c, 270, 560, 20 + 300 * f, 220 * (1 - f), 4)
     return c.saida()
 
 
-def cena_10(p, t):   # a obra parou: andaimes vazios, cestos caídos, silêncio, vento, um vulto indo embora
+def cena_10(p, t):   # a obra parou: andaimes vazios, cestos caídos, silêncio, vento, um corvo, um vulto indo embora
     M = dict(ceu=["#5C6068", "#6C7078", "#80848C", "#989CA4"], sol="#C8CCD2", sx=420, sy=170,
              col1="#6B6E75", col2="#5C5F66", chao="#6E6A62", chao2="#5E5A54", tronco="#35363B", folha="#4B4E54")
     c = Tela()
@@ -497,8 +670,11 @@ def cena_10(p, t):   # a obra parou: andaimes vazios, cestos caídos, silêncio,
     nuvens_pesadas(c, t, 6, 70, (84, 88, 96, 230))
     c.rect(0, 560, VW, VH, M["chao"])
     c.rect(0, 660, VW, VH, M["chao2"])
+    sombra_nuvem(c, t, 700, 26)
     topo = torre(c, 270, 640, 270, 6.4, 54, mix("#B58A5A", "#6A6A70", 0.55), rampa=True)
     andaime(c, 330, 400, 640, topo + 4)
+    # um corvo pousado no alto do andaime, olhando a obra parada
+    passaro(c, 396, topo + 2, 1.0, 0.0, "#101014")
     # roldana parada, cesto pendurado balançando devagar com o vento
     c.linha([(150, 640), (150, topo - 20)], 4, "#4A3A2A")
     c.linha([(150, topo - 20), (220, topo)], 3, "#4A3A2A")
@@ -509,17 +685,21 @@ def cena_10(p, t):   # a obra parou: andaimes vazios, cestos caídos, silêncio,
     for k in range(7):
         tijolo(c, 60 + (k * 53) % 400, 700 + (k * 37) % 80, 18, 9, mix(TIJOLO, "#444444", 0.4))
     c.poly([(380, 760), (430, 748), (440, 780), (390, 790)], "#6A5A3C")
-    # vento levantando poeira
+    # vento levantando poeira, e um redemoinho de pó
     for k in range(18):
         u = (t * 0.5 + k / 18) % 1
         c.linha([(u * (VW + 80) - 40, 600 + (k * 43) % 220), (u * (VW + 80) - 4, 604 + (k * 43) % 220)], 1.5, (210, 205, 190, 90))
+    for k in range(26):
+        ang = t * 5 + k * 0.5
+        r = 4 + k * 1.7
+        c.circ(150 + r * math.cos(ang) + 12 * math.sin(t * 0.7), 810 - k * 6, 1.6, (200, 190, 170, 120))
     # um vulto sozinho se afastando
     u = ease(seg(p, 0.1, 1.0))
     sil_pessoa(c, 330 - 250 * u, 790, 0.3 * (1 - 0.35 * u), braco=15, t=t * 1.4, cor="#1A1A20")
     return c.saida()
 
 
-def cena_11(p, t):   # espalhados: a torre vista de cima e estradas saindo em todas as direções
+def cena_11(p, t):   # espalhados: a torre vista de cima girando devagar e estradas saindo em todas as direções
     c = Tela()
     z = 1.5 - 0.4 * ease(p)          # nunca abaixo de 1.1, para a areia cobrir a tela inteira
     c.zoom(z, 270, 480)
@@ -527,27 +707,36 @@ def cena_11(p, t):   # espalhados: a torre vista de cima e estradas saindo em to
     for k in range(12):
         c.circ((k * 131) % VW, (k * 211) % VH, 40 + (k % 3) * 20, (185, 148, 90, 60))
     cx, cy = 270, 480
+    ang0 = 0.5 * ease(p)
+    ca, sa = math.cos(ang0), math.sin(ang0)
+
+    def R(x, y):
+        dx, dy = x - cx, y - cy
+        return (cx + dx * ca - dy * sa, cy + dx * sa + dy * ca)
+
     dirs = 8
     cores = ["#B03A3A", "#4F7A8A", "#9A5A7A", "#C9A23E", "#5E8A5A", "#7A5A9A", "#E08A3E", "#3A6A9A"]
     for k in range(dirs):
         a = k * 2 * math.pi / dirs + 0.3
         ex, ey = cx + math.cos(a) * 330, cy + math.sin(a) * 470
-        c.linha([(cx, cy), (ex, ey)], 8, (140, 100, 60, 190))
-        # grupo caminhando para fora (cada grupo uma cor), mais longe conforme p
+        c.linha([R(cx, cy), R(ex, ey)], 8, (140, 100, 60, 190))
+        # grupo caminhando para fora (cada grupo uma cor), mais longe conforme p, deixando poeira atrás
         for j in range(6):
             u = ease(seg(p, 0.05 + 0.02 * k, 1.0)) * 0.92 - j * 0.035
             if u <= 0.1:
                 continue
-            gx = cx + (ex - cx) * u + math.sin(j * 3 + k) * 7
-            gy = cy + (ey - cy) * u + math.cos(j * 2 + k) * 7
+            gx, gy = R(cx + (ex - cx) * u + math.sin(j * 3 + k) * 7, cy + (ey - cy) * u + math.cos(j * 2 + k) * 7)
+            rx, ry = R(cx + (ex - cx) * (u - 0.05), cy + (ey - cy) * (u - 0.05))
+            c.circ(rx, ry, 6 + j, (200, 160, 110, 50))
             c.circ(gx, gy + 3, 9, (0, 0, 0, 50))
             c.circ(gx, gy, 8, cores[k])
             c.circ(gx - 2, gy - 2, 3.6, mix(cores[k], "#FFFFFF", 0.45))
-    # a torre de cima: quadrados concêntricos (abandonada, no centro)
+    # a torre de cima: quadrados concêntricos (abandonada, no centro), girando junto
     for i, (w, cor) in enumerate(((150, "#8E5535"), (124, "#A06540"), (98, "#B8774A"), (72, "#C98A58"), (46, "#D49C6A"))):
-        c.rect(cx - w / 2, cy - w / 2, cx + w / 2, cy + w / 2, cor)
-        c.linha([(cx - w / 2, cy - w / 2), (cx + w / 2, cy - w / 2), (cx + w / 2, cy + w / 2),
-                 (cx - w / 2, cy + w / 2), (cx - w / 2, cy - w / 2)], 1.0, (0, 0, 0, 50))
+        h2 = w / 2
+        quad = [R(cx - h2, cy - h2), R(cx + h2, cy - h2), R(cx + h2, cy + h2), R(cx - h2, cy + h2)]
+        c.poly(quad, cor)
+        c.linha(quad + [quad[0]], 1.0, (0, 0, 0, 50))
     return c.saida()
 
 
@@ -558,40 +747,65 @@ def cena_12(p, t):   # Atos 2 (leitura tradicional): chamas sobre cada um, líng
     ceu_e_colinas(c, M, t, horizonte=480)
     chao(c, M, 480)
     k = ease(seg(p, 0.1, 0.5))
+    raios(c, 270, 460, 560, 12, t, int(38 * k))
     feixe(c, 235, 305, 640, 120, 420, int(70 * k), (255, 232, 170))
     brilho(c, 270, 560, 140 * k, (255, 232, 170), int(50 * k), 4)
     glifos = ["tri", "ondas", "pontos", "quad", "circ"]
     # rostos, chamas e balões ficam abaixo da faixa da legenda (y 580 a 660)
     pos = [(70, 885, 0.54), (165, 855, 0.54), (270, 890, 0.56), (375, 855, 0.54), (470, 885, 0.54)]
     for i, (x, y, s) in enumerate(pos):
-        pessoa(c, x, y, s, t=t, bracos=(30 + 60 * k, 30 + 60 * k), expr="espanto" if i % 3 == 0 else "calma",
-               fase=i, olhar=(0, -1), **POVO[i % 6])
-        a = seg(p, 0.3 + i * 0.07, 0.45 + i * 0.07)
+        gente(c, x, y, s, t=t, bracos=(30 + 60 * k, 30 + 60 * k), expr="espanto" if i % 3 == 0 else "calma",
+              fase=i, olhar=(0, -1), **POVO[i % 6])
+        ini = 0.3 + i * 0.07
+        a = seg(p, ini, ini + 0.15)
         if a > 0:
             topo_y = y - 158 * 1.15 * s - 14
             chama(c, x, topo_y, 0.9 * s * 1.6, t, int(255 * a), i)
-            # a mensagem de cada um aparece na língua dele (símbolo diferente), mas todas em dourado
-            balao(c, x, topo_y - 66 * s * 1.6, glifos[i], 0.8 * (0.6 + 0.4 * a), 1,
+            # anel de luz quando a chama acende sobre a pessoa
+            acende = seg(p, ini, ini + 0.12)
+            if 0 < acende < 1:
+                anel(c, x, topo_y - 8, 10 + 60 * acende, 200 * (1 - acende), 2.6)
+            by = topo_y - 66 * s * 1.6
+            # fio de luz ligando cada língua à mesma mensagem, no centro
+            c.linha([(x, by - 8), (270 + (x - 270) * 0.25, 520)], 1.6, (255, 226, 150, int(110 * a)))
+            pulso = 1 + 0.07 * math.sin(t * 4 + i)
+            balao(c, x, by, glifos[i], 0.8 * (0.6 + 0.4 * a) * pulso, 1,
                   fundo=(255, 236, 180, int(235 * a)), tinta="#8A5A1A")
+    brilho(c, 270, 520, 36 * k, (255, 240, 190), int(90 * k), 3)
+    poeira(c, t, 20, 560, 900, (255, 235, 180), 110, 0.3)
     return c.saida()
 
 
-def cena_13(p, t):   # gancho da Parte 6: um homem sem filhos, noite de estrelas e uma luz sobre ele
+def cena_13(p, t):   # gancho da Parte 6: um homem sem filhos, noite de estrelas, uma estrela cadente e uma luz sobre ele
     M = MOODS["noite"] if "noite" in MOODS else dict(ceu=["#141A2B", "#1B2338", "#242E48", "#2F3B5A"])
     c = Tela()
     c.zoom(1 + 0.18 * ease(p), 270, 520)
     ceu_faixas(c, M, 0, 640)
     estrelas(c, t, 90, 560)
+    # estrela cadente atravessando o céu
+    u = seg(p, 0.42, 0.62)
+    if 0 < u < 1:
+        hx, hy = 40 + 330 * u, 60 + 170 * u
+        for j in range(8):
+            c.circ(hx - j * 11, hy - j * 5.1, 3.2 - j * 0.35, (255, 244, 214, int(230 * (1 - j / 8) * (1 - 0.5 * u))))
     c.rect(0, 640, VW, VH, "#10151F")
     c.poly([(0, 700), (120, 640), (270, 620), (420, 650), (540, 690), (540, 960), (0, 960)], "#0C1019")
     a = ease(seg(p, 0.1, 0.6))
     feixe(c, 240, 300, 870, 200, 340, int(60 * a), (255, 232, 170))
     brilho(c, 270, 800, 110 * a, (255, 232, 170), int(55 * a), 3)
-    # tenda pequena ao fundo, acesa por dentro
+    # tenda pequena ao fundo, acesa por dentro, com fumaça fina
     tenda(c, 90, 760, 92, 60, "#3A3040", luz=0.7)
+    for k in range(6):
+        v = (t * 0.2 + k / 6) % 1
+        c.circ(96 + math.sin(v * 5 + k) * 6, 700 - v * 90, 3 + 7 * v, (180, 180, 195, int(110 * (1 - v))))
     # o homem, de cabelo branco, com o cajado, olhando para o alto (rosto abaixo da legenda)
-    pessoa(c, 270, 860, 0.9, t=t, bracos=(10, 22), expr="calma", olhar=(0, -1), **ABRAO)
+    gente(c, 270, 860, 0.9, t=t, bracos=(10, 22), expr="calma", olhar=(0, -1), **ABRAO)
     c.linha([(314, 860), (318, 660)], 3.4, "#5A3E24")
+    # vaga-lumes
+    for k in range(14):
+        x = 40 + (k * 83) % 460 + math.sin(t * 0.8 + k) * 14
+        y = 700 + (k * 47) % 200 + math.cos(t * 0.6 + k * 1.3) * 10
+        c.circ(x, y, 1.8, (255, 240, 150, int(100 + 140 * (0.5 + 0.5 * math.sin(t * 2.4 + k)))))
     return c.saida()
 
 

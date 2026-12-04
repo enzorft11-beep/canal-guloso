@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 import animacao2d
 import criacao
+import sfx
 import voz
 from episodios import EPISODIOS, ESPECIAIS, tempos
 
@@ -201,6 +202,7 @@ def trilha(ep, inicios, total):
             ruido = np.convolve(ruido, np.ones(40) / 40, mode="same")
             env = np.linspace(0, 1, Lw) ** 2
             musica[w0:a] += ruido * env * 0.5
+    musica[:int(total * SR)] += sfx.camada(ep, inicios, total, len(musica))[:len(musica)]
     # fade in/out
     fade = int(0.04 * SR)
     musica[:fade] *= np.linspace(0, 1, fade)
