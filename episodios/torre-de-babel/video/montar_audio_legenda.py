@@ -13,6 +13,9 @@ import numpy as np
 SR = 44100
 DURACAO = 80.5
 SAIDA = sys.argv[1] if len(sys.argv) > 1 else "."
+# VOZ=piper usa a Piper; padrão é o espeak-ng. MODELO_PIPER aponta para o arquivo .onnx da voz.
+VOZ = os.environ.get("VOZ", "espeak")
+MODELO_PIPER = os.environ.get("MODELO_PIPER", "pt_BR-faber-medium.onnx")
 os.makedirs(SAIDA, exist_ok=True)
 
 # (início em s, fim em s, texto da narração, texto da legenda)
@@ -52,7 +55,14 @@ def gera_narracao():
         if not fala:
             continue
         arq = os.path.join(SAIDA, f"fala_{i:02d}.wav")
-        subprocess.run(["espeak-ng", "-v", "pt-br", "-s", "140", "-w", arq, fala], check=True)
+        if VOZ == "piper":
+            # Piper pt_BR (modelo faber, medium): voz neural local e gratuita
+            subprocess.run(
+                [sys.executable, "-m", "piper", "-m", MODELO_PIPER, "-f", arq, "--", fala],
+                check=True,
+            )
+        else:
+            subprocess.run(["espeak-ng", "-v", "pt-br", "-s", "140", "-w", arq, fala], check=True)
         with wave.open(arq, "rb") as w:
             n = w.getnframes()
             sr_fala = w.getframerate()
