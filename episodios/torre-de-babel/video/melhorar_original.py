@@ -53,7 +53,7 @@ def escreve(pasta, nome, texto):
     return caminho
 
 
-def monta_filtros(pasta):
+def monta_filtros(pasta, com_narracao=True):
     """Monta o filter_complex: suavização das áreas, textos novos, câmera e áudio."""
     ti, tf, tx, ty, tw, th = TITULO_ANTIGO
     janelas = [("cab", None, None, CAB_X, CAB_Y, CAB_W, CAB_H)]
@@ -111,6 +111,10 @@ def monta_filtros(pasta):
         "[t]zoompan=z='min(1+0.04*on/2415,1.04)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
         ":d=1:s=1080x1920:fps=30,format=yuv420p[v]"
     )
+    if not com_narracao:
+        # áudio original: só a trilha do vídeo enviado, normalizada para -14 LUFS
+        partes.append("[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+        return ";".join(partes)
     # áudio: música original (um pouco mais baixa) + narração Piper com ducking da música
     partes.append("[0:a]volume=0.8[mus]")
     # voz da Piper encosta em 0 dBFS na fonte: reduz 3 dB antes de mixar
@@ -126,9 +130,12 @@ def main():
         sys.exit(1)
     entrada, saida, pasta, narracao = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
     os.makedirs(pasta, exist_ok=True)
-    filtros = monta_filtros(pasta)
+    # narracao "-" = sem voz: mantém só o áudio original do vídeo
+    com_narracao = narracao != "-"
+    filtros = monta_filtros(pasta, com_narracao)
+    entradas = ["-i", entrada] + (["-i", narracao] if com_narracao else [])
     cmd = [
-        "ffmpeg", "-v", "error", "-y", "-i", entrada, "-i", narracao,
+        "ffmpeg", "-v", "error", "-y", *entradas,
         "-filter_complex", filtros,
         "-map", "[v]", "-map", "[a]",
         "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-r", "30",
