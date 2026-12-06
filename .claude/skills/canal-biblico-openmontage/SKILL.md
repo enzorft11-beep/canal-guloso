@@ -58,9 +58,17 @@ Siga estas etapas, nesta ordem. Não pule nenhuma.
 3. **Pesquisa e roteiro**: escreva o roteiro com a skill `roteiro-serie-biblica` (formato de partes e falas) e `tecnicas-de-roteiro` (gancho e ritmo). O OpenMontage usa essas informações no estágio `script`.
 4. **Proposta com custo**: no pipeline `animation`, o agente apresenta conceito, modo de animação e **estimativa de custo**. **Espere a aprovação explícita do usuário** antes de gerar qualquer asset pago.
 5. **Assets**: gere personagens, cenários, narração e trilha. Para a trilha, consulte `musica-e-som-seguro` (evita áudio que vai ser mutado ou bloqueado). Para a voz em português, consulte `narracao-voz-ptbr`.
-6. **Edição e composição**: o OpenMontage oferece dois runtimes de composição (Remotion e Hyperframes). **Apresente as duas opções** ao usuário e deixe ele escolher. Não escolha sozinho.
+6. **Edição e composição**: o OpenMontage oferece dois runtimes de composição (Remotion e Hyperframes). **Apresente as duas opções** ao usuário e deixe ele escolher. Não escolha sozinho. Para o Hyperframes, siga a skill `canal-biblico-hyperframes` no que se refere às regras de render e à verificação do projeto.
 7. **Revisão**: o agente faz uma revisão própria (`meta/reviewer`). Você também deve assistir ao resultado antes de publicar. Verifique: fidelidade ao texto, áudio, legendas, tempo de cada parte e ausência de conteúdo impróprio para a idade declarada.
 8. **Publicação**: consulte `youtube-shorts-e-longos`, `distribuicao-instagram-tiktok-facebook` e `marketing-e-calendario`. Não esqueça o **rótulo de conteúdo feito com IA**, exigido nas plataformas, e a classificação "feito para crianças" quando for o caso.
+
+## Quando escolher o OpenMontage (e quando não)
+
+O OpenMontage é a opção de **produção delegada**: o agente segue pipelines, gera assets e pede aprovação nos checkpoints. Ele vale a pena para testar ideias rápido e para formatos com muitas cenas. Para controle fino de cada elemento, o Hyperframes costuma ser melhor. Para o estilo 2D próprio do canal, o motor de `producao-2d-biblica` é a referência.
+
+Antes de começar um episódio, consulte `references/escolher-ferramenta.md` na skill `canal-biblico-hyperframes` e registre no projeto qual caminho foi escolhido e por quê.
+
+**Combinação recomendada**: o OpenMontage cuida do roteiro e dos assets, e o Hyperframes faz a montagem final. Como o OpenMontage já usa o Hyperframes como runtime, essa combinação é a mais direta.
 
 ## Regras de trabalho
 
