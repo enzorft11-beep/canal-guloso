@@ -1,0 +1,12 @@
+Skills copiadas de Lemo-Opuscar by Lemomo (LemoLab)
+Repositório: https://github.com/lemomo-ai/lemo-opuscar (commit 439b98a)
+
+Licença das docs e SKILL.md (Markdown): CC BY-NC 4.0
+https://creativecommons.org/licenses/by-nc/4.0/
+- Permitido: copiar e adaptar para fins NÃO comerciais, com crédito.
+- Permitido também: usar as docs para fazer seus próprios filmes (inclusive comerciais)
+  e incluí-las nos arquivos de projeto entregues para esse filme.
+- Não permitido sem licença comercial: usar as docs em produto ou serviço com vantagem
+  comercial. Pedido de licença: lemomo.studio@gmail.com
+
+Texto completo dos termos: LICENSE-Lemo-Opuscar.txt (nesta pasta).
