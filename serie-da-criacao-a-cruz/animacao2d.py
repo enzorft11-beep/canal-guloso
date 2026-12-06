@@ -754,6 +754,9 @@ CENAS = [cena_0, cena_1, cena_2, cena_3, cena_4, cena_5, cena_6, cena_7, cena_8,
 
 
 def render(i, p, t, ep="parte2"):
+    if ep == "parte6":
+        import animacao2d_p6
+        return animacao2d_p6.CENAS[i](min(max(p, 0.0), 1.0), t)
     if ep == "parte5":
         import animacao2d_p5
         return animacao2d_p5.CENAS[i](min(max(p, 0.0), 1.0), t)

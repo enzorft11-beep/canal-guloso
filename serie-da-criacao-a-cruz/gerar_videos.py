@@ -264,7 +264,7 @@ def gerar(ep):
         trechos = None
     nome = ep.get("arquivo") or f"ep{ep['n']:02d}_{ep['titulo'].lower().replace(' ', '_')}"
     wav = os.path.join(SAIDA, nome + ".wav")
-    salvar_wav(wav, mixar(trilha(ep, inicios, total), arquivo_voz))
+    salvar_wav(wav, mixar(trilha(ep, inicios, total, so_musica=ep.get("so_musica", False)), arquivo_voz))
 
     luz = tuple(int(c) for c in hex_rgb(ep["paleta"][1]))
     titulo_cor = tuple(min(255, int(c * 0.6 + 255 * 0.4)) for c in luz) + (255,)
