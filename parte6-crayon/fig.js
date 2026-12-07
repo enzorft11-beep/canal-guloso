@@ -50,7 +50,7 @@ export function person(C, o) {
       if (m) L(m, K.ink, k + 5, 4.5); else dot(cx, my, 6, K.red, k + 6, .8);
     }
     L([[cx - 1, cy + 2], [cx + 4, cy + 12], [cx - 3, cy + 14]], '#8c5233', k + 7, 3.5, { p: .6 });
-    if (!lod) for (const sgn of [-1, 1]) dot(cx + sgn * 30, cy + 14, 10, K.pink, k + 10 + sgn, .5);
+    if (!lod) for (const sgn of [-1, 1]) dot(cx + sgn * 31, cy - 2 + (sp.beard ? -4 : 12), 9, K.pink, k + 10 + sgn, .5);
   };
   const arm = (pts, k) => { P(tube(pts, 25, 22), sp.robe, k, 5); hand(pts[2], k + 1); };
   const A = o.arms || 'down';
@@ -78,7 +78,7 @@ export function person(C, o) {
     } else {
       if (sp.white) {
         P(crescent(0, -198, 55, 41, PI * .9, PI * 2.1), K.sky, 11, 6, .2);
-        P(smooth([[-46, -186], [-38, -166], [-20, -140], [0, -126], [20, -140], [38, -166], [46, -186], [24, -174], [0, -168], [-24, -174]], 4, true), K.sky, 12, 6, .2);
+        P(smooth([[-42, -178], [-36, -160], [-20, -138], [0, -124], [20, -138], [36, -160], [42, -178], [22, -168], [0, -163], [-22, -168]], 4, true), K.sky, 12, 6, .2);
       } else if (sp.veil) {
         P(crescent(0, -200, 56, 42, PI * .88, PI * 2.12), sp.veil, 11, 6);
         P(smooth([[-56, -204], [-62, -162], [-52, -140], [-46, -168], [-46, -204]], 4, true), sp.veil, 12, 5); P(smooth([[56, -204], [62, -162], [52, -140], [46, -168], [46, -204]], 4, true), sp.veil, 13, 5);

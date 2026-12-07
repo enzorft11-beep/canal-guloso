@@ -112,15 +112,15 @@ c => {
 c => {
   const { lt, t, A, tr } = c; clear(tr);
   const e = eio(seg(lt, .2, 7.7)), cy = lerp(-120, 960, e), Cam = camM(540, cy, 1);
-  skyW(tr, Cam, -1300, GY, [[0, '#101c40'], [.6, '#1a2f62'], [1, '#2c4e80']]);
+  skyW(tr, Cam, -1300, GY, [[0, '#2a3f7a'], [.6, '#3a5a9a'], [1, '#5a7aa8']]);
   const N = 110; const stars = [];
   for (let k = 0; k < N; k++) stars.push([40 + hash(k * 3.7) * 1000, -1150 + hash(k * 5.9) * 2250, 5 + hash(k * 7.1) * 12, .5 + 5.6 * Math.pow(k / N, 1.7)]);
   stars.forEach(([x, y, r, tk], k) => { const u = clamp((lt - tk) / .35); if (u <= 0) return; tr.save(); setM(tr, Cam); tr.globalCompositeOperation = 'multiply'; tr.globalAlpha = u; tr.fillStyle = '#1a2f62'; tr.fillRect(0, 0, 0, 0); tr.restore(); });
   // stars are carved into a dark dyed sky piece: paint the sky dark, then holes are cut by drawing the lit stars as light 'lifts' (inverse): so draw dark sky with all stars OPEN and cover the unlit with stoppers
   const [cc, g] = TMP; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); setM(g, Cam);
-  g.fillStyle = '#0a0f1e'; g.fillRect(-100, -1300, 1300, GY + 1300);
+  g.fillStyle = '#16264e'; g.fillRect(-100, -1300, 1300, GY + 1300);
   g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000';
-  stars.forEach(([x, y, r, tk]) => { const u = ss(clamp((lt - tk) / .45)); if (u <= 0) return; const rr = r * (u < 1 ? u * 1.5 : 1) * (1 + .06 * Math.sin(t * 3 + x)); g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, q = i % 2 ? rr * .3 : rr * 1.1; i ? g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q) : g.moveTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fill(); g.beginPath(); g.arc(x, y, rr * .3, 0, 7); g.fill(); });
+  stars.forEach(([x, y, r, tk]) => { const u = ss(clamp((lt - tk) / .45)); if (u <= 0) return; const rr = 1.5 * r * (u < 1 ? u * 1.5 : 1) * (1 + .06 * Math.sin(t * 3 + x)); g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, q = i % 2 ? rr * .3 : rr * 1.1; i ? g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q) : g.moveTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fill(); g.beginPath(); g.arc(x, y, rr * .3, 0, 7); g.fill(); });
   g.setTransform(1, 0, 0, 1, 0, 0); tr.save(); tr.globalCompositeOperation = 'multiply'; tr.globalAlpha = .93; tr.drawImage(cc, 0, 0); tr.restore();
   tile(tr, Cam, A.hRidge, -1000, GY, 540, .5, 1.1); tile(tr, Cam, A.gNight, -1000, GY, 540, 1); rectW(tr, Cam, -2000, GY + 120, 4000, 3200, D.indigo);
   const hd = -.46 + .03 * Math.sin(t * .8);
@@ -146,7 +146,7 @@ c => {
   const { lt, t, A, tr } = c; clear(tr);
   const lead = 520 + lt * 170, cx = lead - 330 + lt * 0, zz = lerp(1, .8, ss(seg(lt, 3.0, 7.19))), Cam = camM(cx, 960 + (zz < 1 ? (1 - zz) * 200 : 0), zz);
   skyW(tr, Cam, -600, GY, [[0, D.hide], [.5, '#f0c878'], [1, '#e8a54a']]);
-  tile(tr, Cam, A.hRidge2, -1000, GY - 10, cx, .45, 1); tile(tr, Cam, A.gRidge, -1000, GY - 4, cx, .7, .9);
+  tile(tr, Cam, A.hRidge2, -1000, GY - 10, cx, .45, 1); tile(tr, Cam, A.dRidge, -1000, GY - 4, cx, .7, .9);
   [[120, 0], [420, 1], [760, 4]].forEach(([x, i]) => place(tr, Cam, A.houses[i], x + cx * .12, GY - 14, .9, .9));
   tile(tr, Cam, A.gGold, -1000, GY, cx, 1); rectW(tr, Cam, cx - 2000, GY + 120, cx + 4000, 3200, D.gold);
   const ph = t * WALK, rods = [];
@@ -167,7 +167,7 @@ c => {
   const skyc = [['#b46a3a', '#f2c068'], ['#3e8a9a', '#f6dea0'], ['#c35a2a', '#f4b25a']][Math.min(2, k)];
   skyW(tr, Cam, -600, GY, [[0, D.hide], [.4, skyc[1]], [1, skyc[0]]]);
   place(tr, Cam, A.sun, sx, sy, 1, 1, lt * .5);
-  tile(tr, Cam, A.gRidge2, -1000, GY - 20, cx, .4, 1); tile(tr, Cam, A.gRidge, -1000, GY - 4, cx, .65, .85);
+  tile(tr, Cam, A.gRidge2, -1000, GY - 20, cx, .4, 1); tile(tr, Cam, A.dRidge, -1000, GY - 4, cx, .65, .85);
   tile(tr, Cam, A.gGold, -1000, GY, cx, 1); rectW(tr, Cam, cx - 2000, GY + 120, cx + 4000, 3200, D.gold);
   const ph = t * 9; const lead = cx + 80;
   for (let i = 0; i < 6; i++) { const x = lead - i * 150, kind = ['abrao', 'sarai', 'lo', 'servB', 'servA', 'servB'][i]; if (i === 3) { drawDonkey(tr, Cam, x - 40, GY + 2, ph, 1, 1); continue; } drawFig(tr, Cam, kind, { x, y: GY + 4, k: .75, walk: 1, ph: ph + i, head: -.03, staffA: kind === 'abrao' || kind === 'lo' ? .1 : null, F: kind === 'abrao' || kind === 'lo' ? [30, 62] : undefined }, { rivets: false }); }
@@ -176,14 +176,14 @@ c => {
 // 7 · Siquém: the oak, and people already there; empty cloth between the pieces
 c => {
   const { lt, t, A, tr } = c; clear(tr);
-  const push = ss(seg(lt, 3.6, 7.19)), z = lerp(1, 1.4, push), cx = lerp(700, 800, ss(seg(lt, 0, 7))), cy = lerp(960, 900, push), Cam = camM(cx, cy, z);
+  const push = ss(seg(lt, 3.6, 7.19)), z = lerp(1, 1.4, push), cx = lerp(660, 800, ss(seg(lt, 0, 7))), cy = lerp(960, 900, push), Cam = camM(cx, cy, z);
   skyW(tr, Cam, -800, GY, [[0, '#9ec8a0'], [.5, '#f1e3a0'], [1, '#e6bb64']]);
   tile(tr, Cam, A.gRidge2, -1000, GY - 20, cx, .5, 1); tile(tr, Cam, A.gRidge, -1000, GY - 4, cx, .75, .8);
   tile(tr, Cam, A.gGreen, -1000, GY, cx, 1); rectW(tr, Cam, -2000, GY + 120, 6000, 3200, D.jade);
-  place(tr, Cam, A.oakLeaf, 1050, GY + 4, 1.15);
+  place(tr, Cam, A.oakLeaf, 980, GY + 4, 1.5);
   const ph = t * WALK, ax = lerp(-80, 560, ss(seg(lt, .2, 3.4))), walking = lt < 3.5 ? 1 : 0;
-  drawFig(tr, Cam, 'canA', { x: 960, y: GY, face: -1, head: .05 + .03 * Math.sin(t * .7), F: [24, 20], B: [6, 56], sway: .05 * Math.sin(t) });
-  drawFig(tr, Cam, 'canB', { x: 1130, y: GY, face: -1, head: -.02 + .03 * Math.sin(t * .9 + 1), F: [14, 58], B: [-4, 60] });
+  drawFig(tr, Cam, 'canA', { x: 870, y: GY, face: -1, head: .05 + .03 * Math.sin(t * .7), F: [24, 20], B: [6, 56], sway: .05 * Math.sin(t) });
+  drawFig(tr, Cam, 'canB', { x: 1060, y: GY, face: -1, head: -.02 + .03 * Math.sin(t * .9 + 1), F: [14, 58], B: [-4, 60] });
   const r = drawFig(tr, Cam, 'abrao', { x: ax, y: GY, face: 1, walk: walking * ss(seg(lt, 3.4, 3.0)), ph, head: lt > 3.5 ? .1 : -.02, lean: .02, staffA: .08 * Math.sin(ph) * walking, F: [30, 62], B: [8, 60], sway: .08 * Math.sin(ph) });
   rodsOf(tr, [r.rods[0]]);
   return { cam: [cx, cy, z], lamps: [[cx, 640, 1.05 * flick(0, t), 1]], expo: 1.85, sigB: 900, amb: .3 };

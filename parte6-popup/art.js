@@ -1,6 +1,6 @@
 // Paper cut-outs for "Abrão" (Gn 12:1-10): figures (3 views, posable), animals, backdrops, set pieces. Canvas2D, all in code.
 import { mulberry, TAU, clamp, lerp } from './lib.js';
-import { INK, cv, finishCut, paperFill, sh, blob, smoothClosed, smoothOpen } from './paper.js';
+import { INK, cv, finishCut, paperFill, sh, blob, smoothClosed, smoothOpen, GRAIN } from './paper.js';
 
 export const PXM = 12000;          // pixels per metre for actors
 export const SET_U = 3200;         // pixels per metre for backdrops and sets
@@ -216,7 +216,9 @@ export function card(wm, hm, u, draw, o = {}) {
   const W = Math.round(wm * u + pad * 2), H = Math.round(hm * u + pad * 2);
   const art = cv(W, H), x = art.getContext('2d'); x.translate(pad, pad); x.lineJoin = 'round'; x.lineCap = 'round';
   draw(x, wm * u, hm * u, u);
-  const c = finishCut(art, border, { grainA: o.grainA ?? .8, paper: o.paper, edge: o.edge });
+  let c;
+  if (o.rect) { c = cv(W, H); const y = c.getContext('2d'); y.fillStyle = '#b9ad9c'; y.fillRect(0, 0, W, H); y.fillStyle = '#fffdf7'; y.fillRect(1, 0, W - 2, H - 3); y.drawImage(art, 0, 0); y.save(); y.globalCompositeOperation = 'source-atop'; y.globalAlpha = .7; y.fillStyle = y.createPattern(GRAIN, 'repeat'); y.fillRect(0, 0, W, H); y.restore(); }
+  else c = finishCut(art, border, { grainA: o.grainA ?? .8, paper: o.paper, edge: o.edge });
   return { c, w: W / u, h: H / u, ax: .5, ay: (pad - (o.sink ?? 0)) / H };
 }
 const LW = 5;
@@ -260,7 +262,7 @@ export function backdrop(kind, seed = 1) {
     if (S.sun) sun(x, W * S.sun[1], H * S.sun[2], S.pale ? 60 : 70, S.sun[0], !S.pale);
     if (S.clouds) for (let i = 0; i < S.clouds; i++) cloudShape(x, W * (.2 + i * .3 + R() * .1), H * (.18 + R() * .18), 1.1 + R() * .6);
     hills(x, W, H, H * .66, 34, S.hill[0], seed + 3); hills(x, W, H, H * .78, 30, S.hill[1], seed + 7); hills(x, W, H, H * .9, 22, S.hill[2], seed + 11);
-  }, { border: 6, sink: 22 });
+  }, { rect: true, pad: 9, sink: 14 });
 }
 
 // ---------------------------------------------------------------- mid pieces
@@ -339,7 +341,7 @@ export function babel() { // distant stepped tower (Babel, Parte 5) that folds a
   return card(.05, .13, SET_U, (x, W, H) => { let y = H; const n = 6; for (let i = 0; i < n; i++) { const w1 = W * (1 - i * .13), h1 = H / n; x.beginPath(); x.rect(W / 2 - w1 / 2, y - h1, w1, h1); sh(x, i % 2 ? '#c9a279' : '#d9b78d', 5); y -= h1; } });
 }
 export function ray(i = 0) { // a ray of light (never a figure): translucent gold cone strip, additive
-  return card(.03, .2, SET_U, (x, W, H) => { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(255,240,180,1)'); g.addColorStop(1, 'rgba(255,210,100,0)'); x.fillStyle = g; x.beginPath(); x.moveTo(W * .46, 0); x.lineTo(W * .54, 0); x.lineTo(W, H); x.lineTo(0, H); x.closePath(); x.fill(); }, { border: 0, grainA: 0, pad: 4 });
+  return card(.03, .2, SET_U, (x, W, H) => { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(255,240,180,0)'); g.addColorStop(.25, 'rgba(255,236,170,.55)'); g.addColorStop(.9, 'rgba(255,214,110,.95)'); g.addColorStop(1, 'rgba(255,210,100,0)'); x.fillStyle = g; x.beginPath(); x.moveTo(W * .46, 0); x.lineTo(W * .54, 0); x.lineTo(W, H); x.lineTo(0, H); x.closePath(); x.fill(); }, { border: 0, grainA: 0, pad: 4 });
 }
 export function glowDot() { const c = cv(64, 64), x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.3, 'rgba(255,255,255,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c; }
 
@@ -365,4 +367,8 @@ export function pageTex(i, kind) {
   // crease lines at the page edges
   x.fillStyle = 'rgba(58,42,36,.28)'; x.fillRect(0, 0, 3, H); x.fillRect(W - 3, 0, 3, H);
   return c;
+}
+
+export function hillStrip(col, seed = 1, h = .07, amp = 26) {
+  return card(BD_W, h, SET_U, (x, W, H) => { hills(x, W, H, H * .35, amp, col, seed); }, { rect: false, pad: 10, border: 5 });
 }

@@ -26,8 +26,7 @@ function s0(c) {
   washBand(WASH, -1500, 2800, 1, 1, { seed: 2 });
   nightStars(BG, 1);
   land(BG, wavy(-600, 1700, 1700, 16, 10, 4), 2800, K.green, 21, { p: .85, lcol: K.ink });
-  ray(BG, [[640, -400], [1040, -400], [700, 960], [380, 760]], .3 + .7 * pr(lt, 0, 1.3), 11);
-  ray(BG, [[820, -400], [980, -400], [760, 700], [600, 620]], .2 + .8 * pr(lt, 0, 1.0), 12, K.white, 1.1);
+  ray(BG, [[820, -400], [1180, -400], [780, 900], [560, 700]], .3 + .7 * pr(lt, 0, 1.3), 11);
   const blink = (lt > 2.7 && lt < 2.9) ? 'closed' : 'wide';
   person(H, { x: 540, y: 1750, s: 5, kind: 'abrao', view: 'front', expr: lt < 3.6 ? blink : 'calm', look: [.55, -.95], dl: .9 + .1 * pr(lt, 0, .5), df: .45 + .55 * pr(lt, 0, 1.6), seed: 7, arms: 'down' });
   glints(FX, lt, 1.0);
@@ -85,13 +84,13 @@ function s2(c) {
 // ───────────────────────── 3  the promise: stars in white wax come out under the wash
 function s3(c) {
   const { lt, BG, H, FX, WASH } = c;
-  setCam(track([[0, [540, 520, .95]], [4.0, [540, 620, 1.0]], [8.07, [540, 1295, 1.3]]])(lt));
+  setCam(track([[0, [540, 520, .95]], [4.0, [540, 620, 1.0]], [8.07, [540, 1215, 1.3]]])(lt));
   nightStars(BG, 1);
-  land(BG, wavy(-600, 1700, 1500, 20, 12, 8), 2600, K.green, 201, { p: .85 });
+  land(BG, wavy(-600, 1700, 1400, 20, 12, 8), 2600, K.green, 201, { p: .85 });
   washBand(WASH, -1200, 1250, ss(pr(lt, .4, 3.4)), 1, { seed: 3 });
   washBand(WASH, 1150, 2700, ss(pr(lt, 2.8, 4.8)), 1, { seed: 5 });
-  person(H, { x: 460, y: 1500, s: 1.05, kind: 'abrao', view: 'back', arms: 'up', dl: pr(lt, 1.6, 2.6), df: pr(lt, 2.0, 3.4), seed: 210 });
-  person(H, { x: 650, y: 1520, s: .98, kind: 'sarai', view: 'back', arms: 'down', dl: pr(lt, 2.0, 3.0), df: pr(lt, 2.3, 3.6), seed: 211 });
+  person(H, { x: 460, y: 1395, s: 1.05, kind: 'abrao', view: 'back', arms: 'up', dl: pr(lt, 1.6, 2.6), df: pr(lt, 2.0, 3.4), seed: 210 });
+  person(H, { x: 650, y: 1415, s: .98, kind: 'sarai', view: 'back', arms: 'down', dl: pr(lt, 2.0, 3.0), df: pr(lt, 2.3, 3.6), seed: 211 });
   glints(FX, lt, 3.6, 14);
   return { wash: true, dark: true };
 }
@@ -175,8 +174,7 @@ function s8(c) {
   const { lt, BG, H, FX } = c;
   setCam(track([[0, [540, 960, 1.0]], [4.58, [500, 930, 1.07]]])(lt));
   sky(BG, -300, -400, 1500, 1300, K.yellow, .38, pr(lt, 0, .8), 701); sky(BG, -300, -400, 1500, 600, K.pink, .22, pr(lt, .2, 1.0), 702, { ang: -.1 });
-  ray(BG, [[-100, -300], [420, -300], [610, 700], [300, 800]], pr(lt, .15, 1.2), 710);
-  ray(BG, [[40, -300], [250, -300], [470, 640], [350, 700]], pr(lt, .1, .9), 711, K.white, 1.1);
+  ray(BG, [[-200, -300], [520, -300], [640, 700], [320, 800]], pr(lt, .15, 1.2), 710, K.yellow, .6);
   const lc = pr(lt, 1.0, 3.8);
   land(BG, wavy(560, 1500, 1020, 30, 8, 2), 1300, K.green, 720, { p: .75, df: lc, dl: pr(lt, .7, 1.8) });
   land(BG, wavy(560, 1500, 1160, 24, 8, 5), 1500, K.green, 721, { p: .6, df: pr(lt, 1.6, 4.2), dl: pr(lt, 1.0, 2.0), ang: -.3 });
@@ -192,10 +190,10 @@ function s9(c) {
   sky(BG, -300, -400, 1500, 2300, K.yellow, .3, pr(lt, 0, .5), 801); land(BG, wavy(-300, 1500, 1500, 18, 8, 4), 2400, K.green, 802, { p: .65 });
   // tower of Babel
   const tp = pr(lt, .1, 1.0); [[110, 640, 330, 700], [150, 570, 290, 640], [190, 500, 250, 570], [220, 440, 220, 500]].forEach(([x0, y0, x1, y1], i) => { const L = Math.min(x0, 220) ; });
-  [[130, 700, 410, 640], [170, 640, 370, 580], [210, 580, 330, 520], [240, 520, 300, 460]].forEach(([x0, y0, x1, y1], i) => part(BG, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([a, b]) => [a + 60, b - 120]), { col: i % 2 ? K.brown : K.orange, p: .7, gap: 10, w: 12, over: 2, seed: 810 + i, draw: pr(lt, .1 + i * .15, .5 + i * .15), boil: 0 }, { w: 6, seed: 815 + i, draw: pr(lt, .1 + i * .15, .5 + i * .15), boil: .8 }, { kn: false }));
+  [[130, 700, 410, 640], [170, 640, 370, 580], [210, 580, 330, 520], [240, 520, 300, 460]].forEach(([x0, y0, x1, y1], i) => part(BG, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([a, b]) => [a + 60, b + 150]), { col: i % 2 ? K.brown : K.orange, p: .7, gap: 10, w: 12, over: 2, seed: 810 + i, draw: pr(lt, .1 + i * .15, .5 + i * .15), boil: 0 }, { w: 6, seed: 815 + i, draw: pr(lt, .1 + i * .15, .5 + i * .15), boil: .8 }, { kn: false }));
   const xs = pr(lt, 1.0, 1.7);
-  line(FX, [[150, 330], [470, 620]], { col: K.ink, w: 16, p: 1, seed: 820, draw: pr(xs, 0, .5), boil: 1 }); line(FX, [[470, 330], [150, 620]], { col: K.ink, w: 16, p: 1, seed: 821, draw: pr(xs, .5, 1), boil: 1 });
-  line(FX, [[120, 470], [500, 500], [140, 540], [480, 400]], { col: K.red, w: 12, p: .9, seed: 822, draw: pr(lt, 1.5, 1.9), boil: 1 });
+  line(FX, [[150, 560], [470, 900]], { col: K.ink, w: 16, p: 1, seed: 820, draw: pr(xs, 0, .5), boil: 1 }); line(FX, [[470, 560], [150, 900]], { col: K.ink, w: 16, p: 1, seed: 821, draw: pr(xs, .5, 1), boil: 1 });
+  line(FX, [[120, 700], [500, 740], [140, 800], [480, 640]], { col: K.red, w: 12, p: .9, seed: 822, draw: pr(lt, 1.5, 1.9), boil: 1 });
   // stones
   const times = [1.5, 2.0, 2.5, 3.0, 3.45];
   const dfs = times.map(t0 => pr(lt, t0 + .2, t0 + .5));
@@ -217,11 +215,11 @@ function s9(c) {
 function s10(c) {
   const { lt, BG, M, H, FX, WASH } = c;
   setCam(track([[0, [400, 1160, 1.5]], [5.89, [560, 1040, 1.0]]])(lt));
-  sky(BG, -400, -500, 2000, 1250, K.yellow, .5, pr(lt, 0, .7), 901); sky(BG, -400, -500, 2000, 800, K.orange, .45, pr(lt, .1, 1.0), 902, { ang: -.1 });
+  sky(BG, -400, 700, 2000, 1250, K.yellow, .5, pr(lt, 0, .7), 901); sky(BG, -400, 880, 2000, 1250, K.orange, .45, pr(lt, .1, 1.0), 902, { ang: -.1 });
   sun(BG, 760, 1090, 210, K.orange, 903, { df: 1, dl: 1, p: .9 });
   land(BG, wavy(-400, 2000, 1110, 40, 12, 7), 1500, K.violet, 904, { p: .5 });
   land(BG, wavy(-400, 2000, 1290, 14, 12, 3), 2200, K.green, 905, { p: .6, cross: true });
-  washBand(WASH, -900, 1250, ss(pr(lt, .3, 4.2)), 1, { seed: 9, grad: [.85, .0] });
+  washBand(WASH, -900, 1250, ss(pr(lt, .3, 4.2)), 1, { seed: 9, grad: [.95, .0] });
   tent(BG, 1000, 1250, .95, 910, K.red, { dl: pr(lt, 0, .6), df: pr(lt, .2, .9) });
   sheep(M, { x: 1180, y: 1292, s: .75, seed: 915 }); sheep(M, { x: 1270, y: 1312, s: .7, flip: true, seed: 916 });
   person(M, { x: 1090, y: 1306, s: .85, kind: 'sarai', view: 'side', flip: true, arms: 'down', lod: 1, seed: 917 });
@@ -269,7 +267,7 @@ function s12(c) {
 function s13(c) {
   const { lt, BG, M, H, FX } = c;
   setCam(track([[0, [540, 1100, 1.0]], [5.45, [540, 1250, 1.42]]])(lt));
-  sky(BG, -300, -500, 1500, 1050, K.violet, .38, pr(lt, 0, .9), 1201); sky(BG, -300, -500, 1500, 780, K.pink, .35, pr(lt, .1, 1.0), 1202, { ang: -.12 }); sky(BG, -300, 780, 1500, 1050, K.orange, .35, pr(lt, .2, 1.1), 1203);
+  sky(BG, -300, -500, 1500, 1050, K.violet, .22, pr(lt, 0, .9), 1201); sky(BG, -300, -500, 1500, 780, K.pink, .3, pr(lt, .1, 1.0), 1202, { ang: -.12 }); sky(BG, -300, 780, 1500, 1050, K.orange, .35, pr(lt, .2, 1.1), 1203);
   land(BG, wavy(-300, 1500, 980, 22, 10, 5), 1500, K.brown, 1204, { p: .45, lcol: K.ink });
   land(BG, wavy(-300, 1500, 1050, 10, 10, 2), 2200, K.ochre, 1205, { p: .5, cross: true });
   const p3 = [[[540, 1480], [420, 1260], [200, 1100], [0, 1060]], [[540, 1480], [540, 1300], [545, 1150], [540, 1030]], [[540, 1480], [680, 1260], [880, 1100], [1100, 1060]]];
@@ -280,7 +278,7 @@ function s13(c) {
   if (lt > 4.1) fill(FX, handCircle(540, 970, 36, 5, 0, 16), { col: K.yellow, p: 1.05, gap: 5, w: 9, over: 1, seed: 1222, boil: .5 });
   person(H, { x: 480, y: 1420, s: .9, kind: 'abrao', view: 'back', arms: 'staff', staff: true, seed: 1230, dl: pr(lt, 0, 1.0), df: pr(lt, .2, 1.4) });
   person(H, { x: 620, y: 1436, s: .82, kind: 'sarai', view: 'back', arms: 'down', seed: 1231, dl: pr(lt, .2, 1.2), df: pr(lt, .4, 1.5) });
-  return { dark: true };
+  return { dark: false };
 }
 // ───────────────────────── 14  night again: the promise, and the loop back to the first page
 function s14(c) {
@@ -291,7 +289,7 @@ function s14(c) {
   nightStars(BG, 1);
   land(BG, wavy(-600, 1700, 1700, 16, 10, 4), 2800, K.green, 21, { p: .85 });
   const rp = pr(lt, 2.6, 3.7) * .3;
-  if (rp > 0) ray(BG, [[640, -400], [1040, -400], [700, 960], [380, 760]], rp, 11);
+  if (rp > 0) ray(BG, [[820, -400], [1180, -400], [780, 900], [560, 700]], rp, 11);
   const look = lt < 1.6 ? [0, .6] : [.55 * ss(pr(lt, 1.6, 2.6)), lerp(.6, -.95, ss(pr(lt, 1.6, 2.6)))];
   person(H, { x: 540, y: 1750, s: 5, kind: 'abrao', view: 'front', expr: 'calm', look, dl: 1, df: .45 + .55 * pr(lt, 0, 1), seed: 7, arms: 'down' });
   glints(FX, lt, .5);
