@@ -38,8 +38,8 @@ const WALK = 7;
 // ---------- shared: night + face (open and close of the loop) ----------
 function nightFace(c, z, plateS, lampBeam, head, extra = {}) {
   const { tr, A, lt } = c; clear(tr);
-  const cy = GY - 320 + (1 - clamp((z - 1) / 1.6)) * 0; const cx = 560;
-  const Cam = camM(cx, lerp(GY - 480, GY - 320, clamp((z - 1) / 1.6)), z);
+  const cx = 560, cy = lerp(GY - 480, GY - 320, clamp((z - 1) / 1.5));
+  const Cam = camM(cx, cy, z);
   beamSky(tr, Cam, 540, -1400, GY, 230 + 80, [[0, '#14244a'], [.6, '#1c3566'], [1, '#2a4a7c']], lampBeam);
   tile(tr, Cam, A.hRidge, -1000, GY, cx, .5, 1.1); tile(tr, Cam, A.hRidge2, -1000, GY + 10, cx, .7, 1);
   tile(tr, Cam, A.gNight, -1000, GY, cx, 1);
@@ -52,7 +52,7 @@ function nightFace(c, z, plateS, lampBeam, head, extra = {}) {
     tr.save(); if (blur > .5) tr.filter = `blur(${blur}px)`;
     place(tr, ID, A.plate, 540, 930, s, s, 0, 1 - ss(seg(s, 4.5, 6.5))); tr.restore();
   }
-  return { Cam, r };
+  return { Cam, r, cam: [cx, cy, z] };
 }
 
 // =============================== SHOTS ===============================
@@ -63,10 +63,10 @@ c => {
   const z = lerp(2.5, 1.0, e), s = lerp(1, 6.2, ei(seg(lt, .7, 3.7)));
   const head = lerp(-.34, -.42, ss(seg(lt, 1, 3)));
   const lampBeam = .75 + .25 * ss(seg(lt, .6, 1.6)) + .22 * Math.sin(seg(lt, .6, 1.6) * Math.PI);
-  const { Cam, r } = nightFace(c, z, s, lampBeam, head);
+  const nf = nightFace(c, z, s, lampBeam, head); const r = nf.r;
   rodsOf(c.tr, r.rods);
   const I1 = lerp(.5, 1.0, ss(seg(lt, .4, 1.6))) + .3 * Math.sin(seg(lt, .4, 1.6) * Math.PI);
-  return { cam: [560, lerp(GY - 480, GY - 320, 0) , 1], lamps: [[540, GY - 200, .55, .8], [540, 120, I1 * flick(1, t), 1]], expo: 1.5, sigB: 800, amb: .22, camOverride: false };
+  return { cam: nf.cam, lamps: [[540, GY - 200, .55, .8], [540, 120, I1 * flick(1, t), 1]], expo: 1.5, sigB: 800, amb: .22 };
 },
 // 1 · Harã, two figures far apart on a long cloth, slow lateral pan
 c => {
@@ -280,17 +280,14 @@ c => {
   rodsOf(tr, [a.rods[0], s.rods[0]]);
   return { cam: [cx, cy, z], lamps: [[cx - 100, cy - 380, lerp(1.1, .5, dusk) * flick(0, t), 1]], expo: lerp(1.8, 1.4, dusk), sigB: 900, amb: .28, lcol: [1, .72, .42] };
 },
-// 14 · back to the night: the dark plate presses in again (loop)
+// 14 · back to the night: the dark plate presses in again (loop; last frame = first frame of shot 0)
 c => {
-  const { lt, t, A } = c, d = DURS[14];
-  const e = ei(seg(lt, 1.0, d)), z = lerp(1.0, 2.5, eio(seg(lt, .9, d))), s = lerp(6.2, 1.0, ei(seg(lt, 0.2, d - .0)) );
-  const sPl = lt < .2 ? 6.4 : lerp(6.2, 1.0, 1 - Math.pow(1 - seg(lt, .2, d), 3));
+  const { lt, t } = c, d = DURS[14];
+  const z = lerp(1.0, 2.5, eio(seg(lt, .9, d))), sPl = lt < .2 ? 6.4 : lerp(6.2, 1.0, 1 - Math.pow(1 - seg(lt, .2, d), 3));
   const head = lerp(-.3, -.34, seg(lt, 0, d));
-  const lampBeam = lerp(.75, .75, 0) + .25 * (1 - seg(lt, 0, d)) * 0 + .25 * (1 - ss(seg(lt, 0, 2)));
-  const { Cam, r } = nightFace(c, z, Math.max(1, sPl), .75 + .25 * (1 - seg(lt, 1.5, d)) * 0 + .25 * 0 + .25 * ss(seg(lt, 0, .6)) * 0 + .25 * 0 + .25, head);
-  rodsOf(c.tr, r.rods);
-  const I1 = lerp(1.0, 1.0, 0);
-  return { cam: [560, GY - 480 + 0, 1], lamps: [[540, GY - 200, .55, .8], [540, 120, 1.0 * flick(1, t), 1]], expo: 1.5, sigB: 800, amb: .22 };
+  const nf = nightFace(c, z, Math.max(1, sPl), .75, head);
+  rodsOf(c.tr, nf.r.rods);
+  return { cam: nf.cam, lamps: [[540, GY - 200, .55, .8], [540, 120, .5 * flick(1, t), 1]], expo: 1.5, sigB: 800, amb: .22 };
 }
 ];
 export { nightFace };

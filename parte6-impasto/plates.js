@@ -258,7 +258,8 @@ export function buildTitle(lines, seed = 3) {
 
 // ---------- poster type (knife-laid)
 export function buildPosterType() {
-  const w = 1080, h = 1000, R = new Ref(w, h, 1);
+  const w = 1080, h = 1560, R = new Ref(w, h, 1);
+  R.fill(c => c.roundRect(300, 1330, 480, 120, 40), '#1c1024', { dir: 0, group: 'b3', maxR: 40, alpha: .55, detail: 3 });
   R.fill(c => c.roundRect(60, 20, 960, 330, 50), '#1c1024', { dir: 0, group: 'b1', maxR: 40, alpha: .5, detail: 3 });
   R.fill(c => c.roundRect(60, 400, 960, 330, 50), '#1c1024', { dir: 0, group: 'b2', maxR: 40, alpha: .5, detail: 3 });
   const g = (y0, y1) => lin(0, y0, 0, y1, [[0, '#fffaf0'], [1, '#f7d98a']]);
@@ -268,7 +269,7 @@ export function buildPosterType() {
   R.text('SEM SABER', 540, 545, 'italic 600 130px "Cormorant Garamond"', g(450, 560), { dir: 'edge', fallback: 14, maxR: 5, group: 't2' });
   R.text('PARA ONDE IR.', 540 + 5, 695 + 6, 'italic 600 130px "Cormorant Garamond"', '#1c1024', { dir: 'edge', fallback: 14, maxR: 5, group: 'sh3' });
   R.text('PARA ONDE IR.', 540, 695, 'italic 600 130px "Cormorant Garamond"', g(600, 710), { dir: 'edge', fallback: 14, maxR: 5, group: 't3' });
-  R.text('GÊNESIS 12', 540, 930, '600 64px "Cormorant SC"', '#fff2cc', { dir: 'edge', fallback: 0, maxR: 4, group: 't4' });
+  R.text('GÊNESIS 12', 540, 1415, '600 64px "Cormorant SC"', '#fff2cc', { dir: 'edge', fallback: 0, maxR: 4, group: 't4' });
   const st = paintRef(R, { R: [9, 4.5, 2.4], T: 9, seed: 5 });
   return { strokes: st, ref: R, w, h };
 }
