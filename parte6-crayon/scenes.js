@@ -26,9 +26,9 @@ function s0(c) {
   washBand(WASH, -1500, 2800, 1, 1, { seed: 2 });
   nightStars(BG, 1);
   land(BG, wavy(-600, 1700, 1700, 16, 10, 4), 2800, K.green, 21, { p: .85, lcol: K.ink });
-  ray(BG, [[820, -400], [1180, -400], [780, 900], [560, 700]], .3 + .7 * pr(lt, 0, 1.3), 11);
+  ray(BG, [[860, -400], [1240, -400], [800, 900], [580, 720]], .3 + .7 * pr(lt, 0, 1.3), 11);
   const blink = (lt > 2.7 && lt < 2.9) ? 'closed' : 'wide';
-  person(H, { x: 540, y: 1750, s: 5, kind: 'abrao', view: 'front', expr: lt < 3.6 ? blink : 'calm', look: [.55, -.95], dl: .9 + .1 * pr(lt, 0, .5), df: .45 + .55 * pr(lt, 0, 1.6), seed: 7, arms: 'down' });
+  person(H, { x: 540, y: 1990, s: 6.2, kind: 'abrao', view: 'front', expr: lt < 3.6 ? blink : 'calm', look: [.55, -.95], dl: .9 + .1 * pr(lt, 0, .5), df: .45 + .55 * pr(lt, 0, 1.6), seed: 7, arms: 'down' });
   glints(FX, lt, 1.0);
   for (let k = 0; k < 5; k++) { const a = (lt * 2 + k * .37) % 1; if (lt > .5 && a < .5) { const px = 700 - k * 40 + Math.sin(k) * 20, py = 150 + k * 140 + a * 260, r = 10 + 14 * Math.sin(a / .5 * Math.PI); line(FX, [[px - r, py], [px + r, py]], { w: 4, col: K.yellow, p: .9, seed: 900 + k, wob: .2, boil: .3 }); line(FX, [[px, py - r], [px, py + r]], { w: 4, col: K.yellow, p: .9, seed: 910 + k, wob: .2, boil: .3 }); } }
   return { wash: true, dark: true };
@@ -84,7 +84,7 @@ function s2(c) {
 // ───────────────────────── 3  the promise: stars in white wax come out under the wash
 function s3(c) {
   const { lt, BG, H, FX, WASH } = c;
-  setCam(track([[0, [540, 520, .95]], [4.0, [540, 620, 1.0]], [8.07, [540, 1215, 1.3]]])(lt));
+  setCam(track([[0, [540, 520, .95]], [4.0, [540, 620, 1.0]], [8.07, [540, 1150, 1.3]]])(lt));
   nightStars(BG, 1);
   land(BG, wavy(-600, 1700, 1400, 20, 12, 8), 2600, K.green, 201, { p: .85 });
   washBand(WASH, -1200, 1250, ss(pr(lt, .4, 3.4)), 1, { seed: 3 });
@@ -203,8 +203,8 @@ function s9(c) {
     const tgt = [[-86, -34], [0, -34], [-120, -34], [-40, -92], [30, -92]][cur];
     const hx = 560 + tgt[0] * 1.7, hy = 1330 + tgt[1] * 1.7 - 170 * (1 - ss(pr(lt, times[cur], times[cur] + .3)));
     const side = cur % 2 ? 1 : -1;
-    const arm = [[540 + side * 520, 1920], [540 + side * 300, hy + 260], [hx + side * 52, hy + 40]];
-    part(H, tube(arm, 90, 70), { col: K.red, p: .8, gap: 10, w: 12, over: 2, seed: 840 + cur, boil: 1 }, { w: 8, seed: 845 + cur, boil: 1 });
+    const arm = [[hx + side * 90, 2000], [hx + side * 70, hy + 400], [hx + side * 40, hy + 60]];
+    part(H, tube(arm, 96, 74), { col: K.red, p: .8, gap: 10, w: 12, over: 2, seed: 840 + cur, boil: 1 }, { w: 8, seed: 845 + cur, boil: 1 });
     part(H, handCircle(hx + side * 22, hy, 52, 850 + cur, 0, 16), { col: '#b3744a', p: .85, gap: 9, w: 12, over: 2, seed: 855 + cur, boil: 1 }, { w: 7, seed: 860 + cur, boil: 1 });
     if (lt < times[cur] + .3) part(H, smooth([[hx - 66, hy - 70], [hx - 40, hy - 100], [hx + 40, hy - 100], [hx + 70, hy - 66], [hx + 30, hy - 36], [hx - 40, hy - 36]], 4, true), { col: K.violet, p: .5, gap: 9, w: 11, over: 2, seed: 865 + cur, boil: 1 }, { w: 7, seed: 866 + cur, boil: 1 });
   }
@@ -219,14 +219,14 @@ function s10(c) {
   sun(BG, 760, 1090, 210, K.orange, 903, { df: 1, dl: 1, p: .9 });
   land(BG, wavy(-400, 2000, 1110, 40, 12, 7), 1500, K.violet, 904, { p: .5 });
   land(BG, wavy(-400, 2000, 1290, 14, 12, 3), 2200, K.green, 905, { p: .6, cross: true });
-  washBand(WASH, -900, 1250, ss(pr(lt, .3, 4.2)), 1, { seed: 9, grad: [.95, .0] });
+  washBand(WASH, -300, 1250, ss(pr(lt, .3, 4.2)), 1, { seed: 9, grad: [.95, .0] });
   tent(BG, 1000, 1250, .95, 910, K.red, { dl: pr(lt, 0, .6), df: pr(lt, .2, .9) });
   sheep(M, { x: 1180, y: 1292, s: .75, seed: 915 }); sheep(M, { x: 1270, y: 1312, s: .7, flip: true, seed: 916 });
   person(M, { x: 1090, y: 1306, s: .85, kind: 'sarai', view: 'side', flip: true, arms: 'down', lod: 1, seed: 917 });
-  altar(M, 330, 1305, 1.15, 920, { n: 7, df: 1, dl: 1 });
+  altar(M, 300, 1305, 1.35, 920, { n: 7, df: 1, dl: 1 });
   const breathe = Math.floor(lt * 3) % 2 ? 3 : 0;
-  person(H, { x: 640, y: 1312, s: 1.5, kind: 'abrao', view: 'side', flip: true, arms: 'up', expr: 'calm', look: [-.6, -.8], seed: 925, dl: pr(lt, 0, .6) , df: pr(lt, 0, .8) });
-  if (lt > 1) { const a = pr(lt, 1.0, 2.2); fill(FX, handCircle(330, 1170, 70, 5, 0, 18), { col: K.yellow, p: .4 * a, gap: 9, w: 13, over: 3, seed: 930, boil: .7 }); }
+  person(H, { x: 690, y: 1312, s: 1.9, kind: 'abrao', view: 'side', flip: true, arms: 'up', expr: 'calm', look: [-.6, -.8], seed: 925, dl: pr(lt, 0, .6) , df: pr(lt, 0, .8) });
+  if (lt > 1) { const a = pr(lt, 1.0, 2.2); fill(FX, handCircle(300, 1150, 80, 5, 0, 18), { col: K.yellow, p: .4 * a, gap: 9, w: 13, over: 3, seed: 930, boil: .7 }); }
   glints(FX, 99, 0);
   return { wash: true, dark: true };
 }
@@ -289,10 +289,26 @@ function s14(c) {
   nightStars(BG, 1);
   land(BG, wavy(-600, 1700, 1700, 16, 10, 4), 2800, K.green, 21, { p: .85 });
   const rp = pr(lt, 2.6, 3.7) * .3;
-  if (rp > 0) ray(BG, [[820, -400], [1180, -400], [780, 900], [560, 700]], rp, 11);
+  if (rp > 0) ray(BG, [[860, -400], [1240, -400], [800, 900], [580, 720]], rp, 11);
   const look = lt < 1.6 ? [0, .6] : [.55 * ss(pr(lt, 1.6, 2.6)), lerp(.6, -.95, ss(pr(lt, 1.6, 2.6)))];
-  person(H, { x: 540, y: 1750, s: 5, kind: 'abrao', view: 'front', expr: 'calm', look, dl: 1, df: .45 + .55 * pr(lt, 0, 1), seed: 7, arms: 'down' });
+  person(H, { x: 540, y: 1990, s: 6.2, kind: 'abrao', view: 'front', expr: 'calm', look, dl: 1, df: .45 + .55 * pr(lt, 0, 1), seed: 7, arms: 'down' });
   glints(FX, lt, .5);
   return { wash: true, dark: true };
 }
-export const SC = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14];
+// poster page (?capa=1)
+function sC(c) {
+  const { lt, BG, H, FX, WASH } = c;
+  setCam([540, 960, 1.0]);
+  washBand(WASH, -1500, 2800, 1, 1, { seed: 2 });
+  nightStars(BG, 1);
+  land(BG, wavy(-600, 1700, 1800, 16, 10, 4), 2800, K.green, 21, { p: .85 });
+  ray(BG, [[820, 780], [1200, 780], [800, 1080], [640, 1000]], 1, 11);
+  person(H, { x: 540, y: 2090, s: 4.5, kind: 'abrao', view: 'front', expr: 'wide', look: [.55, -.95], dl: 1, df: 1, seed: 7, arms: 'down' });
+  glints(FX, 2, 0);
+  text(FX, 'ABRÃO', 70, 330, { size: 330, font: 'Gaegu', weight: 700, align: 'left', col: K.yellow, p: 1, stroke: 7, seed: 5 });
+  text(FX, 'SEM SABER PARA', 70, 500, { size: 124, font: 'Gaegu', weight: 700, align: 'left', col: K.white, p: 1, stroke: 4, seed: 6 });
+  text(FX, 'ONDE IR.', 70, 620, { size: 124, font: 'Gaegu', weight: 700, align: 'left', col: K.white, p: 1, stroke: 4, seed: 7 });
+  text(FX, 'GÊNESIS 12', 70, 740, { size: 96, font: 'Gaegu', weight: 700, align: 'left', col: K.orange, p: 1, stroke: 3, seed: 8 });
+  return { wash: true, dark: true, capa: true };
+}
+export const SC = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, sC];

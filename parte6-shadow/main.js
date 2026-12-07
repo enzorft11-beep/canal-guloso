@@ -28,7 +28,7 @@ function dipFx(t, i) {   // lamps gutter between shots, like a puppeteer swappin
 function render(t) {
   for (const x of [fr]) { x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none'; x.clearRect(0, 0, W, H); }
   const i = qs.get('shot') != null ? +qs.get('shot') : sceneAt(t), lt = t - T0[i];
-  const ctx = { t, lt, u: Math.min(1, lt / DURS[i]), tr, A };
+  const ctx = { t, lt, u: Math.min(1, lt / DURS[i]), tr, A, poster: !!qs.get('capa') };
   const out = SHOTS[i](ctx);
   tr.setTransform(1, 0, 0, 1, 0, 0); tr.globalAlpha = 1; tr.globalCompositeOperation = 'source-over'; tr.filter = 'none';
   const fx = dipFx(t, i);
@@ -36,7 +36,8 @@ function render(t) {
   if (!qs.get('notitle')) lastTexts = titles(tr, t, i);
   if (qs.get('capa')) { poster(); }
   else { header(fr); if (!qs.get('nosub')) subtitles(fr, t); }
-  const lamps = out.lamps.map(l => [l[0], l[1], l[2] * (qs.get('capa') ? 1 : fx.m), l[3]]);
+  if (qs.get('capa')) header(fr);
+    const lamps = out.lamps.map(l => [l[0], l[1], l[2] * (qs.get('capa') ? 1 : fx.m), l[3]]);
   const o = { cam: out.cam, rect: BIG, lamps, sigB: out.sigB ?? 900, sigC: 130, amb: out.amb ?? .3, expo: out.expo ?? 1.8, haze: out.haze ?? 0, time: t, lcol: out.lcol, hotcol: [1, .9, .62], cloth: 1, bloom: .38, thr: .7, vign: .38, sat: 1.1, contrast: .14 };
   if (fx.flash > 0) { fr.fillStyle = `rgba(255,246,226,${fx.flash})`; fr.fillRect(0, 0, W, H); }
   GL.render(trc, frc, o);
@@ -44,10 +45,10 @@ function render(t) {
 function poster() {
   // cover: lit window with the old man looking up; cut-letter plaques
   const s = 1.0; const tt = 2.9;
-  plaqueDraw(tr, 'ABRÃO', 540, 330, 2.1, 1);
-  plaqueDraw(tr, 'SEM SABER', 540, 1280, 1.45, 1);
-  plaqueDraw(tr, 'PARA ONDE IR.', 540, 1450, 1.2, 1);
-  plaqueDraw(tr, 'GÊNESIS 12', 540, 1600, .85, 1);
+  plaqueDraw(tr, 'ABRÃO', 540, 345, 2.1, 1);
+  plaqueDraw(tr, 'SEM SABER', 540, 1290, 1.1, 1);
+  plaqueDraw(tr, 'PARA ONDE IR.', 540, 1455, .98, 1);
+  plaqueDraw(tr, 'GÊNESIS 12', 540, 1590, .62, 1);
 }
 window.render = render; window.DUR = DUR; window.TEXTS = () => lastTexts; window.CUES = CUES;
 render(parseFloat(qs.get('t') ?? '2.5'));

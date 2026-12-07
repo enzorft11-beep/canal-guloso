@@ -84,7 +84,7 @@ export function person(C, o) {
         P(smooth([[-56, -204], [-62, -162], [-52, -140], [-46, -168], [-46, -204]], 4, true), sp.veil, 12, 5); P(smooth([[56, -204], [62, -162], [52, -140], [46, -168], [46, -204]], 4, true), sp.veil, 13, 5);
       } else if (sp.hair) P(crescent(0, -200, 53, 36, PI * .9, PI * 2.1), sp.hair, 11, 6);
       else P(crescent(0, -200, 56, 33, PI * .86, PI * 2.14), sp.cloth, 11, 6);
-      face(0, -198);
+      if (dl > .75) face(0, -198);
     }
   } else {   // side view, facing right (flip to face left)
     const ph = o.ph || 0;
@@ -93,7 +93,7 @@ export function person(C, o) {
     if (sp.veil) P(smooth([[-34, -246], [14, -262], [38, -240], [34, -200], [26, -150], [-6, -140], [-44, -146], [-54, -200]], 5, true), sp.veil, 1);
     P(smooth([[-20, -158], [22, -158], [34, -118], [44, -60], [52 + (ph ? -6 : 0), -8], [-36 + (ph ? 6 : 0), -6], [-46, -60], [-34, -118]], 5, true), sp.robe, 4, 6.5);
     L([[-40, -98], [0, -92], [40, -98]], sp.sash, 5, 13);
-    const ar = o.armR || (A === 'up' ? [[8, -148], [34, -190], [34, -250]] : A === 'point' ? [[8, -148], [48, -170], [84, -178]] : A === 'down' ? [[6, -146], [14, -108], [14, -70]] : [[6, -146], [32, -122], [52, -104]]);
+    const ar = o.armR || (A === 'up' ? [[8, -148], [58, -192], [80, -262]] : A === 'point' ? [[8, -148], [48, -170], [84, -178]] : A === 'down' ? [[6, -146], [14, -108], [14, -70]] : [[6, -146], [32, -122], [52, -104]]);
     if (o.staff || A === 'staff') staff(54 + (o.staffDx || 0), o.staffTop ?? -292);
     arm(ar, 6);
     P(handCircle(8, -198, 45, sd, 0, 28), sp.skin, 10, 6.5);
@@ -104,11 +104,13 @@ export function person(C, o) {
     else if (sp.hair) P(crescent(8, -200, 52, 34, PI * .92, PI * 1.9), sp.hair, 11, 6);
     else P(crescent(8, -200, 55, 30, PI * .9, PI * 1.92), sp.cloth, 11, 6);
     const ey = -204;
+    if (dl > .75) {
     if (expr === 'closed') L([[14, ey - 3], [24, ey + 3], [34, ey - 3]], K.ink, 50, 5); else dot(26 + lx * 4, ey + ly * 4, expr === 'wide' ? 6.4 : 5.2, K.ink, 51);
     L([[16, ey - 17 + (expr === 'sad' ? -3 : 0)], [38, ey - 15]], sp.white ? K.violet : K.ink, 52, 4.5);
     L([[50, -196], [60, -188], [50, -184]], '#8c5233', 53, 4);
     if (!sp.beard) { const m = expr === 'smile' ? [[26, -170], [38, -164], [46, -172]] : expr === 'sad' ? [[26, -166], [36, -172], [44, -166]] : [[28, -170], [37, -167], [44, -170]]; L(m, K.ink, 54, 4.5); }
     if (!lod) dot(32, -184, 9, K.pink, 55, .5);
+    }
   }
 }
 
@@ -123,7 +125,7 @@ export function sheep(C, o) {
   P(bump(0, -58, 52, 32, 7, 0, seed), K.sky, 5, 5, .2);
   P(handCircle(60 + down * 4, -58 + down * 18, 17, seed, 0, 14), K.brown, 6, 5, .7);
   P([[56, -76], [48, -92], [66, -76]], K.brown, 7, 4, .6);
-  line(C.l, T([[64, -62], [66, -62]]), { col: K.white, w: 5 * lw, p: 1, seed: seed + 3, boil: .5 });
+  if (dl > .75) line(C.l, T([[64, -62], [66, -62]]), { col: K.white, w: 5 * lw, p: 1, seed: seed + 3, boil: .5 });
 }
 export function donkey(C, o) {
   const { x, y, s = 1, flip = false, seed = 1, ph = 0, dl = 1, df = 1 } = o, fl = flip ? -1 : 1, lw = Math.pow(s, .55);

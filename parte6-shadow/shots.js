@@ -36,9 +36,9 @@ function beamSky(tr, Cam, bx, top, bot, spread, stops, strength = 1) {
 const WALK = 7;
 
 // ---------- shared: night + face (open and close of the loop) ----------
-function nightFace(c, z, plateS, lampBeam, head, extra = {}) {
+function nightFace(c, z, plateS, lampBeam, head, cyOff = 0) {
   const { tr, A, lt } = c; clear(tr);
-  const cx = 560, cy = GY - 470;
+  const cx = 560, cy = GY - 470 + cyOff;
   const Cam = camM(cx, cy, z);
   beamSky(tr, Cam, 540, -1400, GY, 230 + 80, [[0, '#14244a'], [.6, '#1c3566'], [1, '#2a4a7c']], lampBeam);
   tile(tr, Cam, A.hRidge, -1000, GY, cx, .5, 1.1); tile(tr, Cam, A.hRidge2, -1000, GY + 10, cx, .7, 1);
@@ -60,13 +60,14 @@ export const SHOTS = [
 // 0 · the call at night: one hole of light that widens (opening: "one hole of light")
 c => {
   const { lt, t, A } = c, e = eio(seg(lt, .5, 4.1));
-  const z = lerp(1.85, 1.0, e), s = lerp(1, 6.2, ei(seg(lt, .7, 3.7)));
+  let z = lerp(1.85, 1.0, e), s = lerp(1, 6.2, ei(seg(lt, .7, 3.7)));
+  if (c.poster) { z = 1.15; s = 0; }
   const head = lerp(-.34, -.42, ss(seg(lt, 1, 3)));
   const lampBeam = .75 + .25 * ss(seg(lt, .6, 1.6)) + .22 * Math.sin(seg(lt, .6, 1.6) * Math.PI);
-  const nf = nightFace(c, z, s, lampBeam, head); const r = nf.r;
+  const nf = nightFace(c, z, s, c.poster ? 1 : lampBeam, head, c.poster ? 330 : 0); const r = nf.r;
   rodsOf(c.tr, r.rods);
   const I1 = lerp(.5, 1.0, ss(seg(lt, .4, 1.6))) + .3 * Math.sin(seg(lt, .4, 1.6) * Math.PI);
-  return { cam: nf.cam, lamps: [[540, GY - 200, .55, .8], [540, 120, I1 * flick(1, t), 1]], expo: 1.5, sigB: 800, amb: .22 };
+  return { cam: nf.cam, lamps: [[540, GY - 200, .55, .8], [540, 120, I1 * flick(1, t), 1], ...(c.poster ? [[540, nf.cam[1] + 520 / 1.15, 2.2, 1]] : [])], expo: c.poster ? 1.9 : 1.5, sigB: 800, amb: .22 };
 },
 // 1 · Harã, two figures far apart on a long cloth, slow lateral pan
 c => {
@@ -128,7 +129,7 @@ c => {
   const s = drawFig(tr, Cam, 'sarai', { x: 650, y: GY, face: 1, head: hd + .06, F: [14, 20], B: [8, 56], sway: .04 * Math.sin(t) });
   rodsOf(tr, [a.rods[0], s.rods[0]]);
   const I = lerp(.6, 1.1, ss(seg(lt, .6, 7.2)));
-  return { cam: [540, cy, 1], lamps: [[540, cy - 100, I * flick(0, t), 1], [540, 1080, .5 * ss(seg(lt, 3, 6)) * flick(2, t), 1]], expo: lerp(1.6, 2.05, ss(seg(lt, .6, 7))), sigB: 1000, amb: .25 };
+  return { cam: [540, cy, 1], lamps: [[540, cy - 100, I * flick(0, t), 1], [540, 1000, .9 * ss(seg(lt, 2, 5)) * flick(2, t), 1]], expo: lerp(1.6, 2.05, ss(seg(lt, .6, 7))), sigB: 1000, amb: .25 };
 },
 // 4 · "75 anos": close on the old man, crash zoom on the beat, head lifts
 c => {
@@ -209,9 +210,9 @@ c => {
   const lift = ss(seg(lt, .1, 3.3));
   tr.save(); tr.filter = `blur(${lift * 18}px)`; place(tr, Cam, A.tower, 820, GY - 30 + lift * 120, 1 + lift * 1.6, 1 + lift * 1.6, 0, 1 - ss(seg(lt, 2.1, 3.6))); tr.restore();
   tile(tr, Cam, A.oRidge2, -1000, GY - 10, cx, .85, 1, .95);
-  tile(tr, Cam, A.gSunset, -1000, GY, cx, 1); rectW(tr, Cam, -2000, GY + 120, 4000, 3200, D.crim);
+  tile(tr, Cam, A.gSunset, -1000, GY, cx, 1); rectW(tr, Cam, -2000, GY + 120, 4000, 3200, D.orange);
   const times = [.5, 1.1, 1.7, 2.3, 2.9], sx = 640;
-  times.forEach((tk, i) => { const u = seg(lt, tk, tk + .4); if (u <= 0) return; const yEnd = GY - 6 - i * 24, y = lerp(yEnd - 130, yEnd, eo(u)); place(tr, Cam, A.stones[i], sx + (i % 2 ? 6 : -6), y, 1.05, 1.05, (i % 2 ? .04 : -.05) * (1 - u)); });
+  times.forEach((tk, i) => { const u = seg(lt, tk, tk + .4); if (u <= 0) return; const yEnd = GY - 6 - i * 38, y = lerp(yEnd - 130, yEnd, eo(u)); place(tr, Cam, A.stones[i], sx + (i % 2 ? 6 : -6), y, 1.7, 1.7, (i % 2 ? .04 : -.05) * (1 - u)); });
   const reach = Math.sin(((lt - .1) / .6) * Math.PI);
   tr.save(); tr.beginPath(); tr.rect(0, 0, W, (GY + 4 - cy) * z + H / 2); tr.clip();
   const r = drawFig(tr, Cam, 'abrao', { x: 440, y: GY + 96, face: 1, head: .45, lean: .5, bob: 0, staffA: null, F: [88, 70 + 14 * Math.sin(lt * 5.2)], B: [80, 80], bendF: -1, bendB: 1, sway: .06 });
@@ -225,8 +226,8 @@ c => {
   skyW(tr, Cam, -900, GY, [[0, '#512e5a'], [.45, '#d4562a'], [1, '#f5b04a']]);
   place(tr, Cam, A.sun, 720, GY - 330, 1.35, 1.35, t * .2);
   tile(tr, Cam, A.oRidge, -1000, GY - 16, cx, .7, 1, 1); tile(tr, Cam, A.oRidge2, -1000, GY, cx, .9, .9, 1);
-  tile(tr, Cam, A.gSunset, -1000, GY, cx, 1); rectW(tr, Cam, -2000, GY + 120, 4000, 3200, D.crim);
-  for (let i = 0; i < 5; i++) place(tr, Cam, A.stones[i], 690 + (i % 2 ? 5 : -5), GY - 6 - i * 24, 1.05, 1.05, (i % 2 ? .04 : -.05));
+  tile(tr, Cam, A.gSunset, -1000, GY, cx, 1); rectW(tr, Cam, -2000, GY + 120, 4000, 3200, D.orange);
+  for (let i = 0; i < 5; i++) place(tr, Cam, A.stones[i], 690 + (i % 2 ? 5 : -5), GY - 6 - i * 38, 1.7, 1.7, (i % 2 ? .04 : -.05));
   const up = ss(seg(lt, .4, 1.8));
   const r = drawFig(tr, Cam, 'abrao', { x: 500, y: GY, face: 1, head: lerp(-.1, -.42, up), lean: lerp(0, -.05, up), staffA: null, F: [lerp(30, 24, up), lerp(62, -176, up)], B: [lerp(6, -4, up), lerp(60, -168, up)], bendF: 1, bendB: 1, sway: .05 * Math.sin(t * 1.2) });
   rodsOf(tr, [r.rods[0]]);
@@ -261,7 +262,7 @@ c => {
   place(tr, Cam, A.oakBare, 1050, GY + 4, 1.15);
   drawFig(tr, Cam, 'sarai', { x: 380, y: GY, face: 1, head: .22, lean: .06, F: [10, 40], B: [0, 60], sway: .03 * Math.sin(t) });
   const r = drawFig(tr, Cam, 'abrao', { x: 520, y: GY, face: 1, head: .24, lean: .07, staffA: 0, F: [30, 62], B: [10, 60], sway: .03 * Math.sin(t * 1.1) });
-  return { cam: [cx, 930, z], lamps: [[cx - 260, 360, 1 * flick(0, t), 1], [cx + 230, 340, 1 * flick(1, t), 1], [cx, 560, 1.1 * flick(2, t), 1]], expo: 1.5, sigB: 1100, amb: .5, haze: 1.2, lcol: [1, .86, .62], time: t };
+  return { cam: [cx, 930, z], lamps: [[cx - 260, 360, 1 * flick(0, t), 1], [cx + 230, 340, 1 * flick(1, t), 1], [cx, 560, 1.1 * flick(2, t), 1]], expo: 1.25, sigB: 1100, amb: .5, haze: 1.2, lcol: [1, .86, .62], time: t };
 },
 // 13 · crossroads at dusk: empty cloth between the couple and the two roads
 c => {
@@ -273,8 +274,12 @@ c => {
   tile(tr, Cam, A.dRidge2, -1000, GY - 20, cx, .5, 1, 1); tile(tr, Cam, A.hRidge2, -1000, GY - 10, cx, .7, .9, .8);
   rectW(tr, Cam, -2000, GY + 6, 4000, 3200, D.hide2); tile(tr, Cam, A.gDry, -1000, GY, cx, 1);
   // two roads fork away from the cairn
-  for (const [dx, dy, sc] of [[330, -560, .8], [-250, -500, .72]]) { const L = Math.hypot(dx, dy); place(tr, Cam, A.road, 700, GY + 30, 1.5, L / 900 * 1.4, Math.atan2(-dx, -dy) + Math.PI); }
-  for (let i = 0; i < 4; i++) place(tr, Cam, A.stones[i], 720, GY + 20 - i * 22, .8, .8, i * .1);
+  for (const [ex, ey] of [[1180, GY - 70], [980, GY - 470]]) {   // tapered road: wide at the cairn, narrowing toward the far hills
+    const x0 = 600, y0 = GY + 34, n = Math.hypot(ex - x0, ey - y0), nx = -(ey - y0) / n, ny = (ex - x0) / n;
+    tr.save(); tr.globalCompositeOperation = 'multiply'; setM(tr, Cam); tr.beginPath(); tr.moveTo(x0 + nx * 44, y0 + ny * 44); tr.lineTo(ex + nx * 18, ey + ny * 18); tr.lineTo(ex - nx * 18, ey - ny * 18); tr.lineTo(x0 - nx * 44, y0 - ny * 44); tr.closePath();
+    tr.fillStyle = D.hide; tr.fill(); tr.strokeStyle = D.ink; tr.lineWidth = 3; tr.stroke(); tr.setLineDash([14, 22]); tr.lineWidth = 2; tr.beginPath(); tr.moveTo(x0, y0); tr.lineTo(ex, ey); tr.stroke(); tr.restore(); setM(tr, ID);
+  }
+  for (let i = 0; i < 4; i++) place(tr, Cam, A.stones[i], 600, GY + 24 - i * 30, 1.2, 1.2, i * .1);
   const a = drawFig(tr, Cam, 'abrao', { x: 420, y: GY + 20, k: 1.12, face: 1, head: -.04 + .03 * Math.sin(t * .6), lean: .02, staffA: 0, F: [30, 62], B: [10, 58] });
   const s = drawFig(tr, Cam, 'sarai', { x: 270, y: GY + 20, k: 1.05, face: 1, head: .02, F: [12, 44], B: [0, 60], sway: .04 * Math.sin(t) });
   rodsOf(tr, [a.rods[0], s.rods[0]]);

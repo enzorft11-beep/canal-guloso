@@ -3,7 +3,8 @@ import { makeComp } from './gl.js';
 import { layer, clear, text, BOIL, CAM, W, H } from './crayon.js';
 import { group, clearGroup } from './rig.js';
 import { PAL } from './pal.js';
-import { DUR, T0, DURS, TELAS, TITLE_IN, cues, sceneAt } from './story.js';
+import { DUR, T0, DURS, TELAS as TELAS0, TITLE_IN, cues, sceneAt } from './story.js';
+const TELAS = TELAS0.map((x, i) => i === 0 ? 'Sai da|tua terra' : x);
 import { SC } from './scenes.js';
 import { clamp, hash, ss } from '/core/lib.js';
 const K = PAL.crayon, Q = new URLSearchParams(location.search);
@@ -34,7 +35,7 @@ function paintPage(i, lt, t) {
   // hud (screen space)
   CAM.x = 540; CAM.y = 960; CAM.s = 1;
   const dark = !!r.dark;
-  hud(i, lt, t, dark);
+  if (!r.capa) hud(i, lt, t, dark);
   comp.knock(SUBK.c); comp.crayon(SUBT.c);
   comp.crayon(TT.c, { goff: go });
   comp.finish({ vig: 0.3, emb: 0.55, poff: [i * 137, i * 71] });
@@ -93,10 +94,10 @@ function turn(i, t, k) {
 }
 function render(t) {
   t = Math.min(Math.max(t, 0), DUR - 1e-4);
-  const sh = Q.get('shot'); let i = sh != null ? +sh : sceneAt(t);
+  const sh = Q.get('capa') ? '15' : Q.get('shot'); let i = sh != null ? +sh : sceneAt(t);
   const lt = sh != null ? t : t - T0[i];
   const tl = DURS[i] - lt;
-  if (sh == null && i < SC.length - 1 && tl < TURN) { turn(i, t, 1 - tl / TURN); return; }
+  if (sh == null && i < 14 && tl < TURN) { turn(i, t, 1 - tl / TURN); return; }
   paintPage(i, lt, t); og.drawImage(glc, 0, 0);
 }
 window.render = render; window.DUR = DUR; window.TEXTS = () => lastTexts;

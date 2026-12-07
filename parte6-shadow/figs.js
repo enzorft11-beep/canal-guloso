@@ -82,7 +82,7 @@ function head(spec) {
     for (const [x, y] of [[8, -34], [3, -26], [13, -30]]) cut(g, q => { q.arc(x, y, .8, 0, 7); });
     ink(g, 2.2, face);
     if (spec.beard) {
-      const bd = q => smooth(q, [[-13, -44], [-10, -22], [-2, -4], [12, 8], [22, 2], [27, -8], [22, -14], [14, -17], [10, -22], [6, -34]]);
+      const bd = q => smooth(q, [[-13, -44], [-10, -22], [-2, -6], [10, 4], [20, -2], [24, -10], [20, -14], [14, -17], [10, -22], [6, -34]]);
       fill(g, spec.beard, bd);
       within(g, bd, () => { for (let k = 0; k < 9; k++) cutLine(g, 1.1, q => { q.moveTo(-8 + k * 3.4, -30 + k * 1.2); q.quadraticCurveTo(-2 + k * 3, -10, 2 + k * 3.2, 4 + k * .7); }); });
       ink(g, 1.6, bd);
@@ -162,7 +162,7 @@ function jar() {   // water jar / bundle carried
 }
 
 export const SPECS = {
-  abrao: { robe: D.sand, trim: D.indigo, sash: D.rust, sleeve: D.teal, mantle: D.cream, cut: 'lattice', cap: 'keffiyeh', capDye: D.white, hair: D.white, beard: D.white, stache: true, k: 1.0, seed: 11, staff: true },
+  abrao: { robe: D.sand, trim: D.indigo, sash: D.rust, sleeve: D.orange, mantle: D.cream, cut: 'lattice', cap: 'keffiyeh', capDye: D.white, hair: D.white, beard: D.white, stache: true, k: 1.0, seed: 11, staff: true },
   sarai: { robe: D.teal, trim: D.gold, sash: D.wine, sleeve: D.rust, mantle: null, cut: 'scales', cap: 'veil', capDye: D.indigo, k: .94, seed: 21 },
   lo: { robe: D.olive, trim: D.red, sash: D.ink, sleeve: D.sand, mantle: D.rust, cut: 'coins', cap: 'turban', capDye: D.red, beard: D.ink, k: .98, seed: 31, staff: true },
   servA: { robe: D.hide2, trim: D.brown, sash: D.green, sleeve: D.hide, mantle: D.brown, cut: 'stripes', cap: 'wrap', capDye: D.jade, k: .92, seed: 41 },

@@ -177,10 +177,10 @@ export function buildSet() {
   A.stones = [0, 1, 2, 3, 4, 5].map(stone);
   A.hRidge = ridge(2600, 330, D.indigo, 2, { strata: 4 }); A.hRidge2 = ridge(2600, 230, D.teal, 7, { strata: 3, gap: 30 });
   A.gRidge = ridge(2600, 340, D.jade, 4, { strata: 4 }); A.gRidge2 = ridge(2600, 240, D.green, 11, { strata: 3, gap: 30 });
-  A.oRidge = ridge(2600, 330, D.orange, 6, { strata: 4 }); A.oRidge2 = ridge(2600, 220, D.crim, 12, { strata: 3 });
+  A.oRidge = ridge(2600, 330, D.orange, 6, { strata: 4 }); A.oRidge2 = ridge(2600, 220, D.rust, 12, { strata: 3 });
   A.dRidge = ridge(2600, 330, D.hide2, 8, { strata: 4, clouds: false, dots: true }); A.dRidge2 = ridge(2600, 230, D.hide, 14, { strata: 3, clouds: false });
   A.gNight = ground(2600, D.indigo, D.wine, { seed: 2 }); A.gGold = ground(2600, D.gold, D.green, { seed: 3 }); A.gGreen = ground(2600, D.jade, D.gold, { seed: 4 });
-  A.gDry = ground(2600, D.hide, D.hide2, { seed: 5 }); A.gSunset = ground(2600, D.crim, D.yellow, { seed: 6 });
+  A.gDry = ground(2600, D.hide, D.hide2, { seed: 5 }); A.gSunset = ground(2600, D.orange, D.crim, { seed: 6 });
   A.crack = [0, 1, 2, 3].map(l => crack(2600, l));
   A.houses = [house(220, 200, D.sand, D.indigo, 1, { tier: true }), house(180, 150, D.hide2, D.teal, 2), house(260, 240, D.cream, D.wine, 3, { tier: true }), house(200, 170, D.orange, D.indigo, 4), house(240, 190, D.rust, D.gold, 5)];
   A.road = road(900, 70, 3);
