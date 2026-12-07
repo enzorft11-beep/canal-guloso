@@ -259,7 +259,7 @@ const SCENES = [
 function poster() {
   E.begin();
   const o = { t: 0, cam: { x: 550, y: 470, zoom: .85 }, grey: 0, reveal: -NEVER };
-  plate(get('faceBg_dawn'), { ...o, M: BGM }); plate(get('face'), o);
+  plate(get('faceBg_dawn'), { ...o, M: [1.8, 0, 0, 2.4, -600, -1000] }); plate(get('face'), o);
   PL.eyes(dyn, { open: 1, look: [.3, -.5], glint: .6 }); flush({ ...o, run: .2 });
   const b = PL.buildPosterType(), pt = { b: E.batch(b.strokes.data()), tex: E.texture(b.ref.ctx.canvas), w: b.w, h: b.h };
   plate(pt, { t: 0, cam: { x: W / 2, y: H / 2, zoom: 1 }, M: TR(0, 90), grey: 0, noUnder: true, hgt: 1.1 });

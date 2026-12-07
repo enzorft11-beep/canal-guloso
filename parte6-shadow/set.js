@@ -152,7 +152,6 @@ export function starPoly(q, x, y, r, rot = 0) { for (let i = 0; i < 8; i++) { co
 export function plate() {
   const W = 1500, Hh = 2400, cx = W / 2, cy = Hh / 2 - 60;
   return piece([-cx, -cy, W - cx, Hh - cy], g => {
-    g.translate(cx, cy);
     fill(g, '#2a1710', q => q.rect(-cx - 4, -cy - 4, W + 8, Hh + 8));
     // arched window (the hole of light) with a carved frame
     const win = q => { q.moveTo(-150, 230); q.lineTo(-150, -150); q.arc(0, -150, 150, Math.PI, 0); q.lineTo(150, 230); q.closePath(); };

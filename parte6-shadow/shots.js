@@ -38,7 +38,7 @@ const WALK = 7;
 // ---------- shared: night + face (open and close of the loop) ----------
 function nightFace(c, z, plateS, lampBeam, head, extra = {}) {
   const { tr, A, lt } = c; clear(tr);
-  const cx = 560, cy = lerp(GY - 480, GY - 320, clamp((z - 1) / 1.5));
+  const cx = 560, cy = GY - 470;
   const Cam = camM(cx, cy, z);
   beamSky(tr, Cam, 540, -1400, GY, 230 + 80, [[0, '#14244a'], [.6, '#1c3566'], [1, '#2a4a7c']], lampBeam);
   tile(tr, Cam, A.hRidge, -1000, GY, cx, .5, 1.1); tile(tr, Cam, A.hRidge2, -1000, GY + 10, cx, .7, 1);
@@ -60,7 +60,7 @@ export const SHOTS = [
 // 0 · the call at night: one hole of light that widens (opening: "one hole of light")
 c => {
   const { lt, t, A } = c, e = eio(seg(lt, .5, 4.1));
-  const z = lerp(2.5, 1.0, e), s = lerp(1, 6.2, ei(seg(lt, .7, 3.7)));
+  const z = lerp(1.85, 1.0, e), s = lerp(1, 6.2, ei(seg(lt, .7, 3.7)));
   const head = lerp(-.34, -.42, ss(seg(lt, 1, 3)));
   const lampBeam = .75 + .25 * ss(seg(lt, .6, 1.6)) + .22 * Math.sin(seg(lt, .6, 1.6) * Math.PI);
   const nf = nightFace(c, z, s, lampBeam, head); const r = nf.r;
@@ -127,13 +127,13 @@ c => {
   const a = drawFig(tr, Cam, 'abrao', { x: 430, y: GY, face: 1, head: hd, staffA: 0, F: [30, 62], B: [24, -20], bendB: -1, lean: -.02 });
   const s = drawFig(tr, Cam, 'sarai', { x: 650, y: GY, face: 1, head: hd + .06, F: [14, 20], B: [8, 56], sway: .04 * Math.sin(t) });
   rodsOf(tr, [a.rods[0], s.rods[0]]);
-  const I = lerp(.35, 1.1, ss(seg(lt, .6, 7.2)));
-  return { cam: [540, cy, 1], lamps: [[540, cy - 100, I * flick(0, t), 1], [540, 1080, .5 * ss(seg(lt, 3, 6)) * flick(2, t), 1]], expo: lerp(1.3, 2.05, ss(seg(lt, .6, 7))), sigB: 1000, amb: .25 };
+  const I = lerp(.6, 1.1, ss(seg(lt, .6, 7.2)));
+  return { cam: [540, cy, 1], lamps: [[540, cy - 100, I * flick(0, t), 1], [540, 1080, .5 * ss(seg(lt, 3, 6)) * flick(2, t), 1]], expo: lerp(1.6, 2.05, ss(seg(lt, .6, 7))), sigB: 1000, amb: .25 };
 },
 // 4 · "75 anos": close on the old man, crash zoom on the beat, head lifts
 c => {
   const { lt, t, A, tr } = c; clear(tr);
-  const crash = lt > 1.45 ? ss(seg(lt, 1.45, 1.66)) : 0, z = lerp(2.0, 2.45, crash) + .1 * seg(lt, 1.7, 4.14), cx = 580, cy = GY - 270 - crash * 30, Cam = camM(cx, cy, z);
+  const crash = lt > 1.45 ? ss(seg(lt, 1.45, 1.66)) : 0, z = lerp(1.5, 1.85, crash) + .08 * seg(lt, 1.7, 4.14), cx = 580, cy = GY - 400 - crash * 20, Cam = camM(cx, cy, z);
   skyW(tr, Cam, -800, GY, [[0, '#4a2a3a'], [.5, '#b0602c'], [1, '#e8a04a']]);
   tile(tr, Cam, A.oRidge2, -1000, GY, cx, .8, 1);
   rectW(tr, Cam, -2000, GY + 6, 4000, 3200, D.crim);
@@ -144,13 +144,13 @@ c => {
 // 5 · the departure: a procession, one dye at a time, lateral pan
 c => {
   const { lt, t, A, tr } = c; clear(tr);
-  const lead = 520 + lt * 170, cx = lead - 270 + lt * 0, zz = lerp(1, .88, ss(seg(lt, 3.5, 7.19))), Cam = camM(cx, 960 + (zz < 1 ? (1 - zz) * 200 : 0), zz);
+  const lead = 520 + lt * 170, cx = lead - 330 + lt * 0, zz = lerp(1, .8, ss(seg(lt, 3.0, 7.19))), Cam = camM(cx, 960 + (zz < 1 ? (1 - zz) * 200 : 0), zz);
   skyW(tr, Cam, -600, GY, [[0, D.hide], [.5, '#f0c878'], [1, '#e8a54a']]);
   tile(tr, Cam, A.hRidge2, -1000, GY - 10, cx, .45, 1); tile(tr, Cam, A.gRidge, -1000, GY - 4, cx, .7, .9);
   [[120, 0], [420, 1], [760, 4]].forEach(([x, i]) => place(tr, Cam, A.houses[i], x + cx * .12, GY - 14, .9, .9));
   tile(tr, Cam, A.gGold, -1000, GY, cx, 1); rectW(tr, Cam, cx - 2000, GY + 120, cx + 4000, 3200, D.gold);
   const ph = t * WALK, rods = [];
-  const order = [['sheep', lead - 830, 0], ['sheep', lead - 760, 1], ['donkey', lead - 640, 0], ['servB', lead - 520, 1.1], ['lo', lead - 350, 2.2], ['sarai', lead - 180, .6], ['abrao', lead, 0]];
+  const order = [['sheep', lead - 1200, 0], ['sheep', lead - 1100, 1], ['donkey', lead - 930, 0], ['servB', lead - 760, 1.1], ['lo', lead - 510, 2.2], ['sarai', lead - 260, .6], ['abrao', lead, 0]];
   for (const [kind, x, o] of order) {
     if (kind === 'sheep') drawSheep(tr, Cam, x, GY - 4, ph + o * 2, 1, 1, 1);
     else if (kind === 'donkey') drawDonkey(tr, Cam, x, GY, ph + 1, 1, 1);
@@ -170,7 +170,7 @@ c => {
   tile(tr, Cam, A.gRidge2, -1000, GY - 20, cx, .4, 1); tile(tr, Cam, A.gRidge, -1000, GY - 4, cx, .65, .85);
   tile(tr, Cam, A.gGold, -1000, GY, cx, 1); rectW(tr, Cam, cx - 2000, GY + 120, cx + 4000, 3200, D.gold);
   const ph = t * 9; const lead = cx + 80;
-  for (let i = 0; i < 6; i++) { const x = lead - i * 105, kind = ['abrao', 'sarai', 'lo', 'servB', 'servA', 'servB'][i]; if (i === 3) { drawDonkey(tr, Cam, x - 40, GY + 2, ph, 1, 1); continue; } drawFig(tr, Cam, kind, { x, y: GY + 4, k: .62, walk: 1, ph: ph + i, head: -.03, staffA: kind === 'abrao' || kind === 'lo' ? .1 : null, F: kind === 'abrao' || kind === 'lo' ? [30, 62] : undefined }, { rivets: false }); }
+  for (let i = 0; i < 6; i++) { const x = lead - i * 150, kind = ['abrao', 'sarai', 'lo', 'servB', 'servA', 'servB'][i]; if (i === 3) { drawDonkey(tr, Cam, x - 40, GY + 2, ph, 1, 1); continue; } drawFig(tr, Cam, kind, { x, y: GY + 4, k: .75, walk: 1, ph: ph + i, head: -.03, staffA: kind === 'abrao' || kind === 'lo' ? .1 : null, F: kind === 'abrao' || kind === 'lo' ? [30, 62] : undefined }, { rivets: false }); }
   return { cam: [cx, 960, 1], lamps: [[sx, sy + 40, 1.2 * flick(0, t), 1]], expo: 1.7, sigB: 900, amb: .35 };
 },
 // 7 · Siquém: the oak, and people already there; empty cloth between the pieces
@@ -191,7 +191,7 @@ c => {
 // 8 · God appears as light only: a lamp flares above the oak, a cone opens in the dark
 c => {
   const { lt, t, A, tr } = c; clear(tr);
-  const z = lerp(1.08, 1.5, eio(lt / DURS[8])), cx = 560, cy = lerp(900, 800, eio(lt / DURS[8])), Cam = camM(cx, cy, z);
+  const z = lerp(.95, 1.3, eio(lt / DURS[8])), cx = 560, cy = lerp(900, 800, eio(lt / DURS[8])), Cam = camM(cx, cy, z);
   const fl = lt < .9 ? 1.7 - .7 * ss(lt / .9) : 1;
   beamSky(tr, Cam, 540, -1500, GY, 300, [[0, '#0f1c3e'], [.5, '#2a4a70'], [1, '#6b5a4a']], .9);
   tile(tr, Cam, A.gRidge2, -1000, GY - 20, cx, .5, 1, .95);
@@ -204,7 +204,7 @@ c => {
 // 9 · the altar, not a tower: stones are stacked while the brick tower lifts off the cloth, grows and blurs away
 c => {
   const { lt, t, A, tr } = c; clear(tr);
-  const z = 1.55, cx = 560, cy = GY - 240, Cam = camM(cx, cy, z);
+  const z = 1.15, cx = 600, cy = GY - 300, Cam = camM(cx, cy, z);
   skyW(tr, Cam, -800, GY, [[0, '#3c2a4a'], [.5, '#c8602c'], [1, '#f0b258']]);
   const lift = ss(seg(lt, .1, 3.3));
   tr.save(); tr.filter = `blur(${lift * 18}px)`; place(tr, Cam, A.tower, 820, GY - 30 + lift * 120, 1 + lift * 1.6, 1 + lift * 1.6, 0, 1 - ss(seg(lt, 2.1, 3.6))); tr.restore();
@@ -221,7 +221,7 @@ c => {
 // 10 · Betel at sunset: arms raised at the altar; the slow pull back into the wide
 c => {
   const { lt, t, A, tr } = c; clear(tr);
-  const e = eio(lt / DURS[10]), z = lerp(1.7, 1.0, e), cx = lerp(570, 600, e), cy = lerp(GY - 360, 940, e), Cam = camM(cx, cy, z);
+  const e = eio(lt / DURS[10]), z = lerp(1.3, .95, e), cx = lerp(590, 600, e), cy = lerp(GY - 420, 930, e), Cam = camM(cx, cy, z);
   skyW(tr, Cam, -900, GY, [[0, '#512e5a'], [.45, '#d4562a'], [1, '#f5b04a']]);
   place(tr, Cam, A.sun, 720, GY - 330, 1.35, 1.35, t * .2);
   tile(tr, Cam, A.oRidge, -1000, GY - 16, cx, .7, 1, 1); tile(tr, Cam, A.oRidge2, -1000, GY, cx, .9, .9, 1);
@@ -235,7 +235,7 @@ c => {
 // 11 · south: the caravan goes down the slope and the colour drains out of the land
 c => {
   const { lt, t, A, tr } = c; clear(tr);
-  const dry = ss(seg(lt, .3, 3.4)), cx = 800 + lt * 170, cy = 960 + lt * 38, Cam = camM(cx, cy, .95);
+  const dry = ss(seg(lt, .3, 3.4)), cx = 800 + lt * 170, cy = 960 + lt * 38, Cam = camM(cx, cy, .85);
   skyW(tr, Cam, -600, GY + 400, [[0, D.hide], [.5, '#f2d28a'], [1, '#e8b862']]);
   tile(tr, Cam, A.gRidge2, -1000, GY - 20, cx, .6, 1, 1 - dry); tile(tr, Cam, A.dRidge2, -1000, GY - 20, cx, .6, 1, dry);
   tile(tr, Cam, A.gRidge, -1000, GY - 4, cx, .8, .9, 1 - dry); tile(tr, Cam, A.dRidge, -1000, GY - 4, cx, .8, .9, dry);
@@ -245,9 +245,9 @@ c => {
   for (const [pc, al] of [[A.gGreen, 1 - dry], [A.gDry, dry]]) { place(tr, Cam, pc, cx - 1300, gy(cx - 1300) - 20, 1, 1, slope, al); }
   tr.save(); tr.globalCompositeOperation = 'multiply'; setM(tr, Cam); tr.beginPath(); tr.moveTo(cx - 1500, gy(cx - 1500) + 100); tr.lineTo(cx + 1500, gy(cx + 1500) + 100); tr.lineTo(cx + 1500, 4000); tr.lineTo(cx - 1500, 4000); tr.closePath(); tr.fillStyle = D.hide2; tr.globalAlpha = dry; tr.fill(); tr.fillStyle = D.jade; tr.globalAlpha = 1 - dry; tr.fill(); tr.restore(); setM(tr, ID);
   const ph = t * WALK, lead = cx + 220;
-  for (let i = 0; i < 5; i++) { const x = lead - i * 150, kind = ['abrao', 'sarai', 'lo', 'servB', 'servA'][i]; if (i === 3) { drawDonkey(tr, Cam, x - 40, gy(x - 40), ph, 1, 1); continue; } drawFig(tr, Cam, kind, { x, y: gy(x), k: .9, walk: 1, ph: ph + i, lean: .05, head: .06, staffA: kind === 'abrao' || kind === 'lo' ? .1 : null, F: kind === 'abrao' || kind === 'lo' ? [30, 62] : undefined, sway: .08 * Math.sin(ph + i) }, { rivets: i < 2 }); }
+  for (let i = 0; i < 5; i++) { const x = lead - i * 215, kind = ['abrao', 'sarai', 'lo', 'servB', 'servA'][i]; if (i === 3) { drawDonkey(tr, Cam, x - 40, gy(x - 40), ph, 1, 1); continue; } drawFig(tr, Cam, kind, { x, y: gy(x), k: .9, walk: 1, ph: ph + i, lean: .05, head: .06, staffA: kind === 'abrao' || kind === 'lo' ? .1 : null, F: kind === 'abrao' || kind === 'lo' ? [30, 62] : undefined, sway: .08 * Math.sin(ph + i) }, { rivets: i < 2 }); }
   const w = dry;
-  return { cam: [cx, cy, .95], lamps: [[cx + 60, cy - 520, 1.05 * flick(0, t), 1]], expo: 1.8 + .25 * w, sigB: 950, amb: .3, lcol: [1, lerp(.77, .9, w), lerp(.46, .68, w)], haze: .5 * w };
+  return { cam: [cx, cy, .85], lamps: [[cx + 60, cy - 520, 1.05 * flick(0, t), 1]], expo: 1.8 + .25 * w, sigB: 950, amb: .3, lcol: [1, lerp(.77, .9, w), lerp(.46, .68, w)], haze: .5 * w };
 },
 // 12 · famine: the same oak, repainted dry, three lamps bleaching the cloth; locked wide
 c => {
@@ -283,7 +283,7 @@ c => {
 // 14 · back to the night: the dark plate presses in again (loop; last frame = first frame of shot 0)
 c => {
   const { lt, t } = c, d = DURS[14];
-  const z = lerp(1.0, 2.5, eio(seg(lt, .9, d))), sPl = lt < .2 ? 6.4 : lerp(6.2, 1.0, 1 - Math.pow(1 - seg(lt, .2, d), 3));
+  const z = lerp(1.0, 1.85, eio(seg(lt, .9, d))), sPl = lt < .2 ? 6.4 : lerp(6.2, 1.0, 1 - Math.pow(1 - seg(lt, .2, d), 3));
   const head = lerp(-.3, -.34, seg(lt, 0, d));
   const nf = nightFace(c, z, Math.max(1, sPl), .75, head);
   rodsOf(c.tr, nf.r.rods);

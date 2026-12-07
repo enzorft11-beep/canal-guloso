@@ -44,8 +44,8 @@ function render(t) {
     fg.setTransform(1, 0, 0, 1, 0, 0); fg.globalAlpha = 1;
     src = RD.render(fc, { frame, washDark: L.wd, levels: 5, h1: .5, h2: .74, h3: .94, gap: 6 });
     fg.drawImage(src, 0, 0); src = fc;
-    const pl = CAPA ? null : plate(fg, t); if (pl) texts.push(pl); if (CAPA) poster(fg);
     if (ex.iris && ex.iris.r < 2000) iris(fg, FW, FH, ex.iris.x, ex.iris.y, ex.iris.r, 4);
+    const pl = CAPA ? null : plate(fg, t); if (pl) texts.push(pl); if (CAPA) poster(fg);
     if (ex.flash || (t >= T0[3] && t < T0[3] + 1 / 24)) { fg.fillStyle = 'rgba(250,246,235,.5)'; fg.fillRect(0, 0, FW, FH); }
   }
   const fp = { frame, strength: L.str, sepia: L.sepia, crank: L.crank ?? 1, exposure: expo, tint: L.tint, contrast: L.contrast ?? 1 };

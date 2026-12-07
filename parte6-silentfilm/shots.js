@@ -37,7 +37,7 @@ const armsOpen = (e = E.awe) => { const p = stand(e, { nod: -.3, lean: -.06 }); 
 const arms = (p, a) => { p.aL = { fl: a.L[0], abd: a.L[1], el: a.L[2], wr: a.L[3] ?? 0, hand: a.L[4] || 'relax' }; p.aR = { fl: a.R[0], abd: a.R[1], el: a.R[2], wr: a.R[3] ?? 0, hand: a.R[4] || 'relax' }; return p; };
 const walkS = (ph, k = .8, e = E.calm) => { const p = walkPose(ph, k); p.aR = { fl: .1 + .08 * Math.sin(ph * 6.28), abd: .05, el: .5, wr: .1, hand: 'grip' }; p.expr = e; p.lean = .05; return p; };
 const walkP = (ph, k = .8, e = E.calm) => { const p = walkPose(ph, k); p.expr = e; p.lean = .05; return p; };
-const kneel = e => { const p = P0(); Object.assign(p, { lean: .12, nod: .25 }); p.L = { hip: 1.45, abd: .08, knee: 1.5, ankle: .1 }; p.R = { hip: -.15, abd: .05, knee: 1.95, ankle: -.95 }; p.aL = { fl: .7, abd: .15, el: 1.2, wr: .1, hand: 'open' }; p.aR = { fl: .7, abd: .15, el: 1.2, wr: .1, hand: 'open' }; p.expr = e || E.tender; return p; };
+const kneel = e => { const p = P0(); Object.assign(p, { lean: .12, nod: .25 }); p.L = { hip: 1.45, abd: .08, knee: 1.5, ankle: .1 }; p.R = { hip: -.15, abd: .05, knee: 1.95, ankle: -.95 }; p.aL = { fl: .45, abd: .12, el: 1.75, wr: .2, hand: 'open' }; p.aR = { fl: .4, abd: .1, el: 1.8, wr: .2, hand: 'open' }; p.expr = e || E.tender; return p; };
 const staff = col => (g, wr, hd, s) => {
   stroke(g, [[hd[0] + .03 * s, hd[1] - 1.5 * s], [hd[0] - .01 * s, hd[1] + 3.7 * s]], s * .075, { color: grey(col ?? .28), seed: 71, taper: .02, light: 0 });
   stroke(g, [[hd[0] + .03 * s - s * .02, hd[1] - 1.45 * s], [hd[0] - s * .03, hd[1] + 3.6 * s]], s * .018, { color: grey(.62), seed: 72, taper: .02, light: 0, alpha: .7 });
@@ -84,7 +84,7 @@ export function s0(g, lt) {
   pose.nod += Math.sin(lt * 2) * .02;
   const beamA = (.7 + .3 * ss(lt / .8)) * (.9 + .1 * Math.sin(lt * 5));
   const r = nightShot(g, lt, { pose, beamA, k });
-  const rad = numAt(lt, [[0, 26], [1.25, 1900]], ss);
+  const rad = numAt(lt, [[0, 150], [1.35, 1900]], ss);
   return { iris: { x: r.face[0], y: r.face[1], r: rad } };
 }
 export function s14(g, lt) {
@@ -93,7 +93,7 @@ export function s14(g, lt) {
   const pose = poseAt(lt, [[0, down], [1.9, down], [2.7, up], [3.71, up]]);
   const beamA = ss((lt - 2.2) / .9) * .9;
   const r = nightShot(g, lt, { pose, beamA, k: 1.0 });
-  const rad = numAt(lt, [[0, 1900], [3.1, 1900], [3.71, 26]], ss);
+  const rad = numAt(lt, [[0, 1900], [3.1, 1900], [3.71, 150]], ss);
   return { iris: { x: r.face[0], y: r.face[1], r: rad } };
 }
 

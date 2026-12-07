@@ -14,6 +14,7 @@ export const ap = (M, x, y) => [M[0] * x + M[2] * y + M[4], M[1] * x + M[3] * y 
 export const setM = (g, M) => g.setTransform(M[0], M[1], M[2], M[3], M[4], M[5]);
 export const dp = (g, M, pc) => { setM(g, M); drawPiece(g, pc); };
 
+export const FS = 1.45;
 const UA = 56, FA = 52;
 const J = { shF: [16, -96], shB: [-6, -98], neck: [2, -104], elbow: [0, UA] };
 function ik(s, p, bend) {
@@ -184,7 +185,7 @@ export const JAR = (() => { let j; return () => j || (j = jar()); })();
 // pose: {x, y (ground), face (+1 right / -1 left), k extra scale, ph (walk phase, radians), walk 0..1, lean, head, bob, F:[tx,ty], B:[tx,ty] hand targets (local, relative to waist), bendF, bendB, staffA (angle) or null, sway (cloak angle), tremor}
 // returns { rods:[...], M } ; draws with multiply on g
 export function drawFig(g, Cam, name, pose, opt = {}) {
-  const P = fig(name), sp = P.spec, k = (sp.k || 1) * (pose.k || 1), face = pose.face ?? 1;
+  const P = fig(name), sp = P.spec, k = (sp.k || 1) * (pose.k || 1) * FS, face = pose.face ?? 1;
   const walk = pose.walk ?? 0, ph = pose.ph ?? 0;
   const bob = (pose.bob ?? 0) + (walk ? -Math.abs(Math.sin(ph)) * 5 * walk : 0);
   const MB = mul(Cam, mul(T(pose.x, pose.y), S(k * face, k)));
@@ -263,7 +264,7 @@ function sheepPieces() {
 let DK = null, SH = null;
 export function drawDonkey(g, Cam, x, y, ph, walk = 1, face = 1, dye = 0) {
   DK = DK || donkeyPieces();
-  const MB = mul(Cam, mul(T(x, y), S(face, 1)));
+  const MB = mul(Cam, mul(T(x, y), S(face * FS, FS)));
   const bob = -Math.abs(Math.sin(ph)) * 3 * walk;
   const Mb = mul(MB, T(0, -92 + bob));
   g.save(); g.globalCompositeOperation = 'multiply';
@@ -275,7 +276,7 @@ export function drawDonkey(g, Cam, x, y, ph, walk = 1, face = 1, dye = 0) {
 }
 export function drawSheep(g, Cam, x, y, ph, walk = 1, face = 1, k = 1) {
   SH = SH || sheepPieces();
-  const MB = mul(Cam, mul(T(x, y), S(face * k, k)));
+  const MB = mul(Cam, mul(T(x, y), S(face * k * FS, k * FS)));
   const bob = -Math.abs(Math.sin(ph)) * 3 * walk;
   const Mb = mul(MB, T(0, -58 + bob));
   g.save(); g.globalCompositeOperation = 'multiply';

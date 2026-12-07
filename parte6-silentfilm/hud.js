@@ -17,7 +17,7 @@ function wrap(g, text, maxW) {
 }
 const sceneOf = t => { let i = 0; while (i < T0.length - 1 && t >= T0[i + 1]) i++; return i; };
 export function activeCue(t) {
-  const c = CUES.find(c => t >= c.t0 && t < c.t1); if (!c) return null;
+  const c = CUES.find(c => (t >= c.t0 && t < c.t1) || (c === CUES[0] && t < c.t0)); if (!c) return null;
   const i = sceneOf(c.t0 + .01);
   if (i === 12) return null;                                   // the shout card carries this line
   const first = CUES.find(k => sceneOf(k.t0 + .01) === i) === c;
@@ -27,7 +27,7 @@ export function activeCue(t) {
 export function plate(g, t) {
   const a = activeCue(t); if (!a) return null;
   const { c, head } = a, cx = FW / 2, cy = 1180;
-  const fin = ss((t - c.t0) / .14), fout = 1 - ss((t - (c.t1 - .14)) / .14), al = Math.min(fin, fout);
+  const fin = c.t0 < .1 ? 1 : ss((t - c.t0) / .14), fout = c.t1 > 79.8 ? 1 : 1 - ss((t - (c.t1 - .14)) / .14), al = Math.min(fin, fout);
   g.save(); g.font = `italic 400 44px "${BODY}"`;
   const lines = wrap(g, c.text, 780), lh = 56, hh = head ? 44 : 0;
   const bw = 940, bh = 190 + hh + lines.length * lh, x0 = cx - bw / 2, y0 = cy - bh / 2;
