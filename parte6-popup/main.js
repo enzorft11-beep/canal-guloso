@@ -70,7 +70,7 @@ const stage = new THREE.Group(); scene.add(stage);
 const ST = { A: 0, B: .4, C: .8, D: 1.2, E: 1.6 }, STK = Object.keys(ST);
 { const cover = new THREE.Mesh(new THREE.BoxGeometry(2.1, .006, .34), new THREE.MeshStandardMaterial({ color: '#7a2f2a', roughness: .85 })); cover.position.set(.8, -.0075, 0); cover.receiveShadow = cover.castShadow = true; scene.add(cover);
   const blk = new THREE.Mesh(new THREE.BoxGeometry(2.0, .0035, .31), new THREE.MeshStandardMaterial({ color: '#efe6d2', roughness: .9 })); blk.position.set(.8, -.0028, 0); blk.receiveShadow = true; scene.add(blk); }
-const PK = { A: 'night', B: 'night', C: 'day', D: 'sunset', E: 'bone' };
+const PK = { A: 'dusk', B: 'dusk', C: 'day', D: 'sunset', E: 'bone' };
 STK.forEach((k, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(A.PAGE_W, A.PAGE_D), new THREE.MeshStandardMaterial({ map: texOf(A.pageTex(i, PK[k])), roughness: .9 })); m.rotation.x = -Math.PI / 2; m.position.set(ST[k], .0002, 0); m.receiveShadow = true; scene.add(m); });
 // page-colour swaps on each page are done by crossfading two page tops; pages keep a fixed hue family (one family per spread)
 
@@ -103,7 +103,7 @@ add('C', A.backdrop('day', 8), 0, -.14, { show: [[0, 50.5]] });
 add('C', A.backdrop('gold', 9), 0, -.1405, { show: [[50.5, 99, 1.0]] });
 add('C', A.hillStrip('#78b868', 10, .07), 0, -.115); add('C', A.hillStrip('#58a050', 11, .05), 0, -.075, { d: .05 });
 const babel = add('C', A.babel(), .13, -.125, { show: [[0, 99]] });
-add('C', A.oak('green', 12), .07, -.04, { sway: .012 }); add('C', A.tent(.07, .045, '#c23b2e'), -.13, -.08);
+add('C', A.oak('green', 12), .05, -.04, { sway: .012 }); add('C', A.tent(.07, .045, '#c23b2e'), -.13, -.08);
 for (let i = 0; i < 5; i++) add('C', A.tuft(i + 12), -.17 + i * .085, .125 + (i % 2) * .008, { sway: .05 });
 // D: Betel
 add('D', A.backdrop('sunset', 13), 0, -.14);
@@ -114,18 +114,19 @@ for (let i = 0; i < 4; i++) add('D', A.tuft(i + 20, '#8a9f50'), -.15 + i * .1, .
 add('E', A.backdrop('bone', 15), 0, -.14, { show: [[0, 70.86]] });
 add('E', A.backdrop('grey', 16), 0, -.1405, { show: [[70.86, 99, 0]] });
 add('E', A.hillStrip('#cdb48a', 17, .07, 20), 0, -.115); add('E', A.hillStrip('#b99c74', 18, .05, 16), 0, -.075);
-add('E', A.oak('bare', 19), .04, -.045, { sway: .006 }); add('E', A.signpost(), .06, -.03);
+add('E', A.oak('bare', 19), -.03, -.045, { sway: .006 }); add('E', A.signpost(), .0, -.03);
 for (let i = 0; i < 6; i++) add('E', A.dryBush(i), -.17 + i * .07, .1 + (i % 3) * .012);
 // stars hanging on threads (B)
 const stars = [], R0 = mulberry(31);
 for (let i = 0; i < 18; i++) {
-  const it = A.starCard(i, i === 0), x = (R0() - .5) * .34, y = .06 + R0() * .15, z = -.12 + R0() * .13;
+  const it = A.starCard(i, i === 0), x = (R0() - .5) * .34, y = .055 + R0() * .08, z = -.12 + R0() * .13;
   const piv = new THREE.Group(); stage.add(piv); piv.position.set(ST.B + x, .3, z);
   const m = cutMesh(it, {}); m.position.y = -(.3 - y); piv.add(m);
   const th = new THREE.Mesh(new THREE.CylinderGeometry(.00018, .00018, .3 - y, 5), new THREE.MeshStandardMaterial({ color: '#6b5a4a' })); th.position.y = -(.3 - y) / 2; th.castShadow = true; piv.add(th);
   const fr = m.userData.front.material; fr.emissive = new THREE.Color('#ffd25a'); fr.emissiveMap = m.userData.tex; fr.emissiveIntensity = 0;
   stars.push({ piv, fr, i, t0: 19.6 + R0() * 4.8 + i * .05 });
 }
+const stones = [0, 1, 2, 3].map(k => { const m = cutMesh(A.stone(k)); stage.add(m); return m; });
 // sun on a stick (S6) and light rays (God as light only)
 const sunP = cutMesh(A.sunStick(), { shadow: false }); stage.add(sunP);
 const rays = []; for (let i = 0; i < 7; i++) { const it = A.ray(i), m = cutMesh(it, { shadow: false }); m.userData.front.material = addMat(texOf(it.c), new THREE.Color(1.5, 1.2, .6)); m.userData.front.castShadow = false; m.userData.back.visible = false; const piv = new THREE.Group(); piv.add(m); stage.add(piv); rays.push({ piv, m, i }); }
@@ -178,10 +179,10 @@ const twink = new THREE.Points(twGeo, new THREE.PointsMaterial({ size: .005, map
 // ---------- look per scene (color script) ----------
 // [env, hemi colour, hemi, key colour, key I, exposure, background, sat, vignette]
 const LK = [
-  [.14, '#5f78d8', .35, '#ffd9a8', .55, 1.0, .08, 1.0, .38],   // 0 noite azul, abajur quente
+  [.1, '#3452d0', 1.25, '#ffd9a8', .12, 1.0, .04, 1.0, .42],   // 0 noite azul, abajur quente
   [.35, '#f0a674', .45, '#ffb872', .8, 1.0, .35, 1.05, .35],    // 1 entardecer dourado
   [.4, '#f4c8a0', .5, '#ffd9a8', .9, 1.0, .4, 1.05, .32],       // 2 madrugada
-  [.1, '#4a63c8', .3, '#ffe0b0', .5, 1.0, .06, 1.0, .4],        // 3 noite das estrelas
+  [.08, '#3452d0', 1.2, '#ffe0b0', .12, 1.0, .04, 1.0, .42],        // 3 noite das estrelas
   [.3, '#e8a0b0', .45, '#ffd0a0', .75, 1.0, .25, 1.0, .36],     // 4 amanhecer
   [.5, '#ffe3b8', .55, '#ffe2b0', 1.0, 1.0, .5, 1.1, .3],       // 5 manhã dourada
   [.55, '#e0f0ff', .6, '#fff2dc', 1.05, 1.0, .6, 1.1, .3],      // 6 dia aberto
@@ -191,28 +192,29 @@ const LK = [
   [.3, '#ff9a78', .5, '#ff9a5c', .95, 1.0, .25, 1.12, .38],     // 10 pôr do sol
   [.35, '#d8c0a0', .45, '#ffd9a0', .9, 1.0, .35, .95, .38],     // 11 cor sumindo
   [.6, '#fff8ec', .5, '#fffaf0', 1.15, 1.0, .6, .62, .3],       // 12 fome: sol branco, dessaturado
-  [.18, '#7a86a8', .4, '#ffc890', .6, 1.0, .12, .85, .4],       // 13 anoitecer cinza
-  [.14, '#5f78d8', .35, '#ffd9a8', .55, 1.0, .08, 1.0, .38],    // 14 noite (igual à 0)
+  [.14, '#6a78b0', .5, '#ffc890', .35, 1.0, .1, .85, .4],       // 13 anoitecer cinza
+  [.1, '#3452d0', 1.25, '#ffd9a8', .12, 1.0, .04, 1.0, .42],    // 14 noite (igual à 0)
 ];
 // ---------- camera keys per scene: [t,[px,py,pz, tx,ty,tz, fov, aper, focusMul, keyScale]] ----------
 const E = { // actor anchors
   s0: [.04, .07], s1: [.1, .075],
 };
+const REL = new Set([5, 6, 11]);   // keys relative to the caravan leader (x added at runtime)
 const CAMK = [
   [[0, [.04, .034, .125, .04, .0365, .07, 30, 3.2, 1, .5]], [1.5, [.04, .034, .125, .04, .0365, .07, 30, 3.2, 1, .5]], [5.45, [.08, .075, .36, .05, .045, .05, 30, 7, 1, .6]]],
-  [[0, [-.09, .038, .30, -.08, .035, .0, 30, 7, 1, .6]], [5.45, [.07, .042, .27, .075, .04, .06, 30, 7, 1, .6]]],
+  [[0, [-.07, .045, .40, -.05, .04, 0, 34, 7, 1, .6]], [5.45, [.065, .045, .38, .07, .04, .05, 34, 6, 1, .6]]],
   [[0, [.12, .05, .26, .15, .04, .06, 30, 6, 1, .7]], [3.2, [.04, .16, .46, .24, .03, .03, 32, 5, 1, 1.5]], [8.07, [-.17, .2, .24, .7, .02, -.02, 34, 4, 1.5, 2.6]]],
-  [[0, [.42, .22, .12, .41, .13, -.1, 30, 8, 1, .8]], [8.07, [.405, .045, .24, .405, .066, .04, 30, 7, 1.0, .8]]],
+  [[0, [.42, .22, .12, .41, .13, -.1, 30, 8, 1, .8]], [8.07, [.405, .05, .30, .405, .055, .04, 36, 7, 1.0, .8]]],
   [[0, [.40, .026, .20, .40, .04, .09, 30, 6, 1, .5]], [4.14, [.40, .035, .14, .40, .04, .09, 30, 4, 1, .5]]],
-  [[0, [-.04, .036, .36, -.04, .036, 0, 32, 7, 1, .7]], [7.19, [.2, .036, .34, .2, .036, 0, 32, 7, 1, .7]]],
-  [[0, [.56, .2, .36, .58, .02, .02, 36, 5, 1, 1.0]], [3.71, [.84, .17, .34, .82, .02, .03, 36, 5, 1, 1.0]]],
-  [[0, [.7, .032, .40, .72, .04, .04, 28, 6, 1, .7]], [7.19, [.76, .036, .27, .78, .042, .05, 28, 5, 1, .7]]],
+  [[0, [.0, .04, .42, .03, .04, 0, 34, 7, 1, .7]], [7.19, [-.13, .045, .42, -.12, .04, 0, 34, 7, 1, .7]]],
+  [[0, [-.1, .17, .34, -.06, .02, .03, 38, 5, 1, 1.0]], [3.71, [-.13, .15, .34, -.09, .02, .03, 38, 5, 1, 1.0]]],
+  [[0, [.73, .034, .50, .755, .042, .04, 28, 6, 1, .7]], [7.19, [.75, .036, .40, .77, .042, .05, 28, 5, 1, .7]]],
   [[0, [.77, .026, .17, .78, .043, .08, 30, 5, 1, .5]], [4.58, [.79, .04, .125, .78, .044, .08, 30, 4, 1, .5]]],
-  [[0, [.76, .016, .105, .765, .016, .06, 30, 4, 1, .4]], [4.14, [.78, .022, .09, .775, .02, .06, 30, 4, 1, .4]]],
-  [[0, [1.06, .03, .30, 1.14, .045, .06, 30, 6, 1, .6]], [5.89, [1.32, .04, .27, 1.19, .045, .05, 30, 6, 1, .6]]],
-  [[0, [1.14, .08, .46, 1.18, .02, .04, 34, 5, 1, 1.0]], [3.71, [1.56, .07, .42, 1.5, .02, .04, 34, 5, 1, 1.0]]],
-  [[0, [1.5, .035, .5, 1.5, .04, .06, 28, 6, 1.0, .9]], [3.27, [1.52, .04, .56, 1.5, .04, .06, 28, 6, 1.0, .9]]],
-  [[0, [1.585, .036, .26, 1.585, .045, .09, 30, 6, 1, .7]], [3.6, [1.585, .042, .185, 1.585, .047, .09, 30, 6, 1, .7]], [5.45, [1.6, .06, .14, 1.6, .06, -.03, 30, 7, 1.4, .7]]],
+  [[0, [.735, .028, .30, .735, .035, .075, 30, 4, 1, .4]], [4.14, [.74, .03, .27, .74, .035, .075, 30, 4, 1, .4]]],
+  [[0, [1.15, .03, .36, 1.16, .045, .05, 32, 6, 1, .6]], [5.89, [1.2, .04, .32, 1.185, .045, .05, 32, 6, 1, .6]]],
+  [[0, [-.09, .06, .44, -.1, .02, .04, 34, 5, 1, 1.0]], [3.71, [-.1, .055, .42, -.11, .02, .04, 34, 5, 1, 1.0]]],
+  [[0, [1.5, .035, .55, 1.5, .04, .06, 28, 6, 1.0, .9]], [3.27, [1.52, .04, .62, 1.5, .04, .06, 28, 6, 1.0, .9]]],
+  [[0, [1.585, .04, .36, 1.585, .05, .09, 30, 6, 1, .7]], [3.6, [1.585, .043, .30, 1.585, .048, .09, 30, 6, 1, .7]], [5.45, [1.585, .05, .33, 1.585, .06, -.03, 30, 7, 1.6, .7]]],
   [[0, [.08, .075, .36, .05, .045, .05, 30, 7, 1, .6]], [3.71, [.04, .034, .125, .04, .0365, .07, 30, 3.2, 1, .5]]],
 ];
 const CAMF = CAMK.map(k => track(k));
@@ -224,7 +226,7 @@ function blocking(i, lt, t) {
   const walk = (x0, x1, d, z, face = 1, extra = {}) => { const u = clamp(lt / d), x = lerp(x0, x1, u); return { x, z, face, w: u < 1 && u > 0 ? 1 : 0, ph: x / STRIDE, vis: true, ...extra }; };
   switch (i) {
     case 0: case 14: o.abrao = { x: .04, z: .07, view: 'front', eyes: 'up', arm: [.2, .2], staff: 1, sy: br, mouth: 'closed' }; break;
-    case 1: o.sarai = { x: .03, z: .075, view: 'side', face: -1, eyes: 'down', arm: [.45, .4], sy: br }; o.abrao = { x: .105, z: .07, view: 'side', face: -1, eyes: 'down', arm: [.15, -.1], staff: 1, sy: br };
+    case 1: o.sarai = { x: .03, z: .075, view: 'side', face: -1, eyes: 'down', arm: [.45, .4], sy: br }; o.abrao = { x: .078, z: .07, view: 'side', face: -1, eyes: 'down', arm: [.15, -.1], staff: 1, sy: br };
       o.crian = { x: -.105 + .004 * Math.sin(lt * 2), z: -.015, view: 'side', face: 1, w: 0, ph: 0, sy: 1, y: Math.max(0, Math.sin(lt * 5.5)) * .004, arm: [.4, -.3] }; o.crian2 = { x: -.13, z: -.025, view: 'side', face: -1, y: Math.max(0, Math.sin(lt * 5.5 + 2)) * .004, arm: [.3, -.3] }; break;
     case 2: { const u = lt / 7.2; const x = lerp(.13, .365, ss(u)); o.abrao = { x, z: .07, view: 'side', face: 1, w: lt < 7.3 ? 1 : 0, ph: x / STRIDE, arm: [.22, -.25], staff: 1, eyes: 'open', rot: -.02 }; break; }
     case 3: o.abrao = { x: .415, z: .095, view: 'back', arm: [.2, .2], staff: 1, sy: br }; o.sarai = { x: .365, z: .1, view: 'back', arm: [.15, .15], sy: br, rot: .02 * Math.sin(t) }; break;
@@ -238,7 +240,7 @@ function blocking(i, lt, t) {
       o.abrao = g(0, .06, { staff: 1 }); o.sarai = g(-.05, .07); o.lo = g(-.09, .055); o.servo = g(-.125, .075); o.donkey = { x: x - .17, z: .05, face: 1, ph: (x - .17) / .05, vis: true }; o.sheep = { x: x - .21, z: .08, face: 1, ph: (x - .21) / .04, vis: true }; break; }
     case 7: { const u = clamp(lt / 6.0), x = lerp(.67, .735, ss(u)); o.abrao = { x, z: .075, view: 'side', face: 1, w: u < 1 ? 1 : 0, ph: x / STRIDE, arm: [.22, -.25], staff: 1, eyes: lt > 4 ? 'open' : 'open' };
       o.sarai = { x: x - .05, z: .085, view: 'side', face: 1, w: u < 1 ? 1 : 0, ph: (x - .05) / STRIDE, arm: [.2, -.2] }; o.lo = { x: x - .095, z: .07, view: 'side', face: 1, w: u < 1 ? 1 : 0, ph: (x - .095) / STRIDE, arm: [.2, -.2] };
-      o.cana = { x: .81, z: .05, view: 'side', face: -1, eyes: 'open', arm: [.1, -.1], sy: br, mouth: 'closed' }; o.cana2 = { x: .86, z: .035, view: 'front', eyes: 'open', arm: [.45 * ss(seg(lt, 3, 3.6)) + .1, .1], sy: br, mouth: 'open' }; break; }
+      o.cana = { x: .785, z: .05, view: 'side', face: -1, eyes: 'open', arm: [.1, -.1], sy: br, mouth: 'closed' }; o.cana2 = { x: .82, z: .035, view: 'front', eyes: 'open', arm: [.45 * ss(seg(lt, 3, 3.6)) + .1, .1], sy: br, mouth: 'open' }; break; }
     case 8: o.abrao = { x: .78, z: .08, view: 'front', eyes: 'up', arm: [.2 + .15 * ss(seg(lt, 1, 2)), .2], staff: 1, sy: br, mouth: lt > 2.5 ? 'open' : 'closed' }; break;
     case 9: { const lean = ss(seg(lt, 0, .6)); o.abrao = { x: .715, z: .075, view: 'side', face: 1, eyes: 'down', arm: [.9, -.1 + .1 * Math.sin(lt * 3)], staff: 0, lean: 24, rot: -.22 * lean, mouth: 'closed' }; break; }
     case 10: o.abrao = { x: 1.13, z: .085, view: 'side', face: 1, eyes: 'up', arm: [2.75, 2.6], staff: 0, mouth: lt > 1.2 ? 'open' : 'closed', sy: br, lean: 6 }; break;
@@ -273,20 +275,22 @@ function render(t) {
   // actors
   const blk = capa ? { abrao: { x: .02, z: .1, view: 'back', arm: [.22, .2], staff: 1 }, sarai: { x: -.03, z: .105, view: 'back', arm: [.15, .15] } } : blocking(i, lt, t);
   for (const id in ACT) setActor(id, blk[id]);
+  stones.forEach((m, k) => { const u = i === 9 ? back(seg(lt, .5 + k * .75, 1.0 + k * .75), 1.8) : 0; m.visible = u > .01; m.scale.setScalar(Math.max(.01, u)); m.position.set(.748 + (k % 2 ? .002 : -.002), .0006 + k * .0062 + (1 - Math.min(1, u)) * .01, .08); m.rotation.z = (k - 1.5) * .06; });
   // ember at the Betel altar
   ember.intensity = i === 10 ? .0012 * (.8 + .2 * Math.sin(t * 9)) : 0; ember.position.set(ST.D, .045, .03);
   // look
   const Lk = LK[capa ? 5 : i]; let [env, hc, hi, kc, ki, ex, bgi, sat, vg] = Lk;
   if (i === 6) { const u = (lt / 3.71 * 3) % 1; env = .4 + .3 * Math.sin(u * Math.PI); }
   if (i === 11) { sat = lerp(1.0, .78, lt / 3.71); env *= lerp(1, .85, lt / 3.71); }
-  let godv = 0; if (i === 0) godv = .85; if (i === 8) godv = ss(seg(lt, .5, 1.6)) * (.85); if (i === 14) godv = lerp(.3, .85, ss(lt / 3.5));
+  let godv = 0; if (i === 0) godv = .6; if (i === 8) godv = ss(seg(lt, .5, 1.6)) * (.85); if (i === 14) godv = lerp(.2, .6, ss(lt / 3.5));
   if (capa) godv = 0;
   scene.environmentIntensity = env; scene.backgroundIntensity = bgi; renderer.toneMappingExposure = ex;
   hemi.color.set(hc); hemi.intensity = hi * 1.0;
-  post.vig.uniforms.amt.value = vg; post.vig.uniforms.sat.value = sat; post.vig.uniforms.warm.value = .3; post.vig.uniforms.contrast.value = .12;
+  post.vig.uniforms.amt.value = vg; post.vig.uniforms.sat.value = sat; post.vig.uniforms.warm.value = .12; post.vig.uniforms.contrast.value = .12;
   // camera
   const kv = CAMF[capa ? 5 : i](capa ? 3 : Math.min(lt, DURS[i]));
   let cp = [kv[0], kv[1], kv[2]], ctg = [kv[3], kv[4], kv[5]];
+  if (REL.has(i) && !capa) { const lx = blk.abrao.x; cp[0] += lx; ctg[0] += lx; }
   if (capa) { cp = [-.06, .052, .13]; ctg = [.34, .03, -.01]; kv[6] = 38; kv[7] = 4; kv[8] = 1.6; kv[9] = 1.2; }
   cam.position.set(...cp); cam.lookAt(...ctg); cam.fov = kv[6]; cam.updateProjectionMatrix();
   if (qs.get('shift') !== '0') cam.setViewOffset(W, H, 0, Math.round(150 * SC), W, H); else cam.clearViewOffset();
