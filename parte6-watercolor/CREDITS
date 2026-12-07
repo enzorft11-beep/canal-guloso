@@ -1,0 +1,9 @@
+Abrão — Da Criação à Cruz, Parte 6 (Watercolor Brush, aquarela de diário)
+
+Imagem: toda desenhada em código (Canvas 2D), sem IA geradora de imagem. Motor de pincel (engine.js, mk/drawS/drawList/sprite),
+gerador de papel (paper.py) e a gramática de lavagens adaptados da biblioteca Lemo-Opuscar, estilo "Watercolor Brush"
+(MIT License, Lemomo/LemoLab, https://github.com/lemomo-ai/lemo-opuscar), modificados. Personagens, cenários, câmera e história: originais deste filme.
+Trilha: original, sintetizada em código (musica-estilos/watercolor/mix_watercolor.py). Sem amostras, sem música de terceiros, sem efeitos sonoros.
+Fontes (SIL Open Font License 1.1, Google Fonts): Cormorant Garamond (Christian Thalmann), Caveat (Impallari Type), IBM Plex Mono (IBM).
+Texto bíblico: narração do canal em palavras próprias, baseada em Gênesis 12:1-10 e Hebreus 11:8 (nenhuma tradução protegida é citada).
+Voz: ainda não incluída (a narração do Felix entra depois; os tempos já batem). Sem crédito/sign-off LemoLab no filme.
