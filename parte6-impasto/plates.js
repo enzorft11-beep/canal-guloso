@@ -75,13 +75,13 @@ export function buildFace() {
 export function eyes(out, { open = 1, look = [0, 0], glint = 0, tired = 0, rev = 0 } = {}) {
   for (const [i, ex] of FACE.ex.entries()) {
     const ey = FACE.ey, o = clamp(open) * (1 - tired * .3);
-    out.push({ x: ex + 82 * (i ? -1 : 1) * 0 + (i ? 82 : -82) + 0, y: ey, ang: 0, len: 124, wid: 54 * Math.max(.06, o) + 6, c: hex('#f2ece0'), c2: hex('#d8d0c0'), seed: 100 + i, type: DAB, hgt: .8, rev });
-    const cx = ex + (i ? 82 : -82) + look[0] * 20, cy = ey + look[1] * 12 - (1 - o) * 4;
+    out.push({ x: ex, y: ey, ang: 0, len: 124, wid: 54 * Math.max(.06, o) + 6, c: hex('#f2ece0'), c2: hex('#d8d0c0'), seed: 100 + i, type: DAB, hgt: .8, rev });
+    const cx = ex + look[0] * 20, cy = ey + look[1] * 12 - (1 - o) * 4;
     out.push({ x: cx, y: cy, ang: 0, len: 46, wid: 46 * Math.min(1, o * 1.4), c: hex('#4a2a16'), c2: hex('#2a160c'), seed: 110 + i, type: DAB, hgt: 1.1, rev });
     out.push({ x: cx, y: cy, ang: 0, len: 20, wid: 20 * Math.min(1, o * 1.4), c: hex('#0c0806'), seed: 112 + i, type: DAB, hgt: 1.2, rev });
     if (glint > 0 && o > .3) out.push({ x: cx - 9, y: cy - 10, ang: 0, len: 14 + 8 * glint, wid: 14 + 8 * glint, c: hex('#ffd45a'), c2: [1, .95, .7], seed: 120 + i, type: DAB, hgt: 1.6, alpha: glint, rev });
     // lids: skin over the eye, closing from above
-    const lid = 1 - clamp(o), cxl = ex + (i ? 82 : -82);
+    const lid = 1 - clamp(o), cxl = ex;
     out.push({ x: cxl, y: ey - 6 - 22 * (1 - lid), ang: 0, len: 128, wid: 8 + lid * 52, c: hex('#936040'), c2: hex('#7a4c32'), seed: 130 + i, type: DAB, hgt: 1.0, alpha: clamp(lid * 4), rev });
     out.push({ x: cxl, y: ey - 26 + lid * 26, ang: 0, len: 118, wid: 6, c: hex('#2a160c'), seed: 140 + i, type: KNIFE, hgt: 1.2, alpha: .8, rev });
   }
