@@ -718,10 +718,11 @@ ESPECIAIS = [
     {
         "id": "parte5",
         "n": 15,
-        "arquivo": "parte5_torre_de_babel",
+        "arquivo": "parte5_torre_de_babel_com_voz",
         "estilo": "2d",
         "selo": "PARTE 5",
         "tom": "E",
+        "so_musica": True,   # decisão do usuário: só a trilha e a voz, sem efeitos sonoros
         "voz": "vozes/parte5.mp3" if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vozes/parte5.mp3")) else None,
         "titulo": "A Torre de Babel",
         "ref": "Gênesis 11",
