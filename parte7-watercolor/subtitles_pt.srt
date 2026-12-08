@@ -1,25 +1,25 @@
 1
-00:00:00,050 --> 00:00:02,594
-Fome na terra prometida.
+00:00:00,050 --> 00:00:05,350
+Abrão perdeu a esposa para o faraó. Por uma mentira.
 
 2
-00:00:02,594 --> 00:00:05,350
-Abrão desceu para o Egito.
+00:00:05,500 --> 00:00:08,500
+Com fome, ele desceu ao Egito.
 
 3
-00:00:05,500 --> 00:00:08,410
-Na fronteira, ele teve medo.
-
-4
-00:00:08,410 --> 00:00:10,800
+00:00:08,500 --> 00:00:10,800
 Sarai era muito bonita.
 
+4
+00:00:10,950 --> 00:00:12,836
+Com medo, ele pediu:
+
 5
-00:00:10,950 --> 00:00:14,435
-Ele pediu: diz que és minha irmã.
+00:00:12,836 --> 00:00:14,910
+diz que és minha irmã.
 
 6
-00:00:14,435 --> 00:00:18,870
+00:00:14,910 --> 00:00:18,870
 Assim me tratarão bem, e eu continuo vivo.
 
 7

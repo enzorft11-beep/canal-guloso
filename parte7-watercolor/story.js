@@ -3,9 +3,9 @@ const DURS = [5.45, 5.45, 8.07, 8.07, 4.14, 7.19, 3.71, 7.19, 4.58, 4.14, 5.89, 
 const T0 = []; { let t = 0; for (const d of DURS) { T0.push(+t.toFixed(3)); t += d; } }
 const DUR = +DURS.reduce((a, b) => a + b, 0).toFixed(3);
 const FALAS = [
-  'Fome na terra prometida. Abrão desceu para o Egito.',
-  'Na fronteira, ele teve medo. Sarai era muito bonita.',
-  'Ele pediu: diz que és minha irmã. Assim me tratarão bem, e eu continuo vivo.',
+  'Abrão perdeu a esposa para o faraó. Por uma mentira.',
+  'Com fome, ele desceu ao Egito. Sarai era muito bonita.',
+  'Com medo, ele pediu: diz que és minha irmã. Assim me tratarão bem, e eu continuo vivo.',
   'Mas deu errado. Os egípcios viram Sarai, e ela foi levada para a casa do faraó.',
   'Abrão ganhou presentes. Mas perdeu Sarai.',
   'Ovelhas, bois, jumentos, servos, camelos. Ele tinha tudo, menos a esposa.',
@@ -19,7 +19,7 @@ const FALAS = [
   'Parte 8: a terra não cabia os dois. Quem ficaria com o melhor?',
   'Um homem com medo. E uma promessa.',
 ];
-const TELAS = ['Desceu ao Egito', 'Teve medo', 'Diz que és minha irmã', 'Levada ao faraó', 'Presentes|Mas sem Sarai', 'Ovelhas|Bois|Jumentos|Camelos', 'A promessa em risco', 'Deus agiu', 'O faraó chamou Abrão', 'Que é isto que fizeste?', 'Toma-a e vai-te', 'Saiu do Egito', 'Deus guardou a promessa', 'Parte 8 em breve', 'Uma promessa'];
+const TELAS = ['Por uma mentira', 'Desceu ao Egito', 'Diz que és minha irmã', 'Levada ao faraó', 'Presentes|Mas sem Sarai', 'Ovelhas|Bois|Jumentos|Camelos', 'A promessa em risco', 'Deus agiu', 'O faraó chamou Abrão', 'Que é isto que fizeste?', 'Toma-a e vai-te', 'Saiu do Egito', 'Deus guardou a promessa', 'Parte 8 em breve', 'Uma promessa'];
 const TITLE_IN = [1.4, .6, .5, .6, .4, .5, .3, .6, .5, .3, .6, .3, .3, .5, .4];   // seconds into the scene
 
 // subtitles: split each line at sentence ends, time by characters, min 1.8 s; a chunk under 1.8 s merges with its neighbour

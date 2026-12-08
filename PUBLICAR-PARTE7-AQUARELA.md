@@ -13,13 +13,13 @@ Mantenha o mesmo horário e as mesmas configurações da Parte 6, para o teste s
 
 ## Legenda do Instagram (cole exatamente)
 ```
-Fome na terra prometida. Abrão desceu para o Egito.
+Abrão perdeu a esposa para o faraó. Por uma mentira.
 
-Foi lá que ele teve medo e pediu a Sarai que dissesse que era irmã dele. Ela foi levada para a casa do faraó. Mas a promessa de Deus não dependia do plano de Abrão: Deus agiu e o faraó devolveu Sarai.
+Houve fome na terra prometida e ele desceu ao Egito. Lá, com medo, pediu a Sarai que dissesse que era irmã dele. Ela foi levada para a casa do faraó. Mas a promessa de Deus não dependia do plano de Abrão: Deus agiu e o faraó devolveu Sarai.
 
 Da Criação à Cruz | Parte 7: Abrão no Egito, a história da Bíblia contada em ordem. Na Parte 8: a terra não cabia os dois. Quem ficaria com o melhor?
 
-Foi ERRO ou SOBREVIVÊNCIA? Comenta.
+Foi MENTIRA ou SOBREVIVÊNCIA? Comenta.
 
 Baseado em Gênesis 12:10-20.
 
@@ -28,24 +28,24 @@ Baseado em Gênesis 12:10-20.
 
 ## Primeiro comentário (fixe)
 ```
-Gênesis 12:10-20. Ele teve medo, pediu a Sarai que dissesse que era irmã, e mesmo assim Deus guardou a promessa. O texto não dá a sentença. Pra você foi ERRO ou SOBREVIVÊNCIA?
+Gênesis 12:10-20. Ele teve medo, pediu a Sarai que dissesse que era irmã, e mesmo assim Deus guardou a promessa. O texto não dá a sentença. Pra você foi MENTIRA ou SOBREVIVÊNCIA?
 
 Repare: esta parte foi feita em aquarela. Gostou do visual ou prefere o da Parte 6 (pintura a óleo)? Conta aqui. Eu volto para responder os primeiros comentários.
 ```
 
 ## TikTok
-Título: `Abrão no Egito: o medo e a promessa`
+Título: `Abrão perdeu a esposa por uma mentira`
 ```
-Fome na terra prometida. Abrão desceu para o Egito. Teve medo, pediu a Sarai que dissesse que era irmã dele, e Deus agiu. Foi ERRO ou SOBREVIVÊNCIA? Comenta. Parte 7 da série Da Criação à Cruz.
+Abrão perdeu a esposa para o faraó. Por uma mentira. Com fome, ele desceu ao Egito, pediu a Sarai que dissesse que era irmã dele, e Deus agiu. Foi MENTIRA ou SOBREVIVÊNCIA? Comenta. Parte 7 da série Da Criação à Cruz.
 
 #biblia #abrao #genesis #historiasdabiblia #fe
 ```
 Rótulo de conteúdo de IA: ligado.
 
 ## YouTube Short
-Título: `Abrão no Egito: medo, Sarai e o faraó | Gênesis 12`
+Título: `Abrão perdeu a esposa para o faraó | Gênesis 12`
 ```
-Fome na terra prometida. Abrão desceu para o Egito. Lá ele teve medo, pediu a Sarai que dissesse que era irmã dele, e ela foi levada para a casa do faraó. Mas Deus agiu e a promessa continuou de pé. Foi ERRO ou SOBREVIVÊNCIA? Comenta.
+Abrão perdeu a esposa para o faraó. Por uma mentira. Com fome na terra prometida, ele desceu ao Egito, teve medo, pediu a Sarai que dissesse que era irmã dele, e ela foi levada para a casa do faraó. Mas Deus agiu e a promessa continuou de pé. Foi MENTIRA ou SOBREVIVÊNCIA? Comenta.
 
 Parte 7 da série Da Criação à Cruz: a história da Bíblia contada em ordem.
 
@@ -56,19 +56,19 @@ Rótulo de IA: ligado. Não é conteúdo para crianças.
 
 ## Kwai
 ```
-Fome na terra prometida. Abrão desceu para o Egito. 👇
+Abrão perdeu a esposa para o faraó. Por uma mentira. 👇
 
-Lá ele teve medo, pediu a Sarai que dissesse que era irmã dele, e ela foi levada para a casa do faraó. Mas Deus agiu, o faraó devolveu Sarai e a promessa continuou de pé.
+Com fome na terra prometida, ele desceu ao Egito. Lá teve medo, pediu a Sarai que dissesse que era irmã dele, e ela foi levada para a casa do faraó. Mas Deus agiu, o faraó devolveu Sarai e a promessa continuou de pé.
 
 Parte 7 da série Da Criação à Cruz, a história da Bíblia contada em ordem. Siga para não perder a Parte 8: a terra não cabia os dois. Quem ficaria com o melhor?
 
-Foi ERRO ou SOBREVIVÊNCIA? Comenta.
+Foi MENTIRA ou SOBREVIVÊNCIA? Comenta.
 
 Baseado em Gênesis 12:10-20.
 
 #biblia #abrao #genesis #historiasdabiblia #fe #deus #jesus
 ```
-Primeiro comentário (fixe): `Gênesis 12:10-20. Teve medo e mesmo assim Deus guardou a promessa. Foi ERRO ou SOBREVIVÊNCIA? 👇`
+Primeiro comentário (fixe): `Gênesis 12:10-20. Teve medo e mesmo assim Deus guardou a promessa. Foi MENTIRA ou SOBREVIVÊNCIA? 👇`
 
 ## Depois de postar
 1. Fixe o primeiro comentário no TikTok, no YouTube e no Kwai (o Metricool só agenda o comentário do Instagram).

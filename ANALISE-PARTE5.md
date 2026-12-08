@@ -24,9 +24,9 @@ Ou seja: **todas ficaram na casa das centenas**. A Parte 5 é um ponto fora da c
 Me mande prints do **Instagram Insights da Parte 5** (alcance, "quem viu e não deslizou", tempo médio, envios, salvamentos, de onde vieram as views) e o mesmo do TikTok e do YouTube. Se puder, os 5 comentários mais curtidos. Com isso eu digo qual das 6 hipóteses pesou.
 
 ## O que já foi aplicado na Parte 7
-- Gancho que responde a Parte 6 ("para onde ele iria?" → "Fome na terra prometida. Abrão desceu para o Egito.").
+- **Gancho escolhido pelo usuário:** "Abrão perdeu a esposa para o faraó. Por uma mentira." (nota 87,0; o primeiro gancho, "Fome na terra prometida...", tinha 64,8).
 - Re-gancho já existia: "E a promessa? Estava em risco." antes de "Foi então que Deus agiu".
-- **Pergunta nova de duas respostas opostas**: "Foi ERRO ou SOBREVIVÊNCIA?" (legenda, comentário fixo, TikTok, YouTube, Kwai). Para a pergunta ser honesta, troquei a fala "Abrão falhou" por "**Foi medo.** Mas Deus guardou a promessa" (o texto bíblico não dá a sentença).
+- **Pergunta nova de duas respostas opostas**: "Foi MENTIRA ou SOBREVIVÊNCIA?" (legenda, comentário fixo, TikTok, YouTube, Kwai). Para a pergunta ser honesta, troquei a fala "Abrão falhou" por "**Foi medo.** Mas Deus guardou a promessa" (o texto bíblico não dá a sentença).
 - Loop e final com gancho de escolha (Abrão e Ló) mantidos.
 
 ## Cuidado com o teste de estilos

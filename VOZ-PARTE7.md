@@ -1,13 +1,13 @@
 # Parte 7: Abrão no Egito, texto para a voz (Speechma, voz Felix)
 
-Cole só o texto do bloco abaixo, com **uma linha em branco entre cada trecho**. São 15 trechos, um por cena do vídeo, 147 palavras.
+Cole só o texto do bloco abaixo, com **uma linha em branco entre cada trecho**. São 15 trechos, um por cena do vídeo, 149 palavras.
 
 ```
-Fome na terra prometida. Abrão desceu para o Egito.
+Abrão perdeu a esposa para o faraó. Por uma mentira.
 
-Na fronteira, ele teve medo. Sarai era muito bonita.
+Com fome, ele desceu ao Egito. Sarai era muito bonita.
 
-Ele pediu: diz que és minha irmã. Assim me tratarão bem, e eu continuo vivo.
+Com medo, ele pediu: diz que és minha irmã. Assim me tratarão bem, e eu continuo vivo.
 
 Mas deu errado. Os egípcios viram Sarai, e ela foi levada para a casa do faraó.
 
@@ -40,8 +40,8 @@ Um homem com medo. E uma promessa.
 3. Se as pausas saírem curtas, gere cada trecho num áudio separado e me mande todos. Eu junto com a pausa certa.
 4. Salve como `serie-da-criacao-a-cruz/vozes/parte7.mp3` ou só me mande o arquivo aqui.
 5. Mesma velocidade da Parte 6.
-6. **Trecho 1 (o gancho):** "Fome na terra prometida" firme e baixo, pare um instante, e "Abrão desceu para o Egito" como quem dá uma notícia ruim.
-7. **Trecho 3:** "diz que és minha irmã" é fala dele a Sarai (Gênesis 12:13). Leia mais baixo, quase sussurrando, com medo na voz.
+6. **Trecho 1 (o gancho):** "Abrão perdeu a esposa para o faraó." firme e baixo. **Pare um instante** (meio segundo) e diga "Por uma mentira." mais devagar, como quem revela. É a frase que prende nos primeiros 3 segundos.
+7. **Trecho 3:** "Com medo, ele pediu: diz que és minha irmã" (Gênesis 12:13). Leia a fala mais baixo, quase sussurrando, com medo na voz.
 8. **Trecho 4:** "Mas deu errado" com uma pausa pequena antes. A frase "ela foi levada para a casa do faraó" fica séria e sem pressa.
 9. **Trecho 5:** duas frases curtas. A segunda ("Mas perdeu Sarai") cai no tom, devagar.
 10. **Trecho 6:** a lista (ovelhas, bois, jumentos, servos, camelos) em ritmo de contagem, uma pausa curta entre cada item. "Menos a esposa" é o ponto: devagar.
