@@ -7,7 +7,7 @@ Série **Da Criação à Cruz**. Vertical 1080x1920, aquarela (2º estilo do tes
 - **Tema adulto (Gn 12:11-20):** contado **sem detalhe e sem mudar o sentido**. O vídeo diz só: ele teve medo, pediu que Sarai dissesse que era irmã, ela foi levada para a casa do faraó, Deus agiu, o faraó devolveu. Nada além disso aparece na tela.
 - **O detalhe que ninguém espera:** quem fez o erro foi Abrão, e quem cuidou da promessa foi Deus. O texto não esconde que Abrão errou (por medo) e mostra que a promessa (um filho, com Sarai) não dependia da esperteza dele (Gn 12:17).
 - **Fala citada:** "diz que és minha irmã" é de Gn 12:13; "o que você fez? por que não me disse?" é de Gn 12:18-19. O faraó fala, Deus nunca é personagem: só como luz de papel e como narração.
-- **Pergunta que divide:** o texto não pede comentário na tela (o pedido fica na legenda): "Você teria feito o mesmo com medo?".
+- **Pergunta que divide (um só pedido, na legenda e no comentário fixo, igual à Parte 5):** "Foi ERRO ou SOBREVIVÊNCIA? Comenta." Duas respostas curtas e opostas, como "CASTIGO ou PROTEÇÃO?" da Parte 5. O vídeo não escolhe lado.
 - **Gancho final (Parte 8):** do tipo **escolha** ("a terra não cabia os dois, quem ficaria com o melhor?"), o tipo é diferente do da Parte 6 (perigo). A resposta está em Gn 13:5-13 (Abrão e Ló).
 - **Loop:** o último quadro volta ao rosto sob a luz branca da primeira cena.
 
@@ -35,7 +35,7 @@ Série **Da Criação à Cruz**. Vertical 1080x1920, aquarela (2º estilo do tes
 | 10 | Close do faraó, braços abertos, fundo vermelho-quente, ponto de interrogação. | O que você fez? Por que não me disse? | Que é isto que fizeste? |
 | 11 | Sarai caminha de volta até Abrão; o faraó e um guarda ao fundo. | O faraó devolveu Sarai e disse: pegue e vá embora. | Toma-a e vai-te |
 | 12 | Caravana na estrada do deserto, sol baixo, pirâmides pequenas atrás. | Abrão saiu do Egito com tudo. | Saiu do Egito |
-| 13 | Amanhecer; coluna de luz sobre o casal, a grande estrela volta forte. | Abrão falhou. Deus guardou a promessa. | Deus guardou a promessa |
+| 13 | Amanhecer; coluna de luz sobre o casal, a grande estrela volta forte. | Foi medo. Mas Deus guardou a promessa. | Deus guardou a promessa |
 | 14 | Encruzilhada ao crepúsculo: Abrão e Ló, uma planície verde de um lado; "?" grande. | Parte 8: a terra não cabia os dois. Quem ficaria com o melhor? | Parte 8 em breve |
 | 15 | O casal caminha na luz seca e a imagem volta ao rosto da primeira cena (loop). | Um homem com medo. E uma promessa. | Uma promessa |
 
@@ -56,7 +56,7 @@ Série **Da Criação à Cruz**. Vertical 1080x1920, aquarela (2º estilo do tes
 ## O que **não** está na Bíblia (feito como imagem) ou foi evitado de propósito
 - **Como Sarai foi tratada na casa do faraó:** o texto diz só que foi levada. O vídeo mostra **só a caminhada até o palácio**, nada dentro. O faraó devolve Sarai em Gn 12:19 ("para que a tomasse por mulher" está no texto; o vídeo não diz isso).
 - **A natureza das pragas:** o texto só diz "grandes pragas". O vídeo mostra nuvem escura e pontos escuros, **sem doença, sem sangue, sem pessoas**.
-- **"Falhou":** Abrão errou por medo (Gn 12:12-13). O vídeo usa a palavra; o texto não a usa, mas a narrativa não o defende. Em Gn 20:12 ele diz que Sarai era também sua meia-irmã; o vídeo não entra nesse debate.
+- **Sem julgar Abrão:** o vídeo diz "Foi medo" (Gn 12:12) e deixa a pergunta aberta na legenda: ERRO ou SOBREVIVÊNCIA? O texto bíblico não dá a sentença. Em Gn 20:12 ele diz que Sarai era também sua meia-irmã; o vídeo não entra nesse debate.
 - **A fogueira, a fronteira com pilares, a estrela da promessa, as pirâmides:** são imagens. As pirâmides são o jeito mais direto de dizer "Egito", mesmo que a cena do texto seja outra época e outro lugar.
 - **O faraó:** sem nome (o texto não dá). Roupa e coroa de listras são imagem.
 - **Deus:** só como luz de papel e como narração, nunca como personagem.

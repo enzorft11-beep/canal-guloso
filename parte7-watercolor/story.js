@@ -15,7 +15,7 @@ const FALAS = [
   'O que você fez? Por que não me disse?',
   'O faraó devolveu Sarai e disse: pegue e vá embora.',
   'Abrão saiu do Egito com tudo.',
-  'Abrão falhou. Deus guardou a promessa.',
+  'Foi medo. Mas Deus guardou a promessa.',
   'Parte 8: a terra não cabia os dois. Quem ficaria com o melhor?',
   'Um homem com medo. E uma promessa.',
 ];

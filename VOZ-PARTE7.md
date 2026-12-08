@@ -27,7 +27,7 @@ O faraó devolveu Sarai e disse: pegue e vá embora.
 
 Abrão saiu do Egito com tudo.
 
-Abrão falhou. Deus guardou a promessa.
+Foi medo. Mas Deus guardou a promessa.
 
 Parte 8: a terra não cabia os dois. Quem ficaria com o melhor?
 
@@ -49,6 +49,6 @@ Um homem com medo. E uma promessa.
 12. **Trecho 8** ("Foi então que Deus agiu"): é a virada. Firme, calmo, sem pressa. Sem gritar.
 13. **Trecho 10** é a pergunta do faraó (Gênesis 12:18): leia com espanto e cobrança, mais alto que o resto, mas sem teatro.
 14. **Trecho 11:** "pegue e vá embora" seco, sem raiva.
-15. **Trecho 13** ("Abrão falhou. Deus guardou a promessa."): calmo e verdadeiro. A segunda frase é de alívio: abaixa e fica serena.
+15. **Trecho 13** ("Foi medo. Mas Deus guardou a promessa."): calmo e verdadeiro. A segunda frase é de alívio: abaixa e fica serena.
 16. **Trecho 14** é o gancho para a Parte 8: termine a pergunta **no ar**, sem fechar a frase com tom de resposta.
 17. **Trecho 15** é curto de propósito: fecha o loop com a abertura ("Fome..." volta a ser medo e promessa).
