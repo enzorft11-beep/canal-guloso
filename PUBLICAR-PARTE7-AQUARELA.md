@@ -1,6 +1,6 @@
 # Post: Parte 7 "Abrão no Egito" em aquarela (2º vídeo do teste de estilos)
 
-Vídeo: `parte7-watercolor/parte7_watercolor.mp4` (1080x1920, 80 s, só trilha, sem voz nesta versão; a versão com a voz do Felix sai depois que você mandar o áudio).
+Vídeo: `parte7-watercolor/parte7_watercolor_com_voz.mp4` (1080x1920, 80 s, com a voz do Felix por cima da trilha). A versão só com trilha continua em `parte7_watercolor.mp4`.
 Capa: `parte7-watercolor/poster.jpg`.
 Estilo sorteado em 07/12/2026. Ordem do teste: 6 óleo (postada), **7 aquarela**, 8 gravura em cobre, 9 xilogravura, 10 livro pop-up.
 Mantenha o mesmo horário e as mesmas configurações da Parte 6, para o teste ser justo (só o estilo muda).
