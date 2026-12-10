@@ -3,7 +3,7 @@
 Série **Da Criação à Cruz**. Vertical 1080x1920, **livro pop-up** (5º e último estilo do teste). 15 cenas, 142 palavras, 80 s. Som: **só a trilha** na primeira versão, depois a voz do Felix. Sem efeitos sonoros. Pasta: `parte10-popup/`. Vídeo: `parte10-popup/parte10_popup.mp4`. Capa: `parte10-popup/poster.jpg`.
 
 ## Por que é assim
-- **Gancho:** "Deus mandou Abrão contar as estrelas. Ele não tinha nem um filho." Nota **74,5 (FORTE)** (o primeiro, "Abrão não tinha filhos. E Deus mandou: conta as estrelas.", tirou 58,5). O contraste impossível (contar estrelas / nenhum filho) abre a dúvida.
+- **Gancho (em pergunta):** "Por que Deus mandou Abrão contar as estrelas?" Nota **78,2 (FORTE)**, seguida de "Ele não tinha nem um filho." Anteriores: 74,5 e 58,5. **Imagem do gancho:** estrelas de papel balançam nos fios no céu escuro e a câmera desce até Abrão. O contraste impossível (contar estrelas / nenhum filho) abre a dúvida.
 - **O detalhe que ninguém espera:** a resposta de Abrão não é "tudo bem". Ele **reclama** (Gn 15:2-3) e depois **pede um sinal** (15:8). E mesmo assim o texto diz que ele **creu**, e isso lhe foi contado como justiça (15:6).
 - **Pergunta que divide:** "Confiar sem ver: FÁCIL ou DIFÍCIL?" O vídeo não escolhe lado.
 - **Gancho final (Parte 11):** do tipo **escolha errada** ("Sarai cansou de esperar. E tomou uma decisão."). A resposta está em Gn 16.
@@ -26,7 +26,7 @@ Os 15 quadros **reaproveitam o mesmo palco de papel da Parte 6** (as mesmas peç
 ## Tabela de cenas
 | # | O que aparece | Fala | Texto na tela |
 |---|---|---|---|
-| 1 | Abrão de cajado, olhando para cima, diante do portão de papel (gancho). | Deus mandou Abrão contar as estrelas. Ele não tinha nem um filho. | Conta as estrelas |
+| 1 | Estrelas de papel penduradas em fios sobre o céu azul-noite; a câmera desce até Abrão (gancho). | Por que Deus mandou Abrão contar as estrelas? Ele não tinha nem um filho. | Conta as estrelas |
 | 2 | Close grande do rosto de Abrão olhando para cima, fundo dourado. | Deus disse: não tenha medo, eu sou o seu escudo. | Eu sou o teu escudo |
 | 3 | Cena da cidade: Sarai de verde e um homem; Abrão fala do herdeiro (sol de papel ao fundo). | Abrão respondeu: o que adianta tudo isso? Não tenho filho. Meu herdeiro será um servo da minha casa. | Sem filho / Um servo herdeiro |
 | 4 | Colinas de papel e pedras empilhadas sob o sol; a fala do herdeiro. | Mas Deus disse: não será ele. O seu herdeiro será um filho seu, nascido de você. | Um filho seu |

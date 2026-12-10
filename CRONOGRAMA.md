@@ -19,9 +19,9 @@ Ordem do teste de estilos: 6 óleo, 7 aquarela, 8 gravura em cobre, 9 xilogravur
 
 ## Situação em 10/12 (madrugada)
 As Partes 8, 9 e 10 já foram **produzidas** (vídeo com trilha, capa, legenda SRT, roteiro, texto de voz e pacote de publicação), então o calendário acima ganha folga: o que falta de cada uma é só **gravar a voz do Felix e mixar** (veja `VOZ-PARTE8.md`, `VOZ-PARTE9.md`, `VOZ-PARTE10.md`) e postar na data.
-- Parte 8 (gravura): `parte8-engraving/parte8_engraving.mp4`, pacote `PUBLICAR-PARTE8-GRAVURA.md`, **post sex 11/12 21h**.
-- Parte 9 (xilogravura): `parte9-woodcut/parte9_woodcut.mp4`, pacote `PUBLICAR-PARTE9-XILOGRAVURA.md`, **post dom 13/12 21h**.
-- Parte 10 (livro pop-up): `parte10-popup/parte10_popup.mp4`, pacote `PUBLICAR-PARTE10-POPUP.md`, **post ter 15/12 21h**.
+- Parte 8 (gravura): `parte8-engraving/parte8_engraving.mp4`, pacote `PUBLICAR-PARTE8-GRAVURA.md`, **post qui 10/12 20h**.
+- Parte 9 (xilogravura): `parte9-woodcut/parte9_woodcut.mp4`, pacote `PUBLICAR-PARTE9-XILOGRAVURA.md`, **post sex 11/12 20h**.
+- Parte 10 (livro pop-up): `parte10-popup/parte10_popup.mp4`, pacote `PUBLICAR-PARTE10-POPUP.md`, **post sáb 12/12 20h**.
 - Com a produção adiantada, os dias de 12/12 a 14/12 podem ir para adiantar a Parte 11 (Gn 16) e o especial de Natal.
 
 ## Regras para o teste continuar justo

@@ -1,9 +1,9 @@
 # Parte 10: As estrelas e a aliança (Gênesis 15), texto para a voz (Speechma, voz Felix)
 
-Cole só o texto do bloco abaixo, com **uma linha em branco entre cada trecho**. São 15 trechos, um por cena do vídeo, 142 palavras. Estilo visual: livro pop-up.
+Cole só o texto do bloco abaixo, com **uma linha em branco entre cada trecho**. São 15 trechos, um por cena do vídeo, 144 palavras. Estilo visual: livro pop-up.
 
 ```
-Deus mandou Abrão contar as estrelas. Ele não tinha nem um filho.
+Por que Deus mandou Abrão contar as estrelas? Ele não tinha nem um filho.
 
 Deus disse: não tenha medo, eu sou o seu escudo.
 

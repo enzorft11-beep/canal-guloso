@@ -3,7 +3,7 @@
 Vídeo: `parte9-woodcut/parte9_woodcut.mp4` (1080x1920, 80 s, só a trilha original). Com a voz do Felix: veja `VOZ-PARTE9.md` e gere `parte9-woodcut/..._com_voz.mp4`.
 Capa: `parte9-woodcut/poster.jpg`. Legenda de tela (SRT, se precisar): `parte9-woodcut/subtitles_pt.srt`. Roteiro: `ROTEIRO-PARTE9.md`.
 Ordem do teste: 6 óleo (postada), 7 aquarela, 8 gravura em cobre, **9 xilogravura**, 10 livro pop-up.
-Data prevista: **domingo 13/12/2026 (Dia da Bíblia), 21h** (veja `CRONOGRAMA.md`). Mantenha o mesmo horário e as mesmas configurações das Partes 6 e 7, para o teste ser justo (só o estilo muda).
+Data prevista: **sexta 11/12/2026, 20h** (veja `CRONOGRAMA.md`). Mantenha o mesmo horário e as mesmas configurações das Partes 6 e 7, para o teste ser justo (só o estilo muda).
 
 ## Configuração
 - Reel, aparecer no feed ligado. Rótulo "Criado com IA": ligado.

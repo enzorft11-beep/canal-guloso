@@ -1,9 +1,9 @@
 # Parte 8: Ló escolhe primeiro (Gênesis 13), texto para a voz (Speechma, voz Felix)
 
-Cole só o texto do bloco abaixo, com **uma linha em branco entre cada trecho**. São 15 trechos, um por cena do vídeo, 146 palavras. Estilo visual: gravura em cobre.
+Cole só o texto do bloco abaixo, com **uma linha em branco entre cada trecho**. São 15 trechos, um por cena do vídeo, 147 palavras. Estilo visual: gravura em cobre.
 
 ```
-Ló pegou a melhor terra. Porque Abrão deixou.
+Como assim Abrão deixou Ló pegar a melhor terra?
 
 Os rebanhos cresceram tanto que a terra não cabia os dois.
 

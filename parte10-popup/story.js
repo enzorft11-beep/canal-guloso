@@ -3,7 +3,7 @@ export const DURS = [5.45, 5.45, 8.07, 8.07, 4.14, 7.19, 3.71, 7.19, 4.58, 4.14,
 export const T0 = []; { let t = 0; for (const d of DURS) { T0.push(+t.toFixed(3)); t += d; } }
 export const DUR = +DURS.reduce((a, b) => a + b, 0).toFixed(3);
 export const FALAS = [
-  'Deus mandou Abrão contar as estrelas. Ele não tinha nem um filho.',
+  'Por que Deus mandou Abrão contar as estrelas? Ele não tinha nem um filho.',
   'Deus disse: não tenha medo, eu sou o seu escudo.',
   'Abrão respondeu: o que adianta tudo isso? Não tenho filho. Meu herdeiro será um servo da minha casa.',
   'Mas Deus disse: não será ele. O seu herdeiro será um filho seu, nascido de você.',
@@ -20,8 +20,8 @@ export const FALAS = [
   'Contar não dava. Mas ele confiou.',
 ];
 export const TELAS = ['Conta as estrelas', 'Eu sou o teu escudo', 'Sem filho|Um servo herdeiro', 'Um filho seu', 'Para fora', 'Conta, se puderes', 'Abrão creu', 'Contado como justiça', 'Como saberei?', 'Uma aliança', 'A tocha de fogo', 'A terra prometida', 'Do Egito ao Eufrates', 'Parte 11 em breve', 'Ele confiou'];
-export const MAP = [0, 8, 1, 10, 2, 3, 4, 8, 12, 9, 10, 6, 11, 13, 14];       // pop-up book spread used by each scene of this part
-export const OFF = { 7: 1.2 };                                                  // start offset inside the borrowed scene
+export const MAP = [3, 8, 1, 10, 2, 3, 4, 8, 12, 9, 10, 6, 11, 13, 14];       // pop-up book spread used by each scene of this part
+export const OFF = { 7: 1.2, 5: 2.2 };                                                  // start offset inside the borrowed scene
 export const TITLE_IN = [1.7, .5, .5, .5, .4, .5, .3, .5, .4, .3, .5, .3, .3, .5, .4];   // seconds into the scene
 
 // subtitles: split each line at sentence ends, time by characters, min 1.8 s; a chunk under 1.8 s merges with its neighbour

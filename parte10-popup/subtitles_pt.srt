@@ -1,9 +1,9 @@
 1
-00:00:00,050 --> 00:00:03,114
-Deus mandou Abrão contar as estrelas.
+00:00:00,050 --> 00:00:03,362
+Por que Deus mandou Abrão contar as estrelas?
 
 2
-00:00:03,114 --> 00:00:05,350
+00:00:03,362 --> 00:00:05,350
 Ele não tinha nem um filho.
 
 3

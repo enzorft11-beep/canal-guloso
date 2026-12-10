@@ -47,7 +47,26 @@ function dayBust(done) {
   P.cam = done ? track([[0, 540, 960, 1.0, 0], [1.6, 540, 900, 1.2, 0], [DURS[14], 464, 752, 4.6, .05]]) : track([[0, 464, 752, 4.6, .05], [1.0, 470, 760, 4.2, .03], [2.8, 540, 930, 1.18, 0], [DURS[0], 540, 960, 1.0, 0]]);
   return P;
 }
-const s0 = () => dayBust(false), s14 = () => dayBust(true);
+// ---- 0 / 14: hook as an image. Two roads fork; the left one washes green, the right one stays dry; a big engraved "?" hangs over the fork.
+// done=true is the same plate fully inked, ending on the camera where the opening starts (loop).
+function forkOpen(done) {
+  const D = done ? -10 : -1.6, T = (a, b) => [a + D, b + D];
+  const P = new Plate(), sn = sun(P, 540, 470, 56, { t: T(-.7, .5), id: 'sun', rays: 26 });
+  SKY(P, { y1: 880, t: T(-.9, 1.4), top: .4, bot: .06, excl: [sn.halo] });
+  const rg = ridgePts(70, 1010, 880, 30, 31), rgp = ridgePoly(rg, 1000);
+  P.eng(rgp, { id: 'rg', t: T(-.6, 1.0), tone: hillTone(rg, { base: .2, depth: .3, h: 150 }), spacing: 4.6, angle: -.25, wMax: 1.4, outW: 1.6, run: 90, third: false });
+  groundLines(P, 900, 1830, T(-.6, 1.8), { sp: 7.5 });
+  P.ink.group('fk'); [[[520, 905], [380, 1150], [200, 1500], [90, 1830]], [[500, 905], [330, 1150], [130, 1500]], [[560, 905], [700, 1150], [880, 1500], [990, 1830]], [[580, 905], [730, 1150], [950, 1500]]].forEach(pts => B.stroke(P.ink, pts, 2.2, { taper: 30 })); P.ink.schedule('fk', -.3 + D, 1.6 + D, { conc: 4 });
+  const ab = person(P, 'abrao', 400, 1640, 470, { t: T(1.3, 2.6), id: 'ab' }), lo = person(P, 'lo', 690, 1650, 410, { t: T(1.5, 2.8), id: 'lo', flip: true });
+  P.washFor(rect(70, 168, 1010, 880), COL.gold, { t0: .6 + D, dur: 1.4, alpha: .45, origin: [540, 470], backruns: 0, cut: [{ polys: [sn.disc] }] });
+  P.washFor(rect(70, 900, 540, 1830), '#6f9a4a', { t0: .3 + D, dur: 1.5, alpha: .62, origin: [260, 1300], backruns: 0 });
+  P.washFor(rect(540, 900, 1010, 1830), '#c9a763', { t0: .9 + D, dur: 1.3, alpha: .5, origin: [800, 1300], backruns: 0 });
+  P.washFor(ab.parts.robe, COL.abrao, { t0: 2.4 + D, dur: .8, alpha: .55, backruns: 0, cut: [ab.parts.head] }); P.washFor(lo.parts.robe, COL.lo, { t0: 2.6 + D, dur: .8, alpha: .55, backruns: 0, cut: [lo.parts.head] });
+  P.after = (g, lt) => { engraveText(g, '?', 540, 760, { size: 250, weight: 700, italic: true, track: 0, p: clamp((lt - (.9 + D)) / .9) }); };
+  P.cam = done ? track([[0, 540, 1200, 1.2], [DURS[14], 540, 1250, 1.0]]) : track([[0, 540, 1250, 1.0], [3.0, 540, 1200, 1.2], [DURS[0], 540, 1200, 1.2]]);
+  return P;
+}
+const s0 = () => forkOpen(false), s14 = () => forkOpen(true);
 
 // ---- 1: the herds grow: two flocks, two camps, one hill country that is too small for both
 function s1() {

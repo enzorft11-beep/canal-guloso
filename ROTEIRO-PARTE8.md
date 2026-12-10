@@ -3,11 +3,11 @@
 Série **Da Criação à Cruz**. Vertical 1080x1920, **gravura em cobre** (3º estilo do teste). 15 cenas, 146 palavras, 80 s. Som: **só a trilha** na primeira versão, depois a voz do Felix. Sem efeitos sonoros. Pasta: `parte8-engraving/`. Vídeo: `parte8-engraving/parte8_engraving.mp4`. Capa: `parte8-engraving/poster.jpg`.
 
 ## Por que é assim
-- **Gancho:** "Ló pegou a melhor terra. Porque Abrão deixou." Nota **85,8 (FORTE)** no avaliador de ganchos (o primeiro, "Abrão deixou o sobrinho escolher primeiro. Ele escolheu o melhor.", tirou 69,8). Abre a dúvida (por que Abrão deixou? e o que ele ganhou?) e a resposta vem no meio do vídeo: Deus fala com Abrão depois que Ló parte (Gn 13:14).
+- **Gancho (em pergunta):** "Como assim Abrão deixou Ló pegar a melhor terra?" Nota **83,2 (FORTE)**. Os anteriores: "Ló pegou a melhor terra. Porque Abrão deixou." (85,8) e "Abrão deixou o sobrinho escolher primeiro. Ele escolheu o melhor." (69,8). **Imagem do gancho:** duas estradas se bifurcam, o lado esquerdo vira verde e o direito fica seco, um "?" grande é gravado sobre o cruzamento e Abrão e Ló aparecem. Abre a dúvida (por que Abrão deixou? e o que ele ganhou?) e a resposta vem no meio do vídeo: Deus fala com Abrão depois que Ló parte (Gn 13:14).
 - **O detalhe que ninguém espera:** Abrão, o mais velho e o dono da promessa, cedeu o direito de escolher. Quem ficou "com o que sobrou" recebeu a promessa de toda a terra que enxergava (Gn 13:14-15), e a terra boa de Ló ficou perto de uma gente "má e grande pecadora perante o Senhor" (Gn 13:13).
 - **Pergunta que divide (um só pedido, na legenda e no comentário fixo):** "Você deixaria ele escolher primeiro? SIM ou NÃO?" O vídeo não escolhe lado.
 - **Gancho final (Parte 9):** do tipo **perigo** ("Ló morava perto de Sodoma. Até que a guerra chegou."). A resposta está em Gn 14:1-12.
-- **Loop:** a última cena ("O melhor, mas para quem?") volta ao rosto sob o sol da primeira.
+- **Loop:** a última cena ("O melhor, mas para quem?") termina no cruzamento e emenda na primeira.
 - **Deus nunca é personagem:** só luz e raios (cena 10) e a voz da narração.
 
 ## Espinha da história (Pixar)
@@ -22,7 +22,7 @@ Série **Da Criação à Cruz**. Vertical 1080x1920, **gravura em cobre** (3º e
 ## Tabela de cenas
 | # | O que aparece | Fala | Texto na tela |
 |---|---|---|---|
-| 1 | Rosto de Abrão sob o sol; um feixe de luz (gancho, volta no fim). | Ló pegou a melhor terra. Porque Abrão deixou. | Ló escolheu primeiro |
+| 1 | Bifurcação: lado esquerdo verde, direito seco, "?" grande, Abrão e Ló no cruzamento (gancho, volta no fim). | Como assim Abrão deixou Ló pegar a melhor terra? | Quem escolhe primeiro? |
 | 2 | Dois rebanhos e dois acampamentos lado a lado, a terra apertada. | Os rebanhos cresceram tanto que a terra não cabia os dois. | Terra pequena demais |
 | 3 | Pastores discutindo; Abrão entre eles, mão aberta. | Os pastores começaram a brigar. Então Abrão disse a Ló: não haja briga entre nós, somos parentes. | Não haja briga / Somos parentes |
 | 4 | Estradas que se bifurcam, ESQUERDA e DIREITA gravadas. | Escolha a terra que quiser. Se for para a esquerda, eu vou para a direita. Você decide primeiro. | Escolha você |
@@ -36,7 +36,7 @@ Série **Da Criação à Cruz**. Vertical 1080x1920, **gravura em cobre** (3º e
 | 12 | Grãos de pó como estrelas no céu escuro. | Como o pó da terra. | Como o pó da terra |
 | 13 | O carvalho de Hebrom e um altar de pedras. | Abrão se mudou. E levantou um altar. | Um altar em Hebrom |
 | 14 | Fumaça e poeira de guerra, quatro estandartes, Ló pequeno ao centro. **Sem violência.** | Parte 9: Ló morava perto de Sodoma. Até que a guerra chegou. | Parte 9 em breve |
-| 15 | Volta ao rosto de Abrão sob o sol (loop). | O melhor, mas para quem? | O melhor para quem? |
+| 15 | A câmera volta ao cruzamento inteiro e emenda no começo (loop). | O melhor, mas para quem? | O melhor para quem? |
 
 ## Conferência do texto com a Bíblia
 | Trecho do vídeo | Onde está |

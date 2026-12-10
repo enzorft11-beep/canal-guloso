@@ -3,7 +3,7 @@
 Vídeo: `parte8-engraving/parte8_engraving.mp4` (1080x1920, 80 s, só a trilha original). Com a voz do Felix: veja `VOZ-PARTE8.md` e gere `parte8-engraving/..._com_voz.mp4`.
 Capa: `parte8-engraving/poster.jpg`. Legenda de tela (SRT, se precisar): `parte8-engraving/subtitles_pt.srt`. Roteiro: `ROTEIRO-PARTE8.md`.
 Ordem do teste: 6 óleo (postada), 7 aquarela, **8 gravura em cobre**, 9 xilogravura, 10 livro pop-up.
-Data prevista: **sexta 11/12/2026, 21h** (veja `CRONOGRAMA.md`). Mantenha o mesmo horário e as mesmas configurações das Partes 6 e 7, para o teste ser justo (só o estilo muda).
+Data prevista: **quinta 10/12/2026, 20h** (veja `CRONOGRAMA.md`). Mantenha o mesmo horário e as mesmas configurações das Partes 6 e 7, para o teste ser justo (só o estilo muda).
 
 ## Configuração
 - Reel, aparecer no feed ligado. Rótulo "Criado com IA": ligado.
@@ -13,7 +13,7 @@ Data prevista: **sexta 11/12/2026, 21h** (veja `CRONOGRAMA.md`). Mantenha o mesm
 
 ## Legenda do Instagram (cole exatamente)
 ```
-Ló pegou a melhor terra. Porque Abrão deixou.
+Como assim Abrão deixou Ló pegar a melhor terra?
 
 Os rebanhos cresceram tanto que a terra não cabia os dois. Abrão, o mais velho, deixou o sobrinho escolher primeiro. Ló viu o vale verde do Jordão e partiu. Abrão ficou com o que sobrou. Foi aí que Deus falou com ele.
 
@@ -34,18 +34,18 @@ Repare: Compare com as outras partes: esta foi feita em gravura em cobre. Qual e
 ```
 
 ## TikTok
-Título: `Ló pegou a melhor terra. Porque Abrão deixou`
+Título: `Como assim Abrão deixou Ló escolher?`
 ```
-Ló pegou a melhor terra. Porque Abrão deixou. Os rebanhos cresceram tanto que a terra não cabia os dois. Abrão, o mais velho, deixou o sobrinho escolher primeiro. Ló viu o vale verde do Jordão e partiu. Abrão ficou com o que sobrou. Foi aí que Deus falou com ele. Você deixaria ele escolher primeiro? SIM ou NÃO? Comenta. Parte 8 da série Da Criação à Cruz.
+Como assim Abrão deixou Ló pegar a melhor terra? Os rebanhos cresceram tanto que a terra não cabia os dois. Abrão, o mais velho, deixou o sobrinho escolher primeiro. Ló viu o vale verde do Jordão e partiu. Abrão ficou com o que sobrou. Foi aí que Deus falou com ele. Você deixaria ele escolher primeiro? SIM ou NÃO? Comenta. Parte 8 da série Da Criação à Cruz.
 
 #biblia #abrao #genesis #historiasdabiblia #fe
 ```
 Rótulo de conteúdo de IA: ligado.
 
 ## YouTube Short
-Título: `Ló pegou a melhor terra | Gênesis 13`
+Título: `Como assim Abrão deixou Ló escolher? | Gênesis 13`
 ```
-Ló pegou a melhor terra. Porque Abrão deixou. Os rebanhos cresceram tanto que a terra não cabia os dois. Abrão, o mais velho, deixou o sobrinho escolher primeiro. Ló viu o vale verde do Jordão e partiu. Abrão ficou com o que sobrou. Foi aí que Deus falou com ele. Você deixaria ele escolher primeiro? SIM ou NÃO? Comenta.
+Como assim Abrão deixou Ló pegar a melhor terra? Os rebanhos cresceram tanto que a terra não cabia os dois. Abrão, o mais velho, deixou o sobrinho escolher primeiro. Ló viu o vale verde do Jordão e partiu. Abrão ficou com o que sobrou. Foi aí que Deus falou com ele. Você deixaria ele escolher primeiro? SIM ou NÃO? Comenta.
 
 Parte 8 da série Da Criação à Cruz: a história da Bíblia contada em ordem.
 
@@ -56,7 +56,7 @@ Rótulo de IA: ligado. Não é conteúdo para crianças.
 
 ## Kwai
 ```
-Ló pegou a melhor terra. Porque Abrão deixou. 👇
+Como assim Abrão deixou Ló pegar a melhor terra? 👇
 
 Os rebanhos cresceram tanto que a terra não cabia os dois. Abrão, o mais velho, deixou o sobrinho escolher primeiro. Ló viu o vale verde do Jordão e partiu. Abrão ficou com o que sobrou. Foi aí que Deus falou com ele.
 

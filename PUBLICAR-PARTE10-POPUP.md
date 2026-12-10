@@ -3,7 +3,7 @@
 Vídeo: `parte10-popup/parte10_popup.mp4` (1080x1920, 80 s, só a trilha original). Com a voz do Felix: veja `VOZ-PARTE10.md` e gere `parte10-popup/..._com_voz.mp4`.
 Capa: `parte10-popup/poster.jpg`. Legenda de tela (SRT, se precisar): `parte10-popup/subtitles_pt.srt`. Roteiro: `ROTEIRO-PARTE10.md`.
 Ordem do teste: 6 óleo (postada), 7 aquarela, 8 gravura em cobre, 9 xilogravura, **10 livro pop-up**.
-Data prevista: **terça 15/12/2026, 21h** (veja `CRONOGRAMA.md`). Mantenha o mesmo horário e as mesmas configurações das Partes 6 e 7, para o teste ser justo (só o estilo muda).
+Data prevista: **sábado 12/12/2026, 20h** (veja `CRONOGRAMA.md`). Mantenha o mesmo horário e as mesmas configurações das Partes 6 e 7, para o teste ser justo (só o estilo muda).
 
 ## Configuração
 - Reel, aparecer no feed ligado. Rótulo "Criado com IA": ligado.
@@ -13,7 +13,7 @@ Data prevista: **terça 15/12/2026, 21h** (veja `CRONOGRAMA.md`). Mantenha o mes
 
 ## Legenda do Instagram (cole exatamente)
 ```
-Deus mandou Abrão contar as estrelas. Ele não tinha nem um filho.
+Por que Deus mandou Abrão contar as estrelas? Ele não tinha nem um filho.
 
 Abrão reclamou que o herdeiro seria um servo da sua casa. Deus o levou para fora e disse: conta as estrelas, se puder. Assim será a sua descendência. E Abrão acreditou. Depois pediu um sinal, e Deus fez uma aliança com ele.
 
@@ -36,7 +36,7 @@ Repare: Compare com as outras partes: esta foi feita em livro pop-up. Qual estil
 ## TikTok
 Título: `Deus mandou Abrão contar as estrelas`
 ```
-Deus mandou Abrão contar as estrelas. Ele não tinha nem um filho. Abrão reclamou que o herdeiro seria um servo da sua casa. Deus o levou para fora e disse: conta as estrelas, se puder. Assim será a sua descendência. E Abrão acreditou. Depois pediu um sinal, e Deus fez uma aliança com ele. Confiar sem ver: FÁCIL ou DIFÍCIL? Comenta. Parte 10 da série Da Criação à Cruz.
+Por que Deus mandou Abrão contar as estrelas? Ele não tinha nem um filho. Abrão reclamou que o herdeiro seria um servo da sua casa. Deus o levou para fora e disse: conta as estrelas, se puder. Assim será a sua descendência. E Abrão acreditou. Depois pediu um sinal, e Deus fez uma aliança com ele. Confiar sem ver: FÁCIL ou DIFÍCIL? Comenta. Parte 10 da série Da Criação à Cruz.
 
 #biblia #abrao #genesis #historiasdabiblia #fe
 ```
@@ -45,7 +45,7 @@ Rótulo de conteúdo de IA: ligado.
 ## YouTube Short
 Título: `Conta as estrelas | Gênesis 15`
 ```
-Deus mandou Abrão contar as estrelas. Ele não tinha nem um filho. Abrão reclamou que o herdeiro seria um servo da sua casa. Deus o levou para fora e disse: conta as estrelas, se puder. Assim será a sua descendência. E Abrão acreditou. Depois pediu um sinal, e Deus fez uma aliança com ele. Confiar sem ver: FÁCIL ou DIFÍCIL? Comenta.
+Por que Deus mandou Abrão contar as estrelas? Ele não tinha nem um filho. Abrão reclamou que o herdeiro seria um servo da sua casa. Deus o levou para fora e disse: conta as estrelas, se puder. Assim será a sua descendência. E Abrão acreditou. Depois pediu um sinal, e Deus fez uma aliança com ele. Confiar sem ver: FÁCIL ou DIFÍCIL? Comenta.
 
 Parte 10 da série Da Criação à Cruz: a história da Bíblia contada em ordem.
 
@@ -56,7 +56,7 @@ Rótulo de IA: ligado. Não é conteúdo para crianças.
 
 ## Kwai
 ```
-Deus mandou Abrão contar as estrelas. Ele não tinha nem um filho. 👇
+Por que Deus mandou Abrão contar as estrelas? Ele não tinha nem um filho. 👇
 
 Abrão reclamou que o herdeiro seria um servo da sua casa. Deus o levou para fora e disse: conta as estrelas, se puder. Assim será a sua descendência. E Abrão acreditou. Depois pediu um sinal, e Deus fez uma aliança com ele.
 
