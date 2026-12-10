@@ -3,7 +3,7 @@
 Série **Da Criação à Cruz**. Vertical 1080x1920, **xilogravura** (4º estilo do teste). 15 cenas, 139 palavras, 80 s. Som: **só a trilha** na primeira versão, depois a voz do Felix. Sem efeitos sonoros. Pasta: `parte9-woodcut/`. Vídeo: `parte9-woodcut/parte9_woodcut.mp4`. Capa: `parte9-woodcut/poster.jpg`.
 
 ## Por que é assim
-- **Gancho:** "Quatro reis levaram Ló. Abrão tinha só 318 homens." Nota **85,8 (FORTE)** (número concreto + desproporção). Alternativa testada com a mesma nota: "318 homens contra quatro reis. Para salvar um sobrinho."
+- **Gancho (ideia do usuário, em pergunta):** "Como 318 homens venceram 4 reis?" Nota **78,2 (FORTE)**. O avaliador deu 89,5 a "Como assim 318 homens contra quatro reis?", mas foi escolhida a versão do usuário. O gancho antigo ("Quatro reis levaram Ló. Abrão tinha só 318 homens.") tirou 85,8. **Imagem do gancho:** o número 318 conta de 0 a 318 em ~2 s, em entalhe, enquanto as 4 bandeiras sobem na noite.
 - **O detalhe que ninguém espera:** depois de vencer, Abrão **dá a décima parte** a um rei-sacerdote que ninguém conhecia (Melquisedeque, Gn 14:18-20) e **recusa** a recompensa do rei de Sodoma (14:22-23). O texto dá a razão: "para que não digas: eu enriqueci Abrão".
 - **Pergunta que divide:** "Abrão fez certo em recusar tudo? SIM ou NÃO?" O vídeo não escolhe lado.
 - **Gancho final (Parte 10):** do tipo **promessa que parece impossível** ("de noite, Deus mandou Abrão contar as estrelas"). A resposta está em Gn 15.
@@ -24,7 +24,7 @@ Série **Da Criação à Cruz**. Vertical 1080x1920, **xilogravura** (4º estilo
 ## Tabela de cenas
 | # | O que aparece | Fala | Texto na tela |
 |---|---|---|---|
-| 1 | Noite, estandartes de quatro reis; um "4" entalhado (gancho). | Quatro reis levaram Ló. Abrão tinha só 318 homens. | Quatro reis / 318 homens |
+| 1 | Noite, 4 bandeiras sobem no horizonte e o número 318 conta de 0 a 318 (gancho). | Como 318 homens venceram 4 reis? Tudo por causa de Ló. | 318 contra 4 reis |
 | 2 | Fumaça sobre Sodoma, cativos em fila (formas pequenas). | Reis em guerra venceram Sodoma e levaram Ló. | Ló foi levado |
 | 3 | Fugitivo corre até Abrão junto ao carvalho; recuo da câmera: fileiras de bonequinhos e o número "318". | Um fugitivo avisou Abrão. Ele reuniu 318 homens treinados da sua casa e saiu atrás dos reis. | 318 homens |
 | 4 | Noite, três colunas convergem sobre um acampamento, lua. | À noite, Abrão dividiu os homens e chegou de surpresa. Foi atrás dos reis até Damasco. | De noite, de surpresa |

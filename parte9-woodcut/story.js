@@ -4,7 +4,7 @@ export const T0 = []; { let t = 0; for (const d of DURS) { T0.push(+t.toFixed(3)
 export const DUR = +DURS.reduce((a, b) => a + b, 0).toFixed(3);
 export const PARTE = 9;
 export const FALAS = [
-  'Quatro reis levaram Ló. Abrão tinha só 318 homens.',
+  'Como 318 homens venceram 4 reis? Tudo por causa de Ló.',
   'Reis em guerra venceram Sodoma e levaram Ló.',
   'Um fugitivo avisou Abrão. Ele reuniu 318 homens treinados da sua casa e saiu atrás dos reis.',
   'À noite, Abrão dividiu os homens e chegou de surpresa. Foi atrás dos reis até Damasco.',
@@ -20,7 +20,7 @@ export const FALAS = [
   'Parte 10: de noite, Deus mandou Abrão contar as estrelas.',
   'Contra quatro reis, só 318 homens.',
 ];
-export const TELAS = ['Quatro reis|318 homens', 'Ló foi levado', '318 homens', 'De noite, de surpresa', 'Ló voltou livre', 'O rei de Sodoma', 'Outro rei chegou', 'Pão e vinho', 'Abençoado', 'A décima parte', 'Não quero nada', 'Nem um fio', 'Ninguém enriqueceu Abrão', 'Parte 10 em breve', 'Só 318 homens'];
+export const TELAS = ['318 contra 4 reis', 'Ló foi levado', '318 homens', 'De noite, de surpresa', 'Ló voltou livre', 'O rei de Sodoma', 'Outro rei chegou', 'Pão e vinho', 'Abençoado', 'A décima parte', 'Não quero nada', 'Nem um fio', 'Ninguém enriqueceu Abrão', 'Parte 10 em breve', 'Só 318 homens'];
 // subtitles: split each line at sentence ends, time by characters, min 1.8 s; a chunk under 1.8 s merges with its neighbour
 export function cues(starts = T0, durs = DURS) {
   const out = [];

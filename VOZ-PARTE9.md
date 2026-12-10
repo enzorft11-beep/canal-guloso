@@ -1,9 +1,9 @@
 # Parte 9: O resgate de Ló e Melquisedeque (Gênesis 14), texto para a voz (Speechma, voz Felix)
 
-Cole só o texto do bloco abaixo, com **uma linha em branco entre cada trecho**. São 15 trechos, um por cena do vídeo, 139 palavras. Estilo visual: xilogravura.
+Cole só o texto do bloco abaixo, com **uma linha em branco entre cada trecho**. São 15 trechos, um por cena do vídeo, 141 palavras. Estilo visual: xilogravura.
 
 ```
-Quatro reis levaram Ló. Abrão tinha só 318 homens.
+Como 318 homens venceram 4 reis? Tudo por causa de Ló.
 
 Reis em guerra venceram Sodoma e levaram Ló.
 

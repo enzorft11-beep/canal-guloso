@@ -8,7 +8,7 @@ const cv = document.getElementById('cv'), g = cv.getContext('2d');
 for (const f of ['400 40px "IM Fell English"', 'italic 400 30px "IM Fell English"', '400 40px "IM Fell English SC"']) await document.fonts.load(f, 'ÃÉÇÍÓÂÊÔÁÚãéçíóâêôáú');
 import { figs } from './test.js';
 function poster() {
-  SHOTS[0]({ t: 3.4, lt: 3.4, u: .6, i: 0 }); header();
+  SHOTS[0]({ t: 3.4, lt: 3.4, u: .6, i: 0, poster: true }); header();
   m.save(); m.font = '400 190px "IM Fell English SC"'; if ('letterSpacing' in m) m.letterSpacing = '6px';
   const w = 800, h = 270, x = 540 - w / 2, y = 190; m.fillStyle = '#000'; m.fillRect(x, y, w, h); m.strokeStyle = '#fff'; m.lineWidth = 5; m.strokeRect(x + 12, y + 12, w - 24, h - 24); m.lineWidth = 2; m.strokeRect(x + 22, y + 22, w - 44, h - 44);
   m.fillStyle = '#fff'; m.textAlign = 'center'; m.textBaseline = 'middle'; m.fillText('318', 540, y + h / 2 + 8); m.restore();

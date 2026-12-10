@@ -53,16 +53,17 @@ function nightBanners() {
     B.fig = person('abrao'); return B;
   });
 }
-function drawNB(tau, cam, t) {
+function drawNB(tau, cam, t, count) {
   const B = nightBanners(); begin(cam);
   drawStrokes(m, B.ray1, { t: tau, color: W_ }); drawStrokes(m, B.ray2, { t: tau, color: W_ }); drawStrokes(m, B.stars, { t: tau, color: W_ });
   B.far.draw(m, 1e9);
   [150, 390, 640, 880].forEach((x, k) => { const a = clamp((tau - .3 - k * .35) / .5); if (a > 0) banner(m, x, 890, 260 * a, k, t); });
   B.hill.draw(m, 1e9);
   drawPerson(m, B.fig, 1e9, { x: 300, y: 1085, s: 1.1, back: true, breathe: true, staff: true, staffX: 52 });
+  if (count != null) { const n = String(Math.round(318 * count)); m.save(); m.font = '400 210px "IM Fell English SC"'; m.textAlign = 'center'; m.lineJoin = 'round'; m.strokeStyle = W_; m.lineWidth = 26; m.strokeText(n, 500, 560); m.fillStyle = K_; m.fillText(n, 500, 560); m.restore(); }
   wholePlate(); end();
 }
-export function s0({ lt, t }) { const u = ease(lt / 5.45); drawNB(lt + .9, { x: 500, y: lerp(760, 590, u), z: lerp(1.25, 1.0, u) }, t); }
+export function s0({ lt, t, poster }) { const u = ease(lt / 5.45); drawNB(lt + .9, { x: 500, y: lerp(760, 590, u), z: lerp(1.25, 1.0, u) }, t, poster ? null : ease(clamp((lt - .15) / 2.1))); }
 export function s14({ lt, t }) { const u = ease(lt / 3.4); drawNB(lerp(2.6, .9, u), { x: lerp(560, 500, u), y: lerp(600, 760, u), z: lerp(1.0, 1.25, u) }, t); }
 
 // ---------------------------------------------------------------- 1: Sodoma falls to the kings; smoke; captives led away to the right
