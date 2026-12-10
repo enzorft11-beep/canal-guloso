@@ -17,12 +17,19 @@ Ordem do teste de estilos: 6 óleo, 7 aquarela, 8 gravura em cobre, 9 xilogravur
 | **Sáb 19/12** | Parte 11: finalizar | **Parte 11 às 21h** | 7 dias da Parte 9 |
 | **Dom 20/12** | Esboço do especial de Natal (25/12) | , | Balanço da semana e ajuste do plano |
 
+## Situação em 10/12 (madrugada)
+As Partes 8, 9 e 10 já foram **produzidas** (vídeo com trilha, capa, legenda SRT, roteiro, texto de voz e pacote de publicação), então o calendário acima ganha folga: o que falta de cada uma é só **gravar a voz do Felix e mixar** (veja `VOZ-PARTE8.md`, `VOZ-PARTE9.md`, `VOZ-PARTE10.md`) e postar na data.
+- Parte 8 (gravura): `parte8-engraving/parte8_engraving.mp4`, pacote `PUBLICAR-PARTE8-GRAVURA.md`, **post sex 11/12 21h**.
+- Parte 9 (xilogravura): `parte9-woodcut/parte9_woodcut.mp4`, pacote `PUBLICAR-PARTE9-XILOGRAVURA.md`, **post dom 13/12 21h**.
+- Parte 10 (livro pop-up): `parte10-popup/parte10_popup.mp4`, pacote `PUBLICAR-PARTE10-POPUP.md`, **post ter 15/12 21h**.
+- Com a produção adiantada, os dias de 12/12 a 14/12 podem ir para adiantar a Parte 11 (Gn 16) e o especial de Natal.
+
 ## Regras para o teste continuar justo
 - Mesmo horário (21h), mesma legenda-modelo, mesmas configurações. Só o estilo muda.
 - Sempre anotar na `REGISTRO-DE-TESTES.csv`: 24h no dia seguinte e 7 dias depois.
 - Não trocar o estilo vencedor com menos de 2 partes comparáveis no mesmo estilo.
 
 ## Observações
-- Os temas das Partes 9 e 10 ainda dependem do banco de séries (ROTEIROS.md). Confirmar antes de escrever.
+- Temas feitos: Parte 8 = Gn 13 (Abrão e Ló), Parte 9 = Gn 14 (resgate de Ló e Melquisedeque), Parte 10 = Gn 15 (estrelas e aliança). Parte 11 = Gn 16 (Sarai cansou de esperar).
 - Se uma parte atrasar, empurrar as seguintes em 1 dia. Não postar duas no mesmo dia.
 - O Natal (25/12) está fora da janela, mas o planejamento começa em 17/12.
