@@ -24,6 +24,11 @@ As Partes 8, 9 e 10 já foram **produzidas** (vídeo com trilha, capa, legenda S
 - Parte 10 (livro pop-up): `parte10-popup/parte10_popup.mp4`, pacote `PUBLICAR-PARTE10-POPUP.md`, **post sáb 12/12 20h**.
 - Com a produção adiantada, os dias de 12/12 a 14/12 podem ir para adiantar a Parte 11 (Gn 16) e o especial de Natal.
 
+## Decisão do dono do canal (11/12/2026)
+**Estilo oficial da série: livro pop-up** (o da Parte 10, `parte10-popup/`). As próximas partes (11 em diante) são feitas nesse estilo.
+- Isso encerra o teste de estilos por decisão do dono do canal, antes de existirem números das Partes 8 a 10. A `REGISTRO-DE-TESTES.csv` continua valendo para comparar os resultados depois.
+- A Parte 10 reaproveita o palco da Parte 6 (`MAP`/`OFF` em `parte10-popup/story.js`). Para a Parte 11 em diante será preciso montar cenas novas no palco (cada render leva ~22 min por software).
+
 ## Regras para o teste continuar justo
 - Mesmo horário (21h), mesma legenda-modelo, mesmas configurações. Só o estilo muda.
 - Sempre anotar na `REGISTRO-DE-TESTES.csv`: 24h no dia seguinte e 7 dias depois.
