@@ -56,9 +56,10 @@ export function subtitles(x, t) {
     if (t < c.t0 - .02 || t > c.t1 + .15) continue;
     const a = Math.min(seg(t, c.t0, c.t0 + .1), 1 - seg(t, c.t1, c.t1 + .12)); if (a <= 0) continue;
     x.save(); x.globalAlpha = a; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
-    x.font = '600 47px Fredoka'; const lines = wrap(x, c.text, 900), lh = 58; let y = 1318 - (lines.length - 1) * lh * .5;
+    const big = c.t0 < T0[1];   // hook (scene 0): big subtitle to grab attention
+    x.font = big ? '86px "Lilita One"' : '600 47px Fredoka'; const lines = wrap(x, c.text, big ? 920 : 900), lh = big ? 98 : 58; let y = (big ? 1250 : 1318) - (lines.length - 1) * lh * .5;
     x.shadowColor = 'rgba(20,10,5,.5)'; x.shadowBlur = 14; x.shadowOffsetY = 4;
-    for (const l of lines) { x.lineWidth = 13; x.strokeStyle = INK; x.strokeText(l, 540, y); x.shadowBlur = 0; x.fillStyle = '#fff3d3'; x.fillText(l, 540, y); y += lh; }
+    for (const l of lines) { x.lineWidth = big ? 20 : 13; x.strokeStyle = INK; x.strokeText(l, 540, y); x.shadowBlur = 0; x.fillStyle = big ? '#ffe27a' : '#fff3d3'; x.fillText(l, 540, y); y += lh; }
     x.restore();
   }
 }
