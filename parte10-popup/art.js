@@ -372,3 +372,87 @@ export function pageTex(i, kind) {
 export function hillStrip(col, seed = 1, h = .07, amp = 26) {
   return card(BD_W, h, SET_U, (x, W, H) => { hills(x, W, H, H * .35, amp, col, seed); }, { rect: false, pad: 10, border: 5 });
 }
+
+// ================================================================ extra detailed set pieces (cenários mais detalhados)
+export function cypress(h = .12, seed = 7) {
+  return card(.05, h, SET_U, (x, W, H) => {
+    x.beginPath(); x.rect(W * .46, H * .86, W * .08, H * .14); sh(x, '#7a5230', 4);
+    x.beginPath(); x.moveTo(W * .5, 0); x.bezierCurveTo(W * .95, H * .3, W * .9, H * .75, W * .62, H * .9); x.lineTo(W * .38, H * .9); x.bezierCurveTo(W * .1, H * .75, W * .05, H * .3, W * .5, 0); x.closePath(); sh(x, '#2f6a3f', LW);
+    x.save(); x.clip(); for (let k = 0; k < 7; k++) { x.beginPath(); x.moveTo(W * .5, H * (.1 + k * .11)); x.quadraticCurveTo(W * .75, H * (.14 + k * .11), W * .9, H * (.2 + k * .11)); x.lineWidth = 3; x.strokeStyle = 'rgba(20,50,30,.55)'; x.stroke(); } x.fillStyle = 'rgba(120,200,120,.18)'; x.fillRect(W * .5, 0, W * .5, H); x.restore();
+  });
+}
+export function bigTent(w = .1, h = .07, c1 = '#b8452f', seed = 3) {
+  return card(w, h, SET_U, (x, W, H) => {
+    const R = mulberry(seed);
+    for (const dx of [-.04, 1.04]) { x.beginPath(); x.moveTo(W * dx, H); x.lineTo(W * (dx < 0 ? .12 : .88), H * .25); x.lineWidth = 3.5; x.strokeStyle = INK; x.stroke(); x.beginPath(); x.arc(W * dx, H - 2, 5, 0, TAU); x.fillStyle = '#7a5230'; x.fill(); }
+    x.beginPath(); x.moveTo(W * .02, H); x.lineTo(W * .18, H * .38); x.quadraticCurveTo(W * .5, H * .05, W * .82, H * .38); x.lineTo(W * .98, H); x.closePath(); sh(x, c1, LW);
+    x.save(); x.clip(); for (let k = -4; k < 14; k++) { x.beginPath(); x.moveTo(W * (k / 10), H); x.lineTo(W * (k / 10 + .2), 0); x.lineWidth = 15; x.strokeStyle = k % 2 ? 'rgba(244,224,160,.85)' : 'rgba(255,255,255,0)'; x.stroke(); } x.restore();
+    x.beginPath(); x.moveTo(W * .02, H); x.lineTo(W * .18, H * .38); x.quadraticCurveTo(W * .5, H * .05, W * .82, H * .38); x.lineTo(W * .98, H); x.lineWidth = LW; x.strokeStyle = INK; x.stroke();
+    x.beginPath(); x.moveTo(W * .38, H); x.lineTo(W * .46, H * .5); x.lineTo(W * .5, H * .42); x.lineTo(W * .54, H * .5); x.lineTo(W * .62, H); x.closePath(); sh(x, '#3a2a24', 4);
+    x.beginPath(); x.moveTo(W * .5, H * .42); x.lineTo(W * .4, H); x.moveTo(W * .5, H * .42); x.lineTo(W * .6, H); x.lineWidth = 3; x.strokeStyle = '#d9b98a'; x.stroke();
+    x.beginPath(); x.moveTo(W * .5, H * .12); x.lineTo(W * .5, -H * .08); x.lineWidth = 4; x.strokeStyle = INK; x.stroke(); x.beginPath(); x.moveTo(W * .5, -H * .08); x.lineTo(W * .62, -H * .03); x.lineTo(W * .5, H * .02); x.closePath(); sh(x, '#f2dd9a', 3);
+  }, { pad: 30 });
+}
+export function sheepCard(ph = 0, mirror = false) { // flock member from the existing sheep drawing
+  let c = drawSheep(ph); if (mirror) { const d = cv(c.width, c.height), y = d.getContext('2d'); y.translate(c.width, 0); y.scale(-1, 1); y.drawImage(c, 0, 0); c = d; }
+  const o = finishCut(c, 12); return { c: o, w: c.width / PXM, h: c.height / PXM, ax: .5, ay: 44 / c.height };
+}
+export function campfire() {
+  return card(.04, .05, SET_U * 1.6, (x, W, H) => {
+    for (let k = 0; k < 7; k++) { const a = k / 7 * TAU; blob(x, W * .5 + Math.cos(a) * W * .36, H * .9 + Math.sin(a) * H * .05, W * .09, H * .07, .12, k + 4, 10); sh(x, k % 2 ? '#a39a8c' : '#b8b0a2', 4); }
+    x.beginPath(); x.moveTo(W * .2, H * .95); x.lineTo(W * .8, H * .8); x.moveTo(W * .8, H * .95); x.lineTo(W * .2, H * .8); x.lineWidth = 8; x.strokeStyle = INK; x.stroke(); x.lineWidth = 4; x.strokeStyle = '#7a5230'; x.stroke();
+    for (const [sc, col] of [[1, '#e8512a'], [.72, '#ff9a2e'], [.42, '#ffe27a']]) { x.beginPath(); x.moveTo(W * .5, H * (.88 - .78 * sc)); x.bezierCurveTo(W * (.5 + .38 * sc), H * (.8 - .3 * sc), W * (.5 + .3 * sc), H * .86, W * .5, H * .86); x.bezierCurveTo(W * (.5 - .3 * sc), H * .86, W * (.5 - .38 * sc), H * (.8 - .3 * sc), W * .5, H * (.88 - .78 * sc)); sh(x, col, sc === 1 ? 5 : 2.5); }
+  }, { border: 5, pad: 16 });
+}
+export function tableBread() { // low table with bread and a wine cup (Melquisedeque)
+  return card(.07, .05, SET_U * 1.5, (x, W, H) => {
+    x.beginPath(); x.rect(W * .08, H * .45, W * .84, H * .12); sh(x, '#9a6a3a', 5);
+    for (const lx of [.14, .8]) { x.beginPath(); x.rect(W * lx, H * .55, W * .06, H * .45); sh(x, '#7a5230', 4); }
+    x.beginPath(); x.rect(W * .12, H * .57, W * .76, H * .08); x.fillStyle = '#c23b2e'; x.fill(); x.lineWidth = 3; x.strokeStyle = INK; x.stroke();
+    for (const [bx, bw] of [[.2, .26], [.42, .2]]) { blob(x, W * bx + W * bw / 2, H * .36, W * bw / 2, H * .11, .08, bx * 30, 14); sh(x, '#d9a05a', 5); x.beginPath(); x.moveTo(W * (bx + .05), H * .33); x.lineTo(W * (bx + .08), H * .4); x.moveTo(W * (bx + .12), H * .3); x.lineTo(W * (bx + .15), H * .38); x.lineWidth = 2.5; x.strokeStyle = 'rgba(110,60,20,.7)'; x.stroke(); }
+    x.beginPath(); x.moveTo(W * .7, H * .45); x.lineTo(W * .72, H * .2); x.lineTo(W * .84, H * .2); x.lineTo(W * .86, H * .45); x.closePath(); sh(x, '#d4b17d', 4); x.beginPath(); x.rect(W * .72, H * .2, W * .12, H * .07); x.fillStyle = '#8a1f3a'; x.fill(); x.lineWidth = 3; x.strokeStyle = INK; x.stroke();
+  }, { border: 5, pad: 16 });
+}
+export function banner(col = '#c23b2e', seed = 1) { // royal standard on a pole (kings' armies, no weapons)
+  return card(.05, .1, SET_U * 1.4, (x, W, H) => {
+    x.beginPath(); x.rect(W * .12, 0, 9, H); sh(x, '#7a5230', 3.5); x.beginPath(); x.arc(W * .12 + 4, 2, 9, 0, TAU); sh(x, '#e6c15a', 3.5);
+    x.beginPath(); x.moveTo(W * .12 + 9, H * .06); x.quadraticCurveTo(W * .6, H * .02, W * .95, H * .14); x.lineTo(W * .8, H * .27); x.lineTo(W * .95, H * .4); x.quadraticCurveTo(W * .6, H * .3, W * .12 + 9, H * .42); x.closePath(); sh(x, col, 4);
+    x.beginPath(); x.arc(W * .46, H * .22, W * .09, 0, TAU); x.fillStyle = '#f2dd9a'; x.fill(); x.lineWidth = 2.5; x.strokeStyle = INK; x.stroke();
+  }, { border: 5, pad: 14 });
+}
+export function river(w = .34, h = .05) { // winding blue river strip with reeds (Jordão)
+  return card(w, h, SET_U * .9, (x, W, H) => {
+    x.beginPath(); x.moveTo(0, H * .5); for (let k = 0; k <= 12; k++) x.lineTo(W * k / 12, H * (.35 + .12 * Math.sin(k * 1.3))); for (let k = 12; k >= 0; k--) x.lineTo(W * k / 12, H * (.78 + .1 * Math.sin(k * 1.1 + 1))); x.closePath(); sh(x, '#6aaed0', LW);
+    x.save(); x.clip(); for (let k = 0; k < 9; k++) { x.beginPath(); x.moveTo(W * (k / 9 + .02), H * (.5 + .08 * Math.sin(k))); x.quadraticCurveTo(W * (k / 9 + .05), H * (.44 + .08 * Math.sin(k)), W * (k / 9 + .09), H * (.5 + .08 * Math.sin(k))); x.lineWidth = 3; x.strokeStyle = 'rgba(255,255,255,.7)'; x.stroke(); } x.restore();
+    for (let k = 0; k < 7; k++) { const bx = W * (.04 + k * .15); for (let j = 0; j < 3; j++) { x.beginPath(); x.moveTo(bx + j * 9, H * .9); x.quadraticCurveTo(bx + j * 9 + 4, H * .4, bx + j * 9 + 10 - j * 4, H * (.1 + j * .06)); x.lineWidth = 5; x.strokeStyle = INK; x.stroke(); x.lineWidth = 2.5; x.strokeStyle = '#6a9a3a'; x.stroke(); } }
+  }, { border: 5, pad: 20 });
+}
+export function cityline(w = .3, h = .1, seed = 5) { // Sodoma: flat-roofed towers and houses with lit windows
+  return card(w, h, SET_U, (x, W, H) => {
+    const R = mulberry(seed); let px = 0;
+    while (px < W - 20) { const bw = 40 + R() * 70, bh = H * (.3 + R() * .6); x.beginPath(); x.rect(px, H - bh, bw, bh); sh(x, ['#d9b98a', '#cfae7c', '#e0c39a'][(R() * 3) | 0], 4);
+      for (let k = 0; k < 3; k++) { x.fillStyle = R() > .5 ? '#ffd86b' : '#4a3a30'; x.fillRect(px + 8 + (k % 2) * (bw * .45), H - bh + 12 + Math.floor(k / 2) * 24, 14, 18); }
+      if (R() > .55) { for (let k = 0; k < 3; k++) { x.beginPath(); x.rect(px + k * bw / 3, H - bh - 11, bw / 5, 12); sh(x, '#cfae7c', 3); } } px += bw + 6; }
+  }, { border: 5, pad: 14 });
+}
+export function fence(w = .1) {
+  return card(w, .03, SET_U * 1.5, (x, W, H) => {
+    x.beginPath(); x.moveTo(0, H * .4); x.lineTo(W, H * .35); x.moveTo(0, H * .72); x.lineTo(W, H * .68); x.lineWidth = 9; x.strokeStyle = INK; x.stroke(); x.lineWidth = 4.5; x.strokeStyle = '#a07040'; x.stroke();
+    for (let k = 0; k <= 5; k++) { const bx = W * k / 5; x.beginPath(); x.rect(Math.min(W - 8, Math.max(0, bx - 5)), H * .08, 11, H * .92); sh(x, '#8a5a2e', 3.5); }
+  }, { border: 5, pad: 12 });
+}
+export function jars(seed = 2) {
+  return card(.045, .035, SET_U * 1.8, (x, W, H) => {
+    for (const [cx, s, col] of [[.28, 1, '#b8693a'], [.62, .8, '#c98a4a']]) { x.beginPath(); x.moveTo(W * cx - 14 * s, H * .22); x.bezierCurveTo(W * cx - 46 * s, H * .5, W * cx - 40 * s, H * .95, W * cx, H * .97); x.bezierCurveTo(W * cx + 40 * s, H * .95, W * cx + 46 * s, H * .5, W * cx + 14 * s, H * .22); x.closePath(); sh(x, col, 4.5); x.beginPath(); x.rect(W * cx - 17 * s, H * .1, 34 * s, H * .14); sh(x, col, 4); x.beginPath(); x.moveTo(W * cx - 30 * s, H * .5); x.lineTo(W * cx + 30 * s, H * .5); x.lineWidth = 3; x.strokeStyle = '#7a3a1a'; x.stroke(); }
+  }, { border: 5, pad: 12 });
+}
+export function flowers(i = 0) {
+  const R = mulberry(i + 120);
+  return card(.03, .024, SET_U * 1.8, (x, W, H) => {
+    for (let k = 0; k < 6; k++) { const bx = W * (.1 + k * .15), ty = H * (.15 + R() * .3); x.beginPath(); x.moveTo(bx, H); x.quadraticCurveTo(bx + wob(R, 10), H * .6, bx, ty); x.lineWidth = 5; x.strokeStyle = INK; x.stroke(); x.lineWidth = 2.5; x.strokeStyle = '#4a8a3a'; x.stroke();
+      const col = ['#e8512a', '#f2c744', '#f49ac1', '#fffdf6'][(R() * 4) | 0]; for (let p = 0; p < 5; p++) { const a = p / 5 * TAU; x.beginPath(); x.arc(bx + Math.cos(a) * 9, ty + Math.sin(a) * 9, 7.5, 0, TAU); sh(x, col, 2.5); } x.beginPath(); x.arc(bx, ty, 5, 0, TAU); sh(x, '#f6b53a', 2); }
+  }, { border: 4, pad: 10 });
+}
+export function haystack() {
+  return card(.05, .04, SET_U * 1.6, (x, W, H) => { x.beginPath(); x.moveTo(0, H); x.bezierCurveTo(0, H * .3, W * .3, 0, W * .5, 0); x.bezierCurveTo(W * .7, 0, W, H * .3, W, H); x.closePath(); sh(x, '#e0bf6a', LW); for (let k = 0; k < 14; k++) { x.beginPath(); x.moveTo(W * (.08 + (k * .067) % .85), H * (.95 - (k * .13) % .8)); x.lineTo(W * (.12 + (k * .067) % .85), H * (.85 - (k * .13) % .8)); x.lineWidth = 3; x.strokeStyle = 'rgba(120,80,20,.6)'; x.stroke(); } }, { border: 5, pad: 14 });
+}

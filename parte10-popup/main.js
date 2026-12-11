@@ -7,6 +7,7 @@ import { clamp, lerp, seg, ss, eio, eo, back, TAU, mulberry, track, monotone } f
 import { cv, finishCut } from './paper.js';
 import * as A from './art.js';
 import { DUR, T0, DURS, sceneAt, MAP, OFF } from './story.js';
+const PART = 10;
 import * as HUD from './hud.js';
 
 const qs = new URLSearchParams(location.search);
@@ -116,6 +117,31 @@ add('E', A.backdrop('grey', 16), 0, -.1405, { show: [[70.86, 99, 0]] });
 add('E', A.hillStrip('#cdb48a', 17, .07, 20), 0, -.115); add('E', A.hillStrip('#b99c74', 18, .05, 16), 0, -.075);
 add('E', A.oak('bare', 19), -.03, -.045, { sway: .006 }); add('E', A.signpost(), .0, -.03);
 for (let i = 0; i < 6; i++) add('E', A.dryBush(i), -.17 + i * .07, .1 + (i % 3) * .012);
+
+// ---------- cenário detalhado (extra): adereços novos espalhados pelas páginas; PARTE escolhe o que é próprio de cada história ----------
+{ const R2 = mulberry(PART * 13 + 5), P = PART;
+  const sheepAt = (st, dx, z, n) => { for (let k = 0; k < n; k++) add(st, A.sheepCard((k * .31) % 1, k % 2 === 0), dx + k * .026 + (R2() - .5) * .01, z + (k % 2) * .012, { s: .75, sway: .01 }); };
+  // páginas verdes (A,B,C,D): flores, cerca, vasos, ciprestes e um rebanho; E (fome) fica seca
+  for (const st of ['A', 'B', 'C', 'D']) { for (let k = 0; k < 4; k++) add(st, A.flowers(k + (P * 7)), -.16 + k * .11 + (R2() - .5) * .03, .13 + (k % 2) * .008, { sway: .05 }); }
+  add('A', A.fence(.12), -.1, -.02); add('A', A.jars(1), .1, .02); add('A', A.haystack(), .17, -.03); sheepAt('A', -.03, .03, 4);
+  add('B', A.cypress(.12, 3), -.18, -.06); add('B', A.fence(.1), .1, -.03); add('B', A.jars(2), -.13, .03);
+  add('C', A.cypress(.13, 4), -.19, -.07); add('C', A.cypress(.1, 5), .19, -.06); add('C', A.fence(.12), -.06, -.035); sheepAt('C', -.17, .035, 5); add('C', A.haystack(), .08, -.02);
+  add('D', A.cypress(.12, 6), .18, -.06); add('D', A.cypress(.09, 7), -.2, -.065); add('D', A.jars(3), .13, .03); add('D', A.fence(.1), -.13, -.03);
+  add('E', A.haystack(), -.15, -.04); add('E', A.jars(4), .16, .03); add('E', A.fence(.1), .12, -.02);
+  if (P === 8) {   // Gn 13: o vale do Jordão verde e a cidade de Sodoma ao fundo
+    add('B', A.river(.36, .05), .02, -.085); add('C', A.river(.36, .05), 0, -.1); add('C', A.cityline(.3, .1, 3), .06, -.128, { s: .9 }); add('A', A.cityline(.26, .09, 8), .03, -.128, { s: .8 });
+    add('B', A.bigTent(.1, .07, '#b8452f', 3), .08, -.06); add('A', A.bigTent(.09, .065, '#4c7a54', 5), -.15, -.055); add('E', A.cityline(.28, .09, 11), .02, -.125, { s: .75 }); add('D', A.river(.34, .05), .0, -.095);
+  }
+  if (P === 9) {   // Gn 14: acampamento, estandartes dos reis (sem armas) e a mesa de Melquisedeque
+    add('A', A.banner('#c23b2e', 1), -.12, -.07); add('A', A.banner('#3b6fb0', 2), .14, -.07); add('B', A.banner('#7a3b9a', 3), -.14, -.07); add('B', A.banner('#2e8a5a', 4), .15, -.07);
+    add('B', A.bigTent(.1, .07, '#b8452f', 6), .02, -.06); add('B', A.campfire(), -.05, .06); add('C', A.bigTent(.1, .07, '#3b6fb0', 7), .1, -.065); add('A', A.bigTent(.09, .065, '#d6982e', 8), .02, -.055);
+    add('D', A.tableBread(), -.1, .045); add('D', A.banner('#e6c15a', 5), .15, -.07); add('E', A.bigTent(.09, .065, '#6a6a7a', 9), -.02, -.06); add('C', A.cityline(.26, .09, 4), -.02, -.128, { s: .8 });
+  }
+  if (P === 10) {  // Gn 15: acampamento de noite, fogueira, tocha da aliança
+    add('A', A.bigTent(.1, .07, '#5a4a8a', 2), .02, -.06); add('A', A.campfire(), -.08, .06); add('B', A.bigTent(.11, .075, '#b8452f', 4), .05, -.06); add('B', A.campfire(), -.1, .065);
+    add('C', A.bigTent(.09, .065, '#4c7a54', 6), .12, -.065); add('D', A.campfire(), .1, .06); add('D', A.bigTent(.09, .065, '#d6982e', 8), -.12, -.06); add('C', A.river(.34, .05), -.02, -.1);
+  }
+}
 // stars hanging on threads (B)
 const stars = [], R0 = mulberry(31);
 for (let i = 0; i < 18; i++) {
