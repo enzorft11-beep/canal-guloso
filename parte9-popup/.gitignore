@@ -5,3 +5,5 @@ out/*.lock
 *.wav
 out/*.log
 stills/
+out/*.mp4
+out/*.wav
