@@ -32,13 +32,11 @@ export const TITLE_IN = [1.6, .5, .5, .5, .5, .5, .5, .5, .5, .5, .5, .5, .5, .5
 export function cues(starts = T0, durs = DURS) {
   const out = [];
   FALAS.forEach((f, i) => {
-    let parts = f.split(/(?<=[.:?])\s+/).filter(Boolean);
-    const total = durs[i] - .15;
-    const fit = ps => { const n = ps.reduce((a, p) => a + p.length, 0); return ps.map(p => p.length / n * total); };
-    let d = fit(parts);
-    while (parts.length > 1 && Math.min(...d) < 1.8) { const k = d.indexOf(Math.min(...d)); const j = k === parts.length - 1 ? k - 1 : (k === 0 ? 1 : (d[k - 1] < d[k + 1] ? k - 1 : k + 1)); const a = Math.min(j, k); parts.splice(a, 2, parts[a] + ' ' + parts[a + 1]); d = fit(parts); }
-    let t = starts[i] + .05;
-    parts.forEach((p, k) => { out.push({ t0: +t.toFixed(3), t1: +(t + d[k]).toFixed(3), text: p }); t += d[k]; });
+    if (KIND[i]) return;
+    const sents = f.split(/(?<=[.:?!])\s+/).filter(Boolean), chunks = [];
+    for (const s of sents) { const w = s.split(' '), n = Math.ceil(w.length / 6), per = Math.ceil(w.length / n); for (let k = 0; k < w.length; k += per) chunks.push(w.slice(k, k + per).join(' ')); }
+    const total = durs[i] - .2, tot = chunks.reduce((a, p) => a + p.length + 6, 0); let t = starts[i] + .08;
+    chunks.forEach(p => { const d = (p.length + 6) / tot * total; out.push({ t0: +t.toFixed(3), t1: +(t + d).toFixed(3), text: p }); t += d; });
   });
   return out;
 }

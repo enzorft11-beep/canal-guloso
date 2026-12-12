@@ -49,16 +49,28 @@ export function titles(x, t, i) {
   lastTexts = [{ id: 'title' + i, text: T.txt, x0: bx0, y0: by0, x1: bx1, y1: by1 }];
   return lastTexts;
 }
+const KWS = new Set(['deus','senhor','agar','sarai','sara','abrão','abraão','ismael','isaque','anjos','anjo','sodoma','ló','fogo','enxofre','sal','estátua','fumaça','filho','bebê','estrelas','justos','nome','riu','rir','ri','espera','prometeu','promessa','fonte','deserto','olhe','trás','olhado','ver','vê','ouve','mãe','pai','nações','tenda','cidade','destruir','vida','pela','mão','fugiu','grávida','serva','desprezar','maltratar']);
+const stripP = w => w.toLowerCase().replace(/[.,:;?!…"“”]/g, '');
 export function subtitles(x, t) {
   lastTexts = lastTexts || [];
   for (const c of CUES) {
     if (t < c.t0 - .02 || t > c.t1 + .15) continue; if (KINDS[sceneAt(c.t0 + .01)]) continue;
     const a = Math.min(seg(t, c.t0, c.t0 + .1), 1 - seg(t, c.t1, c.t1 + .12)); if (a <= 0) continue;
-    x.save(); x.globalAlpha = a; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
-    const big = c.t0 < T0[1];   // hook (scene 0): big subtitle to grab attention
-    x.font = big ? '86px "Lilita One"' : '600 47px Fredoka'; const lines = wrap(x, c.text, big ? 920 : 900), lh = big ? 98 : 58; let y = (big ? 1250 : 1318) - (lines.length - 1) * lh * .5;
-    x.shadowColor = 'rgba(20,10,5,.5)'; x.shadowBlur = 14; x.shadowOffsetY = 4;
-    for (const l of lines) { x.lineWidth = big ? 20 : 13; x.strokeStyle = INK; x.strokeText(l, 540, y); x.shadowBlur = 0; x.fillStyle = big ? '#ffe27a' : '#fff3d3'; x.fillText(l, 540, y); y += lh; }
+    x.save(); x.globalAlpha = a; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
+    const big = c.t0 < T0[1], fs = big ? 78 : 68; x.font = fs + 'px "Lilita One"';
+    const words = c.text.split(' '), lines = []; let cur = [];
+    for (const w of words) { const tt = [...cur, w].join(' '); if (x.measureText(tt).width > 940 && cur.length) { lines.push(cur); cur = [w]; } else cur.push(w); } if (cur.length) lines.push(cur);
+    let hi = new Set(); words.forEach((w, k) => { const s = stripP(w); if (KWS.has(s) || /\d/.test(s)) hi.add(k); });
+    if (!hi.size) { let bi = 0; words.forEach((w, k) => { if (stripP(w).length > stripP(words[bi]).length) bi = k; }); hi.add(bi); }
+    const lh = fs * 1.16; let y = (big ? 1250 : 1330) - (lines.length - 1) * lh * .5, wi = 0;
+    x.shadowColor = 'rgba(20,10,5,.55)'; x.shadowBlur = 16; x.shadowOffsetY = 5;
+    for (const ln of lines) {
+      const sp = x.measureText(' ').width, tw = ln.reduce((s, w) => s + x.measureText(w).width, 0) + sp * (ln.length - 1); let px = 540 - tw / 2;
+      for (const w of ln) { const ww = x.measureText(w).width; x.lineWidth = 22; x.strokeStyle = INK; x.strokeText(w, px, y); px += ww + sp; }
+      x.shadowBlur = 0; px = 540 - tw / 2;
+      for (const w of ln) { const ww = x.measureText(w).width; x.fillStyle = hi.has(wi) ? '#ffe27a' : '#fff6e0'; x.fillText(w, px, y); px += ww + sp; wi++; }
+      y += lh;
+    }
     x.restore();
   }
 }

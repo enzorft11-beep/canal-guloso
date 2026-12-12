@@ -9,6 +9,9 @@ import * as A from './art.js';
 import { DUR, T0, DURS, ODURS, OT0, KIND, OV, sceneAt, MAP, OFF } from './story.js';
 const PART = 12;
 import * as HUD from './hud.js';
+import * as N from './ns_art.js';
+import { NSD } from './scenes.js';
+import { X0, CP, LKN } from './ns_cfg.js';
 
 const qs = new URLSearchParams(location.search);
 const W = innerWidth, H = innerHeight, SC = W / 1080;
@@ -71,8 +74,9 @@ const stage = new THREE.Group(); scene.add(stage);
 const ST = { A: 0, B: .4, C: .8, D: 1.2, E: 1.6 }, STK = Object.keys(ST);
 { const cover = new THREE.Mesh(new THREE.BoxGeometry(2.1, .006, .34), new THREE.MeshStandardMaterial({ color: '#7a2f2a', roughness: .85 })); cover.position.set(.8, -.0075, 0); cover.receiveShadow = cover.castShadow = true; scene.add(cover);
   const blk = new THREE.Mesh(new THREE.BoxGeometry(2.0, .0035, .31), new THREE.MeshStandardMaterial({ color: '#efe6d2', roughness: .9 })); blk.position.set(.8, -.0028, 0); blk.receiveShadow = true; scene.add(blk); }
+const PAGES = [];
 const PK = { A: 'dusk', B: 'dusk', C: 'day', D: 'sunset', E: 'bone' };
-STK.forEach((k, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(A.PAGE_W, A.PAGE_D), new THREE.MeshStandardMaterial({ map: texOf(A.pageTex(i, PK[k])), roughness: .9 })); m.rotation.x = -Math.PI / 2; m.position.set(ST[k], .0002, 0); m.receiveShadow = true; scene.add(m); });
+STK.forEach((k, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(A.PAGE_W, A.PAGE_D), new THREE.MeshStandardMaterial({ map: texOf(A.pageTex(i, PK[k])), roughness: .9 })); m.rotation.x = -Math.PI / 2; m.position.set(ST[k], .0002, 0); m.receiveShadow = true; scene.add(m); PAGES.push(m); });
 // page-colour swaps on each page are done by crossfading two page tops; pages keep a fixed hue family (one family per spread)
 
 // ---------- set pieces ----------
@@ -171,15 +175,15 @@ function animalItem(kind, ph, mirror) {
   let c = kind === 'sheep' ? A.drawSheep(ph) : A.drawDonkey(ph); if (mirror) { const d = cv(c.width, c.height), y = d.getContext('2d'); y.translate(c.width, 0); y.scale(-1, 1); y.drawImage(c, 0, 0); c = d; }
   const o = finishCut(c, 12), it = { c: o, w: c.width / A.PXM, h: c.height / A.PXM, ax: .5, ay: (kind === 'sheep' ? 44 : 48) / c.height }; const d = cutMesh(it).userData; animCache.set(key, d); return d;
 }
-function Actor(id) { const g = new THREE.Group(), holder = new THREE.Group(); g.add(holder); stage.add(g); ACT[id] = { g, holder, cur: null, d: null, kind: id.replace(/crian\d?/, 'crian').replace(/sheep\d?/, 'sheep') }; }
-['abrao', 'sarai', 'agar', 'lo', 'servo', 'servo2', 'cana', 'cana2', 'crian', 'crian2', 'sheep', 'sheep2', 'sheep3', 'donkey'].forEach(Actor);
+function Actor(id) { const g = new THREE.Group(), holder = new THREE.Group(); g.add(holder); stage.add(g); ACT[id] = { g, holder, cur: null, d: null, kind: A.CAST[id] ? id : id.replace(/\d+$/, '') }; }
+['abrao', 'abrao75', 'abrao99', 'sarai', 'sara90', 'agar', 'ismael', 'angel', 'angel2', 'angel3', 'lowife', 'lofilha', 'lofilha2', 'sal', 'servo3', 'servo4', 'mulher', 'mulher2', 'homem', 'homem2', 'pastor', 'lo', 'servo', 'servo2', 'cana', 'cana2', 'crian', 'crian2', 'sheep', 'sheep2', 'sheep3', 'donkey'].forEach(Actor);
 const q = (v, s) => Math.round(v / s) * s;
 function setActor(id, st) {
   const a = ACT[id]; if (!st || st.vis === false) { a.g.visible = false; return; } a.g.visible = true;
   const mirror = (st.face || 1) < 0 && (st.view || 'side') === 'side';
   const ph = q(((st.ph || 0) % 1 + 1) % 1, 1 / 8) % 1; let d;
   if (a.kind === 'sheep' || a.kind === 'donkey') d = animalItem(a.kind, ph, mirror);
-  else d = figItem(a.kind, { view: st.view || 'side', w: st.w ? 1 : 0, ph: st.w ? ph : 0, arm: [q(st.arm?.[0] ?? .15, .1), q(st.arm?.[1] ?? -.15, .1)], eyes: st.eyes || 'open', mouth: st.mouth || 'closed', staff: st.staff ? 1 : 0, staffUp: q(st.staffUp || 0, 20), lean: q(st.lean || 0, 6) }, mirror);
+  else d = figItem(a.kind, { view: st.view || 'side', w: st.w ? 1 : 0, ph: st.w ? ph : 0, arm: [q(st.arm?.[0] ?? .15, .1), q(st.arm?.[1] ?? -.15, .1)], eyes: st.eyes || 'open', mouth: st.mouth || 'closed', staff: st.staff ? 1 : 0, staffUp: q(st.staffUp || 0, 20), lean: q(st.lean || 0, 6), belly: st.belly ? 1 : 0 }, mirror);
   if (a.d !== d) {
     if (a.cur) a.holder.remove(a.cur);
     const m = new THREE.Group(), f = new THREE.Mesh(d.front.geometry, d.front.material), b = new THREE.Mesh(d.back.geometry, d.back.material);
@@ -189,6 +193,58 @@ function setActor(id, st) {
   a.g.position.set(st.x, .0006 + bob + (st.y || 0), st.z); a.holder.rotation.z = (st.rot || 0) + (st.w ? .03 * Math.sin(ph * TAU) : 0);
   a.holder.scale.set(st.sx || 1, st.sy || 1, 1);
 }
+// ---------- cenários novos (v2): cada cena monta o próprio palco, sem reaproveitar páginas de outras partes ----------
+const NSG = new Map(), STRIDE_N = .045;
+const mkItem = (f, a) => { const fn = N[f] ?? A[f]; if (!fn) throw new Error('prop? ' + f); return fn(...(a || [])); };
+function buildNS(ni) {
+  const d = NSD[ni], g = new THREE.Group(); stage.add(g); const ps = [];
+  if (d.ground) { const t = texOf(N.groundCanvas(...d.ground)); const gw = d.gw ?? .4, gm = new THREE.Mesh(new THREE.PlaneGeometry(gw, .30), new THREE.MeshStandardMaterial({ map: t, roughness: .95 })); gm.rotation.x = -Math.PI / 2; gm.position.set(X0 + (d.gx || 0), .0004, 0); gm.receiveShadow = true; g.add(gm); }
+  for (const s of d.P) {
+    const [f, a, x, z, o = {}] = s; const item = mkItem(f, a), m = cutMesh(item, { s: o.s ?? 1, backCol: o.backCol }), piv = new THREE.Group(); piv.add(m); g.add(piv);
+    const p = { piv, o, x: X0 + x, z, y: o.y ?? 0, h: item.h * (o.s ?? 1), ph: Math.random() * 6, delay: o.at != null ? 0 : clamp((z + .15) / .3, 0, 1) * .5 + (o.d ?? 0), idx: ps.length };
+    piv.position.set(p.x, p.y, z); ps.push(p);
+  }
+  const e = { g, ps }; NSG.set(ni, e); return e;
+}
+function updNS(e, ts, tg, wl) {
+  for (const p of e.ps) {
+    const o = p.o; let vis = true, sc = 1, r = 1;
+    if (o.at != null) { const u = back(seg(ts, o.at, o.at + .55), 1.8); sc = u; if (o.out != null) sc *= 1 - ss(seg(ts, o.out, o.out + .35)); vis = sc > .01; r = 1; }
+    else { r = back(seg(ts, p.delay, p.delay + .75), 1.7); if (o.out != null) { const k = ss(seg(ts, o.out, o.out + .4)); r *= 1 - k; sc = 1 - k * .0; vis = r > .01 || ts < p.delay; } }
+    let x = p.x, y = p.y, z = p.z, rz = 0, sx = 1, sy = 1;
+    if (o.mv) { const [x1, z1, t0, t1] = o.mv, u = clamp((ts - t0) / (t1 - t0)); x = lerp(p.x, X0 + x1, u); z = lerp(p.z, z1, u); }
+    if (o.flame) { sy = 1 + .1 * Math.sin(tg * 11 + p.ph) + .05 * Math.sin(tg * 17 + p.ph * 2); sx = 1 - .05 * Math.sin(tg * 13 + p.ph); }
+    if (o.breathe) { sy *= 1 + o.breathe * Math.sin(tg * 5.5 + p.ph); sx *= 1 - o.breathe * .6 * Math.sin(tg * 5.5 + p.ph); }
+    if (o.swing) rz = o.swing * Math.sin(tg * 1.6 + p.ph);
+    if (o.bob) y += o.bob * Math.sin(tg * 2 + p.ph);
+    if (o.fall) { const [dx, dy, per, off = 0] = o.fall, u = (((ts + off) / per) % 1 + 1) % 1; x += dx * u; y += dy * u; sc *= Math.sin(u * Math.PI) ** .5; vis = vis && sc > .02; }
+    if (o.drift) { const [dx, dy, per, off = 0] = o.drift, u = (((ts + off) / per) % 1 + 1) % 1; x += dx * u + .002 * Math.sin(tg * 2 + p.ph); y += dy * u; sc *= Math.sin(u * Math.PI); vis = vis && sc > .02; }
+    if (o.topple) { const [t0, t1, ang] = o.topple; rz += ang * ss(seg(ts, t0, t1)); y -= .02 * ss(seg(ts, t0 + (t1 - t0) * .6, t1)); }
+    if (o.rise) { const [t0, t1, dy] = o.rise; y += dy * ss(seg(ts, t0, t1)); }
+    if (o.grow) { const [t0, t1, k] = o.grow; sc *= lerp(1, k, ss(seg(ts, t0, t1))); }
+    if (o.shake) { x += o.shake * Math.sin(tg * 40 + p.ph); }
+    p.piv.visible = vis; if (!vis) continue;
+    p.piv.position.set(x, y + (r < .98 && o.at == null ? .0004 + p.idx * .00002 : 0), z);
+    if (o.flat) { p.piv.position.y = y + .0009; p.piv.rotation.x = -Math.PI / 2; p.piv.rotation.z = 0; p.piv.scale.setScalar(Math.max(.001, r)); continue; }
+    p.piv.rotation.x = o.at != null ? 0 : (Math.PI / 2) * (1 - r) + ((o.sway || 0) * Math.sin(tg * 1.4 + p.ph)) * r;
+    p.piv.rotation.z = rz; p.piv.scale.set(sc * sx * (o.flipx ? -1 : 1), sc * sy, sc);
+  }
+}
+function nsActors(d, ts, tg) {
+  const blk = {}, br = 1 + .006 * Math.sin(tg * 2.2);
+  for (const id in d.act) {
+    const a = d.act[id]; if (a.at != null && ts < a.at) continue; if (a.out != null && ts > a.out + .3) continue;
+    let x = a.x, w = 0, ph = a.ph || 0, z = a.z ?? .08, extra = {};
+    if (a.mv) { const [x1, t0, t1, z1] = a.mv, u = clamp((ts - t0) / (t1 - t0)); x = lerp(a.x, x1, u); if (z1 != null) z = lerp(z, z1, u); w = u > 0 && u < 1 ? 1 : 0; ph = x / STRIDE_N + (a.pho || 0); }
+    if (a.f) extra = a.f(ts, tg) || {};
+    const t0 = a.at ?? .15 + (a.d ?? 0), pop = back(seg(ts, t0, t0 + .5), 1.5), fade = a.out != null ? 1 - ss(seg(ts, a.out, a.out + .3)) : 1;
+    const s = { view: 'side', face: 1, eyes: 'open', mouth: 'closed', arm: [.15, -.15], ...a, x: X0 + x, z, w, ph, vis: true, ...extra };
+    s.sy = (extra.sy ?? a.sy ?? br) * Math.max(.001, pop * fade); s.sx = (extra.sx ?? a.sx ?? 1) * Math.max(.001, pop * fade);
+    delete s.f; delete s.mv; blk[id] = s;
+  }
+  return blk;
+}
+// @@END_CORE
 // ---------- lights ----------
 const key = new THREE.SpotLight('#fff0dc', 1, 0, .6, .6, 2); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.00006; key.shadow.normalBias = .0004; key.shadow.radius = 4; key.shadow.camera.near = .05; key.shadow.camera.far = 4;
 scene.add(key, key.target);
@@ -285,8 +341,11 @@ const TEXTS_ = []; window.TEXTS = () => HUD.getTexts();
 function render(tReal) {
   const ni = qs.get('scene') != null ? +qs.get('scene') : sceneAt(tReal), i = MAP[ni], capa = qs.get('capa');
   const lt = (tReal - T0[ni]) * ODURS[i] / DURS[ni] + (OFF[ni] || 0), t = OT0[i] + lt;   // the borrowed spread plays at its own time
+  const nsd = capa ? null : NSD[ni]; const ts = tReal - T0[ni];
+  for (const pg of PAGES) pg.visible = !nsd;
+  if (nsd) { let e = NSG.get(ni); if (!e) e = buildNS(ni); for (const [k, v] of NSG) v.g.visible = k === ni; updNS(e, ts, tReal); } else for (const v of NSG.values()) v.g.visible = false;
   // pop-ups and pull-tab skies
-  for (const p of pieces) {
+  for (const p of pieces) { if (nsd) { p.piv.visible = false; continue; }
     let vis = 1;
     if (p.show) { vis = 0; for (const [a, b, d = 0] of p.show) { const e = d ? ss(seg(t, a, a + d)) : +(t >= a); const x = d ? 1 : 1; if (t >= a && t < b) vis = Math.max(vis, e); } }
     let r = capa ? 1 : NEARPOP(p, t); if (p.st === 'A') r = capa ? 1 : 1;
@@ -296,33 +355,34 @@ function render(tReal) {
     p.piv.visible = !p.show || vis > .001;
     if (p.show && vis > .999 && r > .99) p.piv.position.y = p.y;
   }
-  for (const s of stars) { const r = capa ? 0 : (back(seg(t, UP.B + .5 + s.i * .03, UP.B + 1.4 + s.i * .03), 1.6)); s.piv.scale.setScalar(Math.max(.001, r)); s.piv.visible = r > .001; s.piv.rotation.z = .06 * Math.sin(t * 1.1 + s.i) * r; const lit = ss(seg(t, s.t0, s.t0 + .5)); s.fr.emissiveIntensity = (.2 + 2.6 * lit) * (i === 3 || i === 4 ? 1 : .6) * (.85 + .15 * Math.sin(t * 3 + s.i * 2)); }
-  twink.visible = (i === 3 || i === 4) && !capa; twink.material.size = .0045 * (.7 + .3 * Math.sin(t * 5)); twink.material.opacity = ss(seg(lt, .5, 5)) * (i === 3 ? 1 : .5);
+  for (const s of stars) { if (nsd) { s.piv.visible = false; continue; } const r = capa ? 0 : (back(seg(t, UP.B + .5 + s.i * .03, UP.B + 1.4 + s.i * .03), 1.6)); s.piv.scale.setScalar(Math.max(.001, r)); s.piv.visible = r > .001; s.piv.rotation.z = .06 * Math.sin(t * 1.1 + s.i) * r; const lit = ss(seg(t, s.t0, s.t0 + .5)); s.fr.emissiveIntensity = (.2 + 2.6 * lit) * (i === 3 || i === 4 ? 1 : .6) * (.85 + .15 * Math.sin(t * 3 + s.i * 2)); }
+  twink.visible = nsd ? !!nsd.stars : (i === 3 || i === 4) && !capa; twink.position.x = nsd ? X0 - ST.B : 0; twink.material.size = .0045 * (.7 + .3 * Math.sin(t * 5)); twink.material.opacity = ss(seg(lt, .5, 5)) * (i === 3 ? 1 : .5);
   // sun on a stick sweeps three days in scene 6
-  sunP.visible = i === 6; if (i === 6) { const u = (lt / 3.71 * 3) % 1; sunP.position.set(lerp(.69, .91, u) + 0, .078 + .05 * Math.sin(u * Math.PI), -.128); sunP.rotation.z = lerp(.3, -.3, u); sunP.position.y -= .0; }
+  sunP.visible = !nsd && i === 6; if (i === 6) { const u = (lt / 3.71 * 3) % 1; sunP.position.set(lerp(.69, .91, u) + 0, .078 + .05 * Math.sin(u * Math.PI), -.128); sunP.rotation.z = lerp(.3, -.3, u); sunP.position.y -= .0; }
   // actors
   const blkA = capa ? { abrao: { x: .02, z: .1, view: 'back', arm: [.22, .2], staff: 1 }, sarai: { x: -.03, z: .105, view: 'back', arm: [.15, .15] } } : blocking(i, lt, t);
-  const blk = blkA; if (!capa) { delete blk.crian; delete blk.crian2;  }
-  const ov = capa ? null : OV[ni], HID = new Set(ov?.hide || []);
+  const blk = nsd ? nsActors(nsd, ts, tReal) : blkA; if (!capa && !nsd) { delete blk.crian; delete blk.crian2;  }
+  const ov = capa || nsd ? null : OV[ni], HID = new Set(ov?.hide || []);
   if (ov) { const ax = blk.abrao ? blk.abrao.x : .5; for (const id in (ov.add || {})) { const o = ov.add[id]; blk[id] = { z: .08, view: 'side', face: 1, eyes: 'open', arm: [.2, .2], ...o, x: ax + (o.dx || 0) }; } if (ov.abrao && blk.abrao) Object.assign(blk.abrao, ov.abrao); if (ov.sarai && blk.sarai) Object.assign(blk.sarai, ov.sarai); }
   for (const id in ACT) setActor(id, HID.has(id) ? undefined : blk[id]);
-  stones.forEach((m, k) => { const u = i === 9 ? back(seg(lt, .5 + k * .75, 1.0 + k * .75), 1.8) : 0; m.visible = u > .01; m.scale.setScalar(Math.max(.01, u)); m.position.set(.748 + (k % 2 ? .002 : -.002), .0006 + k * .0062 + (1 - Math.min(1, u)) * .01, .08); m.rotation.z = (k - 1.5) * .06; });
+  stones.forEach((m, k) => { if (nsd) { m.visible = false; return; } const u = i === 9 ? back(seg(lt, .5 + k * .75, 1.0 + k * .75), 1.8) : 0; m.visible = u > .01; m.scale.setScalar(Math.max(.01, u)); m.position.set(.748 + (k % 2 ? .002 : -.002), .0006 + k * .0062 + (1 - Math.min(1, u)) * .01, .08); m.rotation.z = (k - 1.5) * .06; });
   // ember at the Betel altar
-  ember.intensity = i === 10 ? .0012 * (.8 + .2 * Math.sin(t * 9)) : 0; ember.position.set(ST.D, .045, .03);
+  ember.intensity = nsd ? (nsd.fire ? .0014 * nsd.fire[2] * (.82 + .12 * Math.sin(tReal * 9) + .06 * Math.sin(tReal * 23)) : 0) : i === 10 ? .0012 * (.8 + .2 * Math.sin(t * 9)) : 0; if (nsd && nsd.fire) { ember.position.set(X0 + nsd.fire[0] - ST.B * 0, .045, nsd.fire[1]); ember.color.set(nsd.fire[3] || '#ffb25a'); } else { ember.position.set(ST.D, .045, .03); ember.color.set('#ffb25a'); }
   // look
-  const Lk = LK[capa ? 5 : i]; let [env, hc, hi, kc, ki, ex, bgi, sat, vg] = Lk;
+  const Lk = nsd ? (typeof nsd.look === 'string' ? LKN[nsd.look] : nsd.look) : LK[capa ? 5 : i]; let [env, hc, hi, kc, ki, ex, bgi, sat, vg] = Lk;
   if (i === 6) { const u = (lt / 3.71 * 3) % 1; env = .4 + .3 * Math.sin(u * Math.PI); }
   if (i === 11) { sat = lerp(1.0, .78, lt / 3.71); env *= lerp(1, .85, lt / 3.71); }
   let godv = 0; if (i === 0) godv = .6; if (i === 8) godv = ss(seg(lt, .5, 1.6)) * (.85); if (i === 14) godv = lerp(.2, .6, ss(lt / 3.5));
   if (ov && ov.god != null) godv = ov.god;
+  if (nsd) { godv = 0; if (nsd.god) { const [, g0, g1 = g0, a = 0, b = 1] = nsd.god; godv = lerp(g0, g1, ss(seg(ts, a, b))); } }
   if (capa) godv = 0;
   scene.environmentIntensity = env; scene.backgroundIntensity = bgi; renderer.toneMappingExposure = ex;
   hemi.color.set(hc); hemi.intensity = hi * 1.0;
   post.vig.uniforms.amt.value = vg; post.vig.uniforms.sat.value = sat; post.vig.uniforms.warm.value = .12; post.vig.uniforms.contrast.value = .12;
   // camera
-  const kv = CAMF[capa ? 5 : i](capa ? 3 : Math.min(lt, ODURS[i]));
+  let kv; if (nsd) { const [pn, c0, c1, dl = .08, yo = 0] = nsd.cam, Pp = CP[pn], u = ss(clamp(ts / DURS[ni])), cx = X0 + lerp(c0, c1, u), pz = Pp[1] * (1 - dl * u); kv = [cx, Pp[0] + yo, pz, cx, Pp[2] + yo * .5, Pp[3], Pp[4], Pp[5], Pp[6], Pp[7]]; } else kv = CAMF[capa ? 5 : i](capa ? 3 : Math.min(lt, ODURS[i]));
   let cp = [kv[0], kv[1], kv[2]], ctg = [kv[3], kv[4], kv[5]];
-  if (REL.has(i) && !capa) { const lx = blk.abrao.x; cp[0] += lx; ctg[0] += lx; }
+  if (REL.has(i) && !capa && !nsd) { const lx = blk.abrao.x; cp[0] += lx; ctg[0] += lx; }
   if (capa) { cp = [-.06, .052, .13]; ctg = [.34, .03, -.01]; kv[6] = 38; kv[7] = 4; kv[8] = 1.6; kv[9] = 1.2; }
   cam.position.set(...cp); cam.lookAt(...ctg); cam.fov = kv[6]; cam.updateProjectionMatrix();
   if (qs.get('shift') !== '0') cam.setViewOffset(W, H, 0, Math.round(150 * SC), W, H); else cam.clearViewOffset();
@@ -330,12 +390,12 @@ function render(tReal) {
   post.dof.aper = kv[7] * (qs.get('dof') === '0' ? 0 : 1); post.dof.focus = dist * kv[8];
   // key light follows the viewed area (a macro "lamp" over the spread), shadows stay tight
   const ks = kv[9]; key.position.set(ctg[0] - .17 * ks - .0, .3 * ks + ctg[1], ctg[2] + .22 * ks); key.target.position.set(...ctg); key.color.set(kc);
-  key.intensity = ki * ks * ks * .55; key.angle = .6; key.shadow.camera.far = 4;
+  key.intensity = ki * ks * ks * .55 * (nsd && nsd.pulse ? 1 + nsd.pulse[0] * Math.max(0, Math.sin(tReal * nsd.pulse[1])) : 1); key.angle = .6; key.shadow.camera.far = 4;
   if (i === 6) { const u = (lt / 3.71 * 3) % 1, a = lerp(-1.1, 1.1, u); key.position.set(ctg[0] + Math.sin(a) * .5, .2 + .35 * Math.cos(a * .8), ctg[2] + .25); key.color.set(u < .15 || u > .85 ? '#ffb27a' : '#fff4dc'); key.intensity = ki * 1.0; key.target.position.set(ctg[0], 0, ctg[2]); }
   // desk lamp follows the camera focus along the spread
   lamp.position.x = ctg[0] - .42; tea.visible = true;
   // god light
-  const gx = ov && ov.god != null ? (blk.abrao ? blk.abrao.x : .5) + (ov.gdx || 0) : (i === 8 ? .78 : (i === 0 || i === 14 ? .04 : 0));
+  const gx = nsd ? (X0 + (nsd.god ? nsd.god[0] : 0)) : ov && ov.god != null ? (blk.abrao ? blk.abrao.x : .5) + (ov.gdx || 0) : (i === 8 ? .78 : (i === 0 || i === 14 ? .04 : 0));
   god.intensity = godv * .45; god.position.set(gx + .02, .24, .13); god.target.position.set(gx, .03, .07);
   rays.forEach(r => { r.piv.visible = godv > .01; const spread = (r.i - 3) * .014; r.piv.position.set(gx + spread * .9, .0, .035 + .004 * r.i); r.piv.rotation.z = -spread * 2.4 * .5; r.piv.scale.set(1 + .2 * Math.sin(t * .8 + r.i), 1 + .08 * Math.sin(t * .5 + r.i * 2), 1); r.m.userData.front.material.opacity = godv * (.16 + .1 * Math.sin(t * 1.3 + r.i * 1.7)); r.m.userData.front.material.color.setRGB(1.3, 1.1, .55); r.piv.rotation.x = 0; });
   // dust

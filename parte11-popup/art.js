@@ -17,6 +17,24 @@ export const CAST = {
   cana:  { H: 508, skin: '#c08a60', shade: '#9a6a46', robe: '#d4472b', robe2: '#a8331e', mantle: '#f1e4c4', trim: '#2b2b2b', hair: '#1f1713', curly: true, band: '#2b2b2b', sash: '#2b2b2b' },
   cana2: { H: 496, skin: '#b07a52', shade: '#8c5c3b', robe: '#2f7b8a', robe2: '#23606c', mantle: '#f1e4c4', trim: '#d9a43a', hair: '#241812', curly: true, band: '#d9a43a', sash: '#d9a43a' },
   agar:  { H: 480, skin: '#8f5a38', shade: '#704428', robe: '#2f7b8a', robe2: '#23606c', mantle: '#d9a43a', trim: '#f2dd9a', hair: '#1f1410', veil: '#d9a43a', sash: '#d9a43a' },
+  abrao75: { H: 520, skin: '#b5774b', shade: '#93593a', robe: '#d9a65a', robe2: '#b9863f', mantle: '#33488f', trim: '#e7b43a', hair: '#4a3a30', beard: true, band: '#e7b43a', sash: '#8d5a2b' },
+  abrao99: { H: 500, skin: '#b5774b', shade: '#93593a', robe: '#d9a65a', robe2: '#b9863f', mantle: '#33488f', trim: '#e7b43a', hair: '#f6f2ea', beard: true, band: '#e7b43a', sash: '#8d5a2b' },
+  sara90: { H: 470, skin: '#c28a62', shade: '#966040', robe: '#8a3f6e', robe2: '#6d2f56', mantle: '#2a9d8f', trim: '#f0c95a', hair: '#e9e6e0', veil: '#d9d0c0', sash: '#f0c95a' },
+  ismael: { H: 400, skin: '#a0663f', shade: '#7e4c2e', robe: '#c9863a', robe2: '#a56a28', mantle: '#d8cdb0', trim: '#f2dd9a', hair: '#1f1410', child: true, sash: '#8a4a2a' },
+  angel: { H: 530, skin: '#c08a60', shade: '#9a6a46', robe: '#fffdf6', robe2: '#e6dfcf', mantle: '#fffdf6', trim: '#f4efe0', hair: '#2d1c14', beardShort: true, sash: '#d9a43a' },
+  angel2: { H: 530, skin: '#b07a52', shade: '#8c5c3b', robe: '#fffdf6', robe2: '#e6dfcf', mantle: '#fffdf6', trim: '#f4efe0', hair: '#4a3020', beardShort: true, sash: '#d9a43a' },
+  angel3: { H: 530, skin: '#c8956a', shade: '#a2704a', robe: '#fffdf6', robe2: '#e6dfcf', mantle: '#fffdf6', trim: '#f4efe0', hair: '#1f1713', curly: true, beardShort: true, sash: '#d9a43a' },
+  lowife: { H: 486, skin: '#bb7f55', shade: '#966040', robe: '#c2603a', robe2: '#a04a2a', mantle: '#e0b84a', trim: '#f6e2a0', hair: '#2b1d1a', veil: '#e0b84a', sash: '#6a3a2a' },
+  lofilha: { H: 440, skin: '#c08a60', shade: '#9a6a46', robe: '#4f8a6a', robe2: '#3e6f54', mantle: '#f1e4c4', trim: '#f2dd9a', hair: '#2b1d1a', veil: '#f1e4c4', sash: '#f2dd9a' },
+  lofilha2: { H: 430, skin: '#b87b50', shade: '#935c3c', robe: '#b3513a', robe2: '#8e3f2c', mantle: '#f1e4c4', trim: '#f2dd9a', hair: '#2b1d1a', veil: '#d8a05a', sash: '#f2dd9a' },
+  sal: { H: 486, skin: '#f4f6f4', shade: '#cdd6da', robe: '#f8f9f7', robe2: '#dde3e6', mantle: '#eef2f1', trim: '#ffffff', hair: '#f4f6f4', veil: '#eef2f1', sash: '#e4e9ec' },
+  servo3: { H: 480, skin: '#9d6338', shade: '#7c4a2a', robe: '#b0714a', robe2: '#8e5a3a', mantle: '#d8cdb0', trim: '#c9b88a', hair: '#2a1b14', cloth: '#d9cba6', sash: '#5a4630' },
+  servo4: { H: 470, skin: '#b87b50', shade: '#935c3c', robe: '#5a7a5a', robe2: '#486248', mantle: '#d8cdb0', trim: '#e4d9b4', hair: '#35241a', cloth: '#e6dcc2', sash: '#4a3a28' },
+  mulher: { H: 470, skin: '#bb7f55', shade: '#966040', robe: '#d6563c', robe2: '#a8402a', mantle: '#f0c95a', trim: '#fff1c0', hair: '#2b1d1a', veil: '#f0c95a', sash: '#fff1c0' },
+  mulher2: { H: 465, skin: '#c08a60', shade: '#9a6a46', robe: '#4a8a9a', robe2: '#386f7e', mantle: '#f1e4c4', trim: '#f2dd9a', hair: '#2b1d1a', veil: '#e0d0b0', sash: '#d9a43a' },
+  homem: { H: 495, skin: '#a9693f', shade: '#86502f', robe: '#7a5a8a', robe2: '#604470', mantle: '#d8cdb0', trim: '#c9b88a', hair: '#2a1b14', beardShort: true, band: '#d9a43a', sash: '#5a4630' },
+  homem2: { H: 490, skin: '#c0835a', shade: '#9b6543', robe: '#b08a4a', robe2: '#8e6e38', mantle: '#8a3a2e', trim: '#e4d9b4', hair: '#35241a', beardShort: true, sash: '#4a3a28' },
+  pastor: { H: 480, skin: '#a9693f', shade: '#86502f', robe: '#8a7a5a', robe2: '#6e6048', mantle: '#c9b88a', trim: '#e4d9b4', hair: '#2a1b14', cloth: '#e6dcc2', sash: '#5a4a30' },
   crian: { H: 300, skin: '#bb7f55', shade: '#966040', robe: '#e0b84a', robe2: '#c39a30', mantle: '#d6563c', trim: '#fff', hair: '#2b1d1a', child: true, sash: '#d6563c' },
 };
 
@@ -106,6 +124,7 @@ export function drawFigure(name, pose) {
     bp(); sh(x, s.robe, 8);
     x.save(); bp(); x.clip(); x.fillStyle = s.robe2; x.beginPath(); x.rect(-120, shY, 62, 600); x.fill(); x.restore();
     bp(); x.lineWidth = 8; x.strokeStyle = INK; x.stroke();
+    if (pose.belly) { x.beginPath(); x.ellipse(66, shY + 118, 52, 64, -.12, 0, TAU); sh(x, s.robe, 8); }
     // sash
     x.beginPath(); x.moveTo(-52, shY + 118); x.quadraticCurveTo(0, shY + 134, 56, shY + 112); x.lineWidth = 17; x.strokeStyle = INK; x.stroke(); x.lineWidth = 9; x.strokeStyle = s.sash; x.stroke();
     // mantle diagonal
@@ -148,6 +167,7 @@ export function drawFigure(name, pose) {
     limb(x, lx, ay, hLx, hLy, 38, s.robe2); hand(x, hLx, hLy, s);
     const bp = () => pathPoly(x, body); bp(); sh(x, s.robe, 8);
     x.save(); bp(); x.clip(); x.fillStyle = s.robe2; x.globalAlpha = .55; x.beginPath(); x.moveTo(-10, shY); x.lineTo(40, shY); x.lineTo(150, 100); x.lineTo(70, 100); x.fill(); x.restore(); bp(); x.lineWidth = 8; x.strokeStyle = INK; x.stroke();
+    if (pose.belly && !back) { x.beginPath(); x.ellipse(0, shY + 138, 78, 74, 0, 0, TAU); sh(x, s.robe, 8); }
     // mantle across
     const mp = back ? [[-sh2 - 2, shY - 4], [sh2 + 2, shY - 4], [sh2 + 10, shY + 110], [0, shY + 130], [-sh2 - 10, shY + 110]] : [[-sh2 + 4, shY - 6], [-20, shY - 14], [sh2 + 6, shY + 130], [26, shY + 170]];
     const mpf = () => pathPoly(x, mp); mpf(); sh(x, s.mantle, 7); stripes(x, mpf, s.trim, back ? 0 : .6, 26, 5); mpf(); x.lineWidth = 7; x.strokeStyle = INK; x.stroke();
@@ -248,6 +268,9 @@ const SKIES = {
   gold:    { g: ['#f6b94a', '#ffd56e', '#fff0b0'], hill: ['#a8bf5a', '#7da44d', '#5e8c45'], sun: ['#fffbe0', .5, .3], rays: true },
   sunset:  { g: ['#5b3a7e', '#e0566a', '#ffb25a'], hill: ['#8d3f6d', '#6a3263', '#4a2856'], sun: ['#ffd45e', .5, .56] },
   bone:    { g: ['#efe2c6', '#f4ead2', '#fbf4e2'], hill: ['#cdb48a', '#b99c74', '#a28660'], sun: ['#ffffff', .72, .26], pale: true },
+  purple:  { g: ['#140a2a', '#3a1450', '#a03a52'], hill: ['#3a2048', '#2a1a3a', '#1c1228'], stars: 24, moon: false },
+  fire:    { g: ['#2a0a14', '#8a2a22', '#ff9040'], hill: ['#4a1a2a', '#331424', '#220e1a'], stars: 0 },
+  smokey:  { g: ['#6a6270', '#b8a8a0', '#f0d0a0'], hill: ['#a08a80', '#8a766e', '#6e5e58'], sun: ['#ffd8a0', .3, .5] },
   grey:    { g: ['#3d4a68', '#8a7f90', '#d9b07f'], hill: ['#6e5f6a', '#574a58', '#40364a'], sun: ['#f2c58a', .22, .6], },
 };
 export function backdrop(kind, seed = 1) {
