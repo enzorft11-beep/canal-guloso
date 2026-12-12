@@ -1,0 +1,11 @@
+out/video.mp4
+out/mix.wav
+out/.*
+out/*.lock
+*.wav
+out/*.log
+stills/
+out/*.mp4
+out/*.wav
+out/*.mp4
+out/*.wav
