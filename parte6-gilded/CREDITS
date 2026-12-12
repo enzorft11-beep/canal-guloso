@@ -1,0 +1,11 @@
+Abrão — Da Criação à Cruz, Parte 6 (Gilded Illumination)
+
+Picture: drawn entirely in code (Canvas 2D). Gold-leaf engine, pigment recipe and light-on-gold pass adapted from the
+Lemo-Opuscar library, style "Gilded Illumination" (lib.js, glint pass in film.js), MIT License
+(Lemo-Opuscar by Lemomo/LemoLab, https://github.com/lemomo-ai/lemo-opuscar), modified. Painting, characters, shots and story: original for this film.
+No image generator, no stock images.
+Score: original, composed separately for this film (../musica-estilos/gilded/mix.wav, code in mix_gilded.py). No samples, no third-party music. No sound effects.
+Fonts (SIL Open Font License 1.1, Google Fonts, in fonts/):
+  Uncial Antiqua (Astigmatic), IM Fell English (Igino Marini), Grenze Gotisch (Renata Polastri, Omnibus-Type)
+Bible text: narration in the channel's own words, based on Genesis 12:1-10 and Hebrews 11:8 (no copyrighted translation quoted).
+Voice: not included yet (the Felix narration will be added when recorded).

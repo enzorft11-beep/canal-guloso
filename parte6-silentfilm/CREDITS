@@ -1,0 +1,12 @@
+Abrão — Da Criação à Cruz, Parte 6 (80 s, cinema mudo dos anos 1920)
+
+Picture: drawn entirely in code (Canvas 2D + WebGL2 passes). Engine pieces adapted from the Lemo-Opuscar library's
+"1920s Silent Film" style (ink.js, redraw.js, film.js with an added period-tint uniform, cards.js, figure.js, heads.js),
+MIT License (Lemo-Opuscar by Lemomo/LemoLab, https://github.com/lemomo-ai/lemo-opuscar), modified.
+Characters (Abrão, Sarai, Ló, servants, Canaanites), landscapes, picture house with pianist, plates and cards: original for this film.
+Score: original silent-film piano accompaniment, synthesized in numpy (music/mix_silentfilm.py, delivered as music/mix.wav). No samples,
+no third-party melodies. No sound effects.
+Fonts (SIL Open Font License 1.1, Google Fonts): Old Standard TT (Alexey Kryukov), Playfair Display SC (Claus Eggers Sørensen).
+Bible text: intertitles in the channel's own words, based on Genesis 12:1-10 and Hebrews 11:8 (no copyrighted translation quoted).
+Voice: not included yet (the Felix narration will be added when recorded; scene times are fixed for it).
+No image-generation AI was used.

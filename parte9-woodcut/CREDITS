@@ -1,0 +1,7 @@
+Abrão — Da Criação à Cruz, Parte 9 (Xilogravura / Woodcut Print)
+
+Imagem: desenhada inteiramente em código (Canvas 2D + compositor WebGL2 de impressão). Motor de xilogravura (engine/: faca, hachura, impressão) adaptado do estilo "Woodcut Print" da biblioteca Lemo-Opuscar (MIT License, Lemomo/LemoLab, https://github.com/lemomo-ai/lemo-opuscar), modificado (halo corrigido, figuras, cenas, câmera). Personagens, cenários, enquadramentos e história: originais deste filme. Nenhuma IA geradora de imagem.
+Trilha: original, sintetizada em código (musica-estilos/woodcut9/mix_woodcut9.py), sem samples nem música de terceiros. Sem efeitos sonoros.
+Fontes (SIL Open Font License 1.1, Google Fonts): IM Fell English, IM Fell English SC (Igino Marini).
+Texto bíblico: narração/legendas em paráfrase própria do canal, a partir de Gênesis 14:1-24; nenhuma tradução protegida é citada.
+Voz: ainda não incluída (a narração do Felix entra depois; as legendas e os tempos já batem).

@@ -1,0 +1,11 @@
+Abrão — Da Criação à Cruz, Parte 6 (80s cel anime)
+
+Picture: drawn entirely in code (Canvas 2D + WebGL CRT pass). Engine pieces adapted from the
+Lemo-Opuscar library's 80s Cel Anime style (cel.js, post.js, head80.js), MIT License (Lemo-Opuscar by Lemomo/LemoLab, https://github.com/lemomo-ai/lemo-opuscar), modified.
+Characters, backgrounds and story: original for this film.
+Score: original, synthesized in numpy (mix.py). No samples, no third-party music. No sound effects.
+Fonts (SIL Open Font License 1.1, Google Fonts):
+  Barlow Semi Condensed — Jeremy Tribby
+  Kanit — Cadson Demak
+Bible text: narration in the channel's own words, based on Genesis 12:1-10 and Hebrews 11:8 (no copyrighted translation quoted).
+Voice: not included yet (the Felix narration from Speechma will be added when recorded).
