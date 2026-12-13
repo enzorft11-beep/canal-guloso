@@ -1,87 +1,127 @@
 1
-00:00:00,050 --> 00:00:01,869
+00:00:00,080 --> 00:00:01,852
 100 anos de idade.
 
 2
-00:00:01,869 --> 00:00:04,900
-E o choro de um bebê na tenda.
+00:00:01,852 --> 00:00:03,182
+E o choro de
 
 3
-00:00:05,050 --> 00:00:08,416
-Abraão tinha 75 anos quando Deus prometeu:
+00:00:03,182 --> 00:00:04,880
+um bebê na tenda.
 
 4
-00:00:08,416 --> 00:00:10,900
-farei de você uma grande nação.
+00:00:05,080 --> 00:00:06,756
+Abraão tinha 75 anos
 
 5
-00:00:11,050 --> 00:00:14,900
-Ele deixou a sua terra e partiu.
+00:00:06,756 --> 00:00:08,496
+quando Deus prometeu:
 
 6
-00:00:15,050 --> 00:00:17,833
-Deus mandou ele contar as estrelas.
+00:00:08,496 --> 00:00:10,880
+farei de você uma grande nação.
 
 7
-00:00:17,833 --> 00:00:19,900
-Assim seria a sua família.
+00:00:11,080 --> 00:00:13,024
+Ele deixou a sua
 
 8
-00:00:20,050 --> 00:00:24,900
-Mas os anos passavam, e Sara não tinha filhos.
+00:00:13,024 --> 00:00:14,880
+terra e partiu.
 
 9
-00:00:25,050 --> 00:00:29,900
-Até Sara riu quando ouviu que seria mãe aos 90.
+00:00:15,080 --> 00:00:17,776
+Deus mandou ele contar as estrelas.
 
 10
-00:00:30,050 --> 00:00:34,900
-Então, no tempo que Deus tinha marcado, Sara ficou grávida.
+00:00:17,776 --> 00:00:19,880
+Assim seria a sua família.
 
 11
-00:00:35,050 --> 00:00:38,900
-E deu à luz um filho a Abraão, já velho.
+00:00:20,080 --> 00:00:22,522
+Mas os anos passavam, e
 
 12
-00:00:39,050 --> 00:00:43,900
-Abraão deu ao menino o nome que Deus tinha dito: Isaque.
+00:00:22,522 --> 00:00:24,880
+Sara não tinha filhos.
 
 13
-00:00:44,050 --> 00:00:47,900
-Isaque quer dizer: ele ri.
+00:00:25,080 --> 00:00:27,646
+Até Sara riu quando ouviu
 
 14
-00:00:48,050 --> 00:00:51,900
-Abraão tinha 100 anos quando o filho nasceu.
+00:00:27,646 --> 00:00:29,880
+que seria mãe aos 90.
 
 15
-00:00:52,050 --> 00:00:55,760
-Sara disse: Deus me deu motivo de riso.
+00:00:30,080 --> 00:00:32,137
+Então, no tempo que Deus
 
 16
-00:00:55,760 --> 00:00:58,900
-Todos que ouvirem vão rir comigo.
+00:00:32,137 --> 00:00:34,880
+tinha marcado, Sara ficou grávida.
 
 17
-00:00:59,050 --> 00:01:03,900
-Quem diria a Abraão que Sara ainda iria amamentar um filho?
+00:00:35,080 --> 00:00:36,570
+E deu à luz um
 
 18
-00:01:04,050 --> 00:01:05,869
-25 anos de espera.
+00:00:36,570 --> 00:00:38,880
+filho a Abraão, já velho.
 
 19
-00:01:05,869 --> 00:01:08,900
-E Deus cumpriu o que prometeu.
+00:00:39,080 --> 00:00:40,947
+Abraão deu ao menino o
 
 20
-00:01:09,050 --> 00:01:12,900
-Mas Deus ainda ia provar Abraão.
+00:00:40,947 --> 00:00:43,013
+nome que Deus tinha dito:
 
 21
-00:01:13,050 --> 00:01:15,920
-Valeu a pena esperar 25 anos?
+00:00:43,013 --> 00:00:43,880
+Isaque.
 
 22
-00:01:15,920 --> 00:01:17,900
-Sim ou não? Comenta.
+00:00:44,080 --> 00:00:46,545
+Isaque quer dizer:
+
+23
+00:00:46,545 --> 00:00:47,880
+ele ri.
+
+24
+00:00:48,080 --> 00:00:49,945
+Abraão tinha 100 anos
+
+25
+00:00:49,945 --> 00:00:51,880
+quando o filho nasceu.
+
+26
+00:00:52,080 --> 00:00:53,379
+Sara disse:
+
+27
+00:00:53,379 --> 00:00:55,900
+Deus me deu motivo de riso.
+
+28
+00:00:55,900 --> 00:00:58,880
+Todos que ouvirem vão rir comigo.
+
+29
+00:00:59,080 --> 00:01:01,411
+Quem diria a Abraão que Sara
+
+30
+00:01:01,411 --> 00:01:03,880
+ainda iria amamentar um filho?
+
+31
+00:01:04,080 --> 00:01:06,000
+25 anos de espera.
+
+32
+00:01:06,000 --> 00:01:08,880
+E Deus cumpriu o que prometeu.
