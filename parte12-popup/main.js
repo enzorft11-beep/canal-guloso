@@ -187,6 +187,7 @@ function setActor(id, st) {
   if (a.d !== d) {
     if (a.cur) a.holder.remove(a.cur);
     const m = new THREE.Group(), f = new THREE.Mesh(d.front.geometry, d.front.material), b = new THREE.Mesh(d.back.geometry, d.back.material);
+    if (a.kind === 'sal') { f.material = d.front.material.clone(); f.material.emissive = new THREE.Color('#ffffff'); f.material.emissiveMap = d.tex; f.material.emissiveIntensity = 1.25; f.material.envMapIntensity = 0; }
     f.castShadow = true; f.customDepthMaterial = d.front.customDepthMaterial; f.receiveShadow = b.receiveShadow = true; m.add(f, b); a.holder.add(m); a.cur = m; a.d = d;
   }
   const bob = st.w ? Math.abs(Math.sin(ph * TAU)) * .0014 : 0;
@@ -393,7 +394,7 @@ function render(tReal) {
   key.intensity = ki * ks * ks * .55 * (nsd && nsd.pulse ? 1 + nsd.pulse[0] * Math.max(0, Math.sin(tReal * nsd.pulse[1])) : 1); key.angle = .6; key.shadow.camera.far = 4;
   if (i === 6) { const u = (lt / 3.71 * 3) % 1, a = lerp(-1.1, 1.1, u); key.position.set(ctg[0] + Math.sin(a) * .5, .2 + .35 * Math.cos(a * .8), ctg[2] + .25); key.color.set(u < .15 || u > .85 ? '#ffb27a' : '#fff4dc'); key.intensity = ki * 1.0; key.target.position.set(ctg[0], 0, ctg[2]); }
   // desk lamp follows the camera focus along the spread
-  lamp.position.x = ctg[0] - .42; tea.visible = true;
+  lamp.position.x = ctg[0] - .42; tea.visible = !nsd;
   // god light
   const gx = nsd ? (X0 + (nsd.god ? nsd.god[0] : 0)) : ov && ov.god != null ? (blk.abrao ? blk.abrao.x : .5) + (ov.gdx || 0) : (i === 8 ? .78 : (i === 0 || i === 14 ? .04 : 0));
   god.intensity = godv * .45; god.position.set(gx + .02, .24, .13); god.target.position.set(gx, .03, .07);

@@ -3,7 +3,7 @@ import { tufts } from './ns_cfg.js';
 const BD = (k, s = 1) => ['backdrop', [k, s], 0, -.14];
 const TI = (c, s = 1) => ['tentInterior', [.27, .2, c], 0, -.07];
 const sandCamp = (extra = []) => [BD('day', 3), ['hillStrip', ['#d8b878', 4, .06, 16], 0, -.115], ['dune', [.4, .05, '#e9c88e', 2], 0, -.095], ...tufts(5, -.16, .16, .125, '#b8a050', 3), ...extra];
-const mainCamp = [['tentMain', [.11, .085], .0, -.05], ['bigTent', [.07, .05, '#4c7a54', 5], -.13, -.075], ['bigTent', [.07, .05, '#d6982e', 8], .14, -.08], ['tent', [.06, .04, '#5a4a8a'], -.21, -.09], ['rug', [.08, .045], .0, .02, { flat: true }]];
+const mainCamp = [['tentMain', [.11, .085], .0, -.05], ['bigTent', [.07, .05, '#4c7a54', 5], -.085, -.09], ['bigTent', [.07, .05, '#d6982e', 8], .085, -.09], ['tent', [.055, .04, '#5a4a8a'], -.15, -.105], ['tent', [.055, .04, '#2e6a7a'], .16, -.105], ['rug', [.08, .045], .0, .02, { flat: true }]];
 const spring = (k = 1) => [BD('morning', 5), ['hillStrip', ['#d8a164', 6, .06, 14], 0, -.115], ['dune', [.4, .06, '#ecc88a', 3], 0, -.1], ['dune', [.3, .04, '#e3b97a', 5], .08, -.075], ['spring', [.1, .04], .03, .0, {}], ['palmTall', [], -.1, -.04, { d: .5, sway: .03 }], ['palmTall', [], .12, -.05, { d: .8, sway: .03 }], ['palm', [.11, 4], -.16, -.07, { sway: .03 }], ['rockBig', [3, '#bfae94'], .08, -.03, { s: .5 }], ...tufts(4, -.14, .16, .12, '#8aa84a', 20)];
 export const NSD = {
   0: { ground: ['#a8682e', 1, 'rgba(60,30,10,.16)'], look: 'lamp', cam: ['room', -.02, .02],
@@ -18,10 +18,10 @@ export const NSD = {
     act: { sarai: { x: -.025, z: .085, face: 1, eyes: 'down', arm: [.55, .45], mouth: 'open' }, abrao: { x: .04, z: .075, face: -1, eyes: 'open', arm: [.15, -.1], d: .3 }, agar: { x: .13, z: -.015, face: -1, eyes: 'down', arm: [.7, -.1], d: .6 } },
     P2: [] },
   3: { ground: ['#e0b878', 4, 'rgba(150,100,40,.18)'], look: 'day', cam: ['close', .0, -.01, .12],
-    P: [...sandCamp(), ['tentMain', [.11, .085], .05, -.06], ['bigTent', [.07, .05, '#4c7a54', 5], -.13, -.07], ['jars', [2], .1, .06], ['basket', [], -.1, .1]],
+    P: [...sandCamp(), ['tentMain', [.11, .085], .05, -.06], ['bigTent', [.07, .05, '#4c7a54', 5], -.085, -.09], ['jars', [2], .1, .06], ['basket', [], -.1, .1]],
     act: { agar: { x: -.005, z: .115, view: 'front', eyes: 'up', arm: [.45, .45], belly: 1 }, sarai: { x: .055, z: .015, face: -1, eyes: 'down', arm: [1.3, 1.2], rot: .08, sy: .98, d: .35 } } },
   4: { ground: ['#e6c488', 5, 'rgba(150,100,40,.18)'], look: 'day', cam: ['wide', -.04, .05],
-    P: [BD('morning', 7), ['hillStrip', ['#d8a164', 6, .06, 14], 0, -.115], ['dune', [.5, .07, '#ecc88a', 3], .05, -.09], ['dune', [.4, .05, '#e3b97a', 5], -.05, -.06], ['tentMain', [.11, .085], -.1, -.05], ['rug', [.08, .045], -.1, .02, { flat: true }], ['jars', [2], -.17, .06], ['dustPuff', [1], .0, .09, { drift: [.05, .02, 1.2, 2] }], ['dustPuff', [1.2], .04, .1, { drift: [.06, .025, 1.4, 2.5] }], ['dustPuff', [.9], .09, .095, { drift: [.06, .02, 1.1, 3] }], ['dryBush', [2], .1, .02], ['dryBush', [3], .15, .0], ['rockBig', [4, '#bfae94'], .16, -.04, { s: .6 }]],
+    P: [BD('morning', 7), ['hillStrip', ['#d8a164', 6, .06, 14], 0, -.115], ['dune', [.5, .07, '#ecc88a', 3], .05, -.09], ['dune', [.4, .05, '#e3b97a', 5], -.05, -.06], ['bigTent', [.07, .05, '#4c7a54', 5], -.085, -.09], ['bigTent', [.07, .05, '#d6982e', 8], .09, -.095], ['tentMain', [.11, .085], -.1, -.05], ['rug', [.08, .045], -.1, .02, { flat: true }], ['jars', [2], -.17, .06], ['dustPuff', [1], .0, .09, { drift: [.05, .02, 1.2, 2] }], ['dustPuff', [1.2], .04, .1, { drift: [.06, .025, 1.4, 2.5] }], ['dustPuff', [.9], .09, .095, { drift: [.06, .02, 1.1, 3] }], ['dryBush', [2], .1, .02], ['dryBush', [3], .15, .0], ['rockBig', [4, '#bfae94'], .16, -.04, { s: .6 }]],
     act: { sarai: { x: -.07, z: .09, face: 1, eyes: 'open', arm: [1.55, -.1], mouth: 'open' }, agar: { x: -.045, z: .095, face: 1, belly: 1, eyes: 'open', arm: [.2, -.25], mv: [.17, 2.4, 4.8], at: 1.2 } } },
   5: { ground: ['#e2b878', 6, 'rgba(150,100,40,.2)'], look: 'turq', cam: ['wide', -.0, .02, .15],
     P: spring(), act: { agar: { x: -.02, z: .09, face: 1, belly: 1, eyes: 'down', arm: [.5, -.1], sy: .85, at: .3 }, angel: { x: .13, z: .08, face: -1, mv: [.07, .2, 3.3], arm: [.2, -.2], at: .1, pho: 1 } }, god: [.07, 0, .5, 2, 3.5] },
@@ -34,16 +34,16 @@ export const NSD = {
     act: { agar: { x: -.14, z: .085, face: 1, w: 1, mv: [-.055, .1, 2.4], arm: [.2, -.25], eyes: 'open' }, abrao: { x: .03, z: .085, face: -1, eyes: 'open', arm: [1.0, -.1], mouth: 'smile', d: .3 } },
     extra: ['baby'] },
   9: { ground: ['#6a5a50', 7, 'rgba(0,0,0,.18)'], look: 'night', stars: true, cam: ['wide', -.01, .01],
-    P: [BD('night', 8), ['hillStrip', ['#2f3d86', 9, .06, 16], 0, -.115], ['tentMain', [.12, .09], .0, -.05], ['bigTent', [.07, .05, '#5a4a8a', 2], -.14, -.075], ['bigTent', [.07, .05, '#4c7a54', 4], .15, -.08], ['campfire', [], -.1, .08, { flame: true }], ['rug', [.08, .045], .0, .03, { flat: true }], ['woodpile', [], .12, .1]],
+    P: [BD('night', 8), ['hillStrip', ['#2f3d86', 9, .06, 16], 0, -.115], ['tentMain', [.12, .09], .0, -.05], ['bigTent', [.07, .05, '#5a4a8a', 2], -.085, -.09], ['bigTent', [.07, .05, '#4c7a54', 4], .085, -.09], ['campfire', [], -.1, .08, { flame: true }], ['rug', [.08, .045], .0, .03, { flat: true }], ['woodpile', [], .12, .1]],
     fire: [-.1, .08, .6], act: { abrao99: { x: -.03, z: .09, view: 'front', eyes: 'up', arm: [.3, .2], staff: 1 }, ismael: { x: .07, z: .1, face: 1, eyes: 'closed', rot: -1.45, y: .004, arm: [.1, .1], at: .3 } }, god: [-.03, .3, .95, .5, 2] },
   10: { ground: ['#4a3a50', 8, 'rgba(0,0,0,.2)'], look: 'night', stars: true, cam: ['mid', -.01, .01],
     P: [BD('night', 10), ...Array.from({ length: 10 }, (_, k) => ['starCard', [k, k === 0], -.17 + k * .037, -.1, { y: .09 + (k % 3) * .035, at: .3 + k * .25 }]), ['scroll', [], .0, .05, { y: .0, s: .62 }], ['hillStrip', ['#2f3d86', 9, .06, 16], 0, -.115]],
     act: { abrao99: { x: -.075, z: .1, view: 'back', arm: [.2, .2], staff: 1 } }, god: [0, .2, .5, 1, 3] },
   11: { ground: ['#e0c08a', 9, 'rgba(150,100,40,.18)'], look: 'gold', cam: ['mid', .0, .0, .1, .01],
-    P: [BD('gold', 11), ['hillStrip', ['#d8b878', 4, .06, 16], 0, -.115], ['tentMain', [.12, .09], .0, -.05], ['bigTent', [.07, .05, '#4c7a54', 5], -.15, -.075], ['rug', [.1, .06], .0, .04, { flat: true }], ['jars', [3], -.1, .07], ['basket', [], .1, .08], ['textCard', ['Sarai', 60], .055, .1, { at: .2, out: 2.5, y: .035 }], ['textCard', ['Sara', 66], .055, .1, { at: 2.9, y: .035 }]],
+    P: [BD('gold', 11), ['hillStrip', ['#d8b878', 4, .06, 16], 0, -.115], ['tentMain', [.12, .09], .0, -.05], ['bigTent', [.07, .05, '#4c7a54', 5], -.085, -.09], ['rug', [.1, .06], .0, .04, { flat: true }], ['jars', [3], -.1, .07], ['basket', [], .1, .08], ['textCard', ['Sarai', 60], .055, .1, { at: .2, out: 2.5, y: .035 }], ['textCard', ['Sara', 66], .055, .1, { at: 2.9, y: .035 }]],
     act: { sara90: { x: 0, z: .08, view: 'front', eyes: 'open', arm: [.3, .3], mouth: 'smile' } } },
   12: { ground: ['#b8a070', 10, 'rgba(100,70,30,.2)'], look: 'gold', cam: ['mid', .0, .01, .1],
-    P: [BD('gold', 12), ['hillStrip', ['#d8b878', 4, .06, 16], 0, -.115], ['tentMain', [.11, .085], -.1, -.05], ['rockBig', [3, '#bfae94'], .12, -.04, { s: .6 }], ...tufts(5, -.12, .14, .12, '#b8a050', 9)],
+    P: [BD('gold', 12), ['hillStrip', ['#d8b878', 4, .06, 16], 0, -.115], ['bigTent', [.07, .05, '#4c7a54', 5], -.085, -.09], ['bigTent', [.07, .05, '#d6982e', 8], .09, -.095], ['tentMain', [.11, .085], -.1, -.05], ['rockBig', [3, '#bfae94'], .12, -.04, { s: .6 }], ...tufts(5, -.12, .14, .12, '#b8a050', 9)],
     act: { abrao99: { x: 0, z: .09, view: 'front', eyes: 'closed', rot: -1.4, y: .004, arm: [.3, .3], mouth: 'closed', f: (ts) => ts > 2.6 ? { view: 'side', face: 1, eyes: 'open', mouth: 'open', rot: -1.4 + .08 * Math.sin(ts * 9) } : {} } }, god: [0, .9, .9] },
   13: { look: 'night', cam: ['mid', 0, 0], P: [], act: {} },
   14: { look: 'night', cam: ['mid', 0, 0], P: [], act: {} },

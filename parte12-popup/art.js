@@ -172,6 +172,7 @@ export function drawFigure(name, pose) {
     const mp = back ? [[-sh2 - 2, shY - 4], [sh2 + 2, shY - 4], [sh2 + 10, shY + 110], [0, shY + 130], [-sh2 - 10, shY + 110]] : [[-sh2 + 4, shY - 6], [-20, shY - 14], [sh2 + 6, shY + 130], [26, shY + 170]];
     const mpf = () => pathPoly(x, mp); mpf(); sh(x, s.mantle, 7); stripes(x, mpf, s.trim, back ? 0 : .6, 26, 5); mpf(); x.lineWidth = 7; x.strokeStyle = INK; x.stroke();
     if (!back) { x.beginPath(); x.moveTo(-sh2 + 6, shY + 150); x.quadraticCurveTo(0, shY + 172, sh2 - 6, shY + 150); x.lineWidth = 18; x.strokeStyle = INK; x.stroke(); x.lineWidth = 9; x.strokeStyle = s.sash; x.stroke(); }
+    if (pose.belly && !back) { x.beginPath(); x.ellipse(0, shY + 150, 92, 84, 0, 0, TAU); sh(x, s.robe, 8); x.beginPath(); x.arc(0, shY + 150, 60, .25 * Math.PI, .75 * Math.PI); x.lineWidth = 6; x.strokeStyle = 'rgba(40,10,30,.55)'; x.stroke(); }
     // head
     const hcx = (pose.tilt || 0);
     if (s.veil && back) { const vp = [[-hr - 14, hy + 20], [-hr - 6, hy - 50], [0, hy - hr - 24], [hr + 6, hy - 50], [hr + 14, hy + 20], [hr + 40, shY + 150], [0, shY + 170], [-hr - 40, shY + 150]]; pathPoly(x, vp); sh(x, s.veil, 8); }
