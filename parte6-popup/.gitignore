@@ -1,0 +1,5 @@
+out/video.mp4
+out/mix.wav
+out/.*
+out/*.lock
+*.wav

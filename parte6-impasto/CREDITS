@@ -1,0 +1,7 @@
+Parte 6 "Abrão" (Gênesis 12:1-10), estilo Impasto Oil Painting
+- Código do renderizador de pinceladas (engine/impasto.js, engine/plate.js) e a técnica: biblioteca Lemo-Opuscar, licença MIT (adaptado; cenas, personagens, câmeras, roteiro visual e título escritos para este filme).
+- Trilha: original, sintetizada em código (numpy) para esta parte, em /home/user/canal-guloso/musica-estilos/impasto/. Sem amostras de terceiros, sem efeitos sonoros, sem música de louvor existente.
+- Fontes (OFL 1.1, via Google Fonts): Cormorant Garamond e Cormorant SC (Christian Thalmann / Catharsis Fonts). Ver fonts/OFL.txt.
+- Texto: paráfrase própria de Gênesis 12:1-10 (sem citação de tradução protegida).
+- Imagem: toda pintada em código; nenhuma IA geradora de imagem.
+- Voz: ainda não incluída (a narração do Felix entra depois; os tempos já batem com a versão 2D).

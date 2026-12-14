@@ -1,0 +1,9 @@
+Abrão — Da Criação à Cruz, Parte 6 (Crayon Picture Book, 80 s)
+
+Imagem: desenhada inteiramente em código (Canvas 2D + WebGL2). Motor adaptado do estilo Crayon Picture Book da biblioteca
+Lemo-Opuscar (gl.js, crayon.js, rig.js, pal.js), licença MIT (Lemo-Opuscar, Lemomo/LemoLab, https://github.com/lemomo-ai/lemo-opuscar), modificado
+(tela vertical 1080x1920). Personagens, cenários, páginas, virada de página e roteiro de planos: originais deste filme. Sem IA geradora de imagem.
+Trilha: original, sintetizada em código (musica-estilos/crayon/mix.wav). Sem samples, sem música de terceiros. Sem efeitos sonoros.
+Fontes (SIL Open Font License 1.1, Google Fonts): Patrick Hand e Gaegu (Google Fonts; arquivos woff2 em fonts/, licenças OFL ao lado).
+Texto bíblico: paráfrase do canal, baseada em Gênesis 12:1-10 e Hebreus 11:8 (nenhuma tradução protegida é citada).
+Voz: ainda não incluída (a narração do Felix entra depois; os tempos são os da versão 2D).

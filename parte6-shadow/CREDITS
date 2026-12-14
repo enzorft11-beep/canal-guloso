@@ -1,0 +1,12 @@
+Abrão — Da Criação à Cruz, Parte 6 (Teatro de Sombras / Shadow Puppetry)
+
+Picture: drawn entirely in code (Canvas 2D hide-carving + WebGL2 lamp/cloth compositor). Engine pieces carve.js and gl.js adapted from the
+Lemo-Opuscar library, style "Shadow Puppetry" (MIT License, Lemo-Opuscar by Lemomo/LemoLab, https://github.com/lemomo-ai/lemo-opuscar), unmodified or lightly modified.
+Puppets (Abrão, Sarai, Ló, servants, Canaanites, donkey, sheep), scenery, plates, plaques, shots and story timeline: original for this film (figs.js, set.js, shots.js, hud.js, main.js).
+No generated images, no stock footage.
+Score: original, composed and synthesized for this film by the project's music pass (../musica-estilos/shadow/mix.wav, source mix_shadow.py). No samples from third parties. No sound effects (foley) by project decision.
+Fonts (SIL Open Font License 1.1, Google Fonts, self-hosted in fonts/):
+  Cormorant Garamond — Christian Thalmann (Catharsis Fonts)
+  Cinzel — Natanael Gama
+Bible text: story told in the channel's own words, based on Genesis 12:1-10 (and Hebrews 11:8); no copyrighted translation is quoted.
+Voice: not included yet (the Felix narration will be added later; scene timings are the same as the other versions of Part 6).

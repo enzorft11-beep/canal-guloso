@@ -1,0 +1,10 @@
+Abrão — Da Criação à Cruz, Parte 8 (80 s, gravura em cobre / Copperplate Engraving)
+
+Imagem: desenhada inteiramente em código (Canvas 2D). Motor de gravura (burin.js, plate.js, wash.js; pasta engine/) adaptado
+da biblioteca Lemo-Opuscar, estilo "engraving", MIT License (Lemomo/LemoLab, https://github.com/lemomo-ai/lemo-opuscar), modificado
+(aquarela com recorte "cut", folha de qualquer tamanho). Personagens, cenários, roteiro de planos e transições: originais deste filme.
+Nenhuma IA geradora de imagem.
+Trilha: original, sintetizada em código (cravo + quarteto de cordas, compositor separado; ver ../musica-estilos/engraving8/). Sem efeitos sonoros, sem amostras, sem música de terceiros.
+Fontes (SIL Open Font License 1.1, Google Fonts): Bodoni Moda (Owen Earl), Pinyon Script (Nicole Fally). Veja fonts/OFL.txt.
+Texto bíblico: paráfrase própria do canal, baseada em Gênesis 13:5-18 (com a abertura de Gn 14:12), sem citar tradução protegida.
+Voz: ainda não incluída (a narração do Felix entra depois; os tempos das 15 cenas já batem).

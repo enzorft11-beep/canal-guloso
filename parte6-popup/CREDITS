@@ -1,0 +1,11 @@
+Abrão — Da Criação à Cruz, Parte 6 (livro pop-up de papel, 80 s)
+
+Imagem: personagens, cenários, páginas, estrelas, sol e raios de luz são recortes de papel desenhados em código (Canvas 2D) e montados em 3D com three.js.
+Motor e técnica adaptados do estilo Paper Pop-up Book da biblioteca Lemo-Opuscar (MIT; Lemomo/LemoLab, https://github.com/lemomo-ai/lemo-opuscar),
+modificados (tela vertical 1080x1920, roteiro de planos, personagens e roteiro: originais deste filme). Sem IA geradora de imagem.
+Cena 3D (Poly Haven, CC0 / domínio público): HDRI "Lythwood Lounge"; textura "American Walnut Veneer"; modelos "Desk Lamp Arm 01" e "Tea Set 01" (https://polyhaven.com).
+Código: three.js (MIT), playwright (Apache-2.0), ffmpeg para a codificação.
+Trilha: original, sintetizada em código (musica-estilos/popup/mix.wav). Sem samples, sem música de terceiros. Sem efeitos sonoros.
+Fontes (SIL Open Font License 1.1, Google Fonts): Fredoka, Lilita One, IM Fell English (subconjuntos woff2 em fonts/, licença em fonts/OFL.md).
+Texto bíblico: paráfrase do canal, baseada em Gênesis 12:1-10 e Hebreus 11:8 (nenhuma tradução protegida é citada).
+Voz: ainda não incluída (a narração do Felix entra depois; os tempos são os da versão 2D).

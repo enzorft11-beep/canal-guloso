@@ -1,0 +1,34 @@
+[note] WebGL runs on software rendering (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftSh): 3D/CRT demos will be slow. macOS: LEMO_ANGLE=metal; Linux: needs GPU drivers. See core/README.md.
+w3 0/480  1s
+w2 0/480  2s
+w1 0/480  2s
+w0 0/480  2s
+w1 60/480  16s
+w0 60/480  21s
+w3 60/480  22s
+w2 60/480  23s
+w1 120/480  40s
+w0 120/480  41s
+w3 120/480  47s
+w2 120/480  48s
+w0 180/480  60s
+w1 180/480  63s
+w3 180/480  69s
+w2 180/480  70s
+w0 240/480  79s
+w3 240/480  87s
+w1 240/480  92s
+w2 240/480  97s
+w0 300/480  99s
+w3 300/480  108s
+w1 300/480  117s
+w0 360/480  122s
+w2 300/480  128s
+w1 360/480  139s
+w3 360/480  141s
+w0 420/480  148s
+w2 360/480  154s
+w1 420/480  160s
+w3 420/480  172s
+w2 420/480  175s
+done /home/user/canal-guloso/parte6-gilded/out/video.mp4 1920 frames 192s

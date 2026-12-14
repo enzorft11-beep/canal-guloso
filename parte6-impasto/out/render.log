@@ -1,0 +1,35 @@
+waiting for a render slot (max 1, free memory ≥ 30% while others render)…
+[note] WebGL runs on software rendering (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftSh): 3D/CRT demos will be slow. macOS: LEMO_ANGLE=metal; Linux: needs GPU drivers. See core/README.md.
+w3 0/480  13s
+w1 0/480  16s
+w0 0/480  16s
+w2 0/480  17s
+w3 60/480  182s
+w2 60/480  223s
+w1 60/480  239s
+w0 60/480  287s
+w3 120/480  396s
+w2 120/480  484s
+w1 120/480  495s
+w0 120/480  567s
+w3 180/480  626s
+w2 180/480  703s
+w1 180/480  713s
+w0 180/480  738s
+w2 240/480  854s
+w3 240/480  862s
+w0 240/480  863s
+w1 240/480  879s
+w0 300/480  996s
+w3 300/480  1004s
+w2 300/480  1024s
+w1 300/480  1025s
+w3 360/480  1107s
+w0 360/480  1141s
+w1 360/480  1148s
+w2 360/480  1175s
+w3 420/480  1224s
+w1 420/480  1264s
+w0 420/480  1288s
+w2 420/480  1332s
+done /home/user/canal-guloso/parte6-impasto/out/video.mp4 1920 frames 1431s

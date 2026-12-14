@@ -1,0 +1,36 @@
+# BRIEF COMUM — Parte 6 "Abrão" (Gênesis 12:1-10) em vários estilos Lemo-Opuscar
+
+Série bíblica em português "Da Criação à Cruz", Reels/Shorts vertical **1080x1920**, 80 s, 24 fps. Você faz **uma versão** no estilo que lhe foi atribuído. Outros 8 subagentes fazem os outros estilos AO MESMO TEMPO, então:
+- Trabalhe SÓ na sua pasta `/home/user/canal-guloso/parte6-<slug>/`. Não mexa em outras pastas (nem em `parte6-anime80/`, só leia). **NÃO faça git commit/push** (eu faço no final).
+- A biblioteca está em `/root/lemo-opuscar` (LIB). NÃO rode `setup.sh` de atualização do clone; já está pronto. Leia `$LIB/AGENTS.md`, `$LIB/DIRECTOR.md`, `$LIB/TECHNIQUE.md` e `$LIB/styles/<estilo>/STYLE.md`. O código-demo do estilo pode ser baixado com `sh /root/.claude/skills/synced/*/lemo-opuscar/scripts/setup.sh demo <slug-da-biblioteca>` (use `ls /root/.claude/skills/synced/*/lemo-opuscar/scripts` para achar) e serve só para ler as técnicas. Escreva SEU código, não renderize a demo.
+- A máquina tem só **4 núcleos**. Prévias: use `still.mjs` (poucos quadros, tamanho 540x960 para iterar; confira em 1080x1920 no fim). **Render final: SEMPRE com `RENDER_SLOTS=1 node core/render/video.mjs ... --workers 4`** (a fila serializa os renders dos 9 agentes; pode esperar na fila, é normal, rode em background e acompanhe). Não rode vários renders ao mesmo tempo no seu lado.
+- Contrato da página: `index.html` com `window.render(t)`, `DUR`, `READY`, `TEXTS` (veja o exemplo em `/home/user/canal-guloso/parte6-anime80/index.html` e `main.js`). Ferramentas: `node core/render/still.mjs <proj> t... --size 1080x1920 --out dir`, `video.mjs`, `readcheck.mjs` (rode em background, demora; todo título/legenda precisa de tempo de leitura), `.venv/bin/python core/render/sheet.py out.jpg imgs --cols N --w W` (folha de contato). ffmpeg é 6.x: use um `master.sh` próprio copiado de `/home/user/canal-guloso/parte6-anime80/master.sh` (loudnorm -14 LUFS, TP -1.5).
+
+## História e tempos (IGUAIS em todos os estilos, para a narração do Felix entrar depois)
+Reaproveite `/home/user/canal-guloso/parte6-anime80/story.js`: `DURS=[5.45,5.45,8.07,8.07,4.14,7.19,3.71,7.19,4.58,4.14,5.89,3.71,3.27,5.45,3.71]` (15 cenas, 80,0 s), `FALAS` (texto de cada cena, vira legenda), `TELAS` (título curto por cena), `cues()`. Copie e use (pode ajustar `TITLE_IN`). Cenas, por ordem: 0 Chamado à noite (luz, "sai da tua terra"); 1 Abrão e Sarai em Harã (sem filhos); 2 "deixa a casa do pai"/estrada; 3 promessa: nação, nome, bênção (estrelas); 4 "75 anos" (retrato, obedeceu); 5 partida com Sarai, Ló, servos; 6 caminho a Canaã; 7 Siquém, carvalho de Moré, cananeus já ali; 8 Deus aparece: "à tua descendência darei esta terra"; 9 altar (mãos empilhando pedras); 10 Betel, altar ao pôr do sol, invoca o Senhor; 11 segue ao sul; 12 **fome** (vale seco; um tempo de silêncio na música antes); 13 gancho "Parte 7: com fome, para onde iria?"; 14 volta à noite, "um homem sem filhos e uma promessa" (loop com a cena 0). Veja `/home/user/canal-guloso/parte6-anime80/TREATMENT.md` e `shots.js` para a lista de planos e a ideia (um lugar, várias horas, uma estrada).
+
+## Regras do projeto (inegociáveis)
+1. Deus NUNCA como personagem: só luz/raios. Sem Jesus. Sem violência.
+2. Personagens do Oriente Médio antigo, pele morena, roupas da época. Abrão: cabelo e barba brancos, manto, cajado. Sarai: véu. Ló: sobrinho. Povo: servos e cananeus.
+3. Fiel a Gn 12:1-10. Altar: NÃO colocar fogo grande (o texto não diz); só um pequeno brilho/luz suave, ou nada.
+4. **Sem efeitos sonoros (foley)**. Só trilha de música, original, sintetizada em código (numpy), ADEQUADA AO ESTILO (não copie a trilha synth dos anos 80; adapte `/home/user/canal-guloso/parte6-anime80/mix.py`: instrumentos, harmonia e ritmo coerentes com o estilo; mantenha 80,0 s, um silêncio de ~1 batida antes de "Houve fome" (cena 12), final que emenda no início). Mix a -14 LUFS, pico -1,5 dB.
+5. Legendas em português, y≈1330 (zona segura do Reels), legíveis, no look do estilo; cabeçalho pequeno "DA CRIAÇÃO À CRUZ · PARTE 6" no topo. Título curto por cena (TELAS) no estilo do período, tempo de leitura conferido com `readcheck.mjs`. Nada importante nos 250 px de baixo.
+6. Sem voz ainda (a narração do Felix entra depois; os tempos já batem). Sem crédito/sign-off LemoLab no filme. Nada de IA geradora de imagem: tudo feito em código.
+7. Capa `poster.jpg` 1080x1920: "ABRÃO / SEM SABER PARA ONDE IR. / GÊNESIS 12" no look do estilo.
+8. Fontes: só OFL/livres, baixadas via Google Fonts CSS API (github raw dá 403) para `fonts/`.
+9. Variedade e qualidade: não faça "slideshow". Cada cena com movimento de câmera/animação própria, os 15 planos com enquadramentos diferentes, luz coerente (noite azul → dourado → verde → seco na fome). Confira folhas de contato (pelo menos 2 rodadas de revisão visual e correção) ANTES do render final; confira também 1 quadro em 1080x1920 cheio de cada cena crítica.
+10. Se o estilo tem uma limitação que impede algo (ex.: cinema mudo não tem cor), adapte com honestidade e registre em TREATMENT.md em "desvios".
+
+## Entrega (na sua pasta)
+`parte6_<slug>.mp4` (vertical, 80 s, ~-14 LUFS, sem trecho preto indevido; confira com ffprobe/ebur128/blackdetect), `poster.jpg`, `subtitles_pt.srt`, `TREATMENT.md` (ideia, paleta, técnicas, desvios), `CREDITS` (código adaptado da Lemo-Opuscar MIT, trilha original, fontes OFL, paráfrase bíblica; voz ainda não incluída), código-fonte e `build.sh`. Crie `.gitignore` com `out/video.mp4`, `out/mix.wav`, `out/.*`, `out/*.lock`. Ao terminar, responda em português com resumo curto + desvios + caminhos. Não envie arquivos ao usuário (eu envio).
+
+## SKILLS OBRIGATÓRIAS (o usuário pediu: "use suas outras skills")
+Carregue com a ferramenta Skill ANTES de projetar e aplique de verdade (cite no TREATMENT.md o que cada uma mudou):
+- `anthropic-skills:lemo-opuscar` (biblioteca/estilos; você já tem o LIB pronto).
+- `anthropic-skills:biblia-fidelidade-e-direitos` (fidelidade Gn 12:1-10, como mostrar Deus só como luz, direitos).
+- `animacao-estudio:cor-e-luz` (color script por emoção: rode `color_script.py` nos seus quadros e corrija saltos), `animacao-estudio:linguagem-de-camera` (plano/ângulo/movimento por cena, regra dos 180°/30°), `animacao-estudio:fundamentos-animacao` (antecipação, arcos, peso, ação secundária), `animacao-estudio:design-de-personagem` (silhueta e paleta fixas de Abrão, Sarai, Ló), `animacao-estudio:historia-e-animatic`.
+- `anthropic-skills:animacao-2d-avancada` (animação limitada, ritmo: mudança visual a cada 1,5-2 s, 1º quadro forte).
+- `anthropic-skills:retencao-e-estrutura` e `anthropic-skills:embalagem-titulo-capa-gancho` (gancho nos 3 primeiros segundos, sem som; capa com frase de aplicação enorme).
+- `anthropic-skills:musica-e-som-seguro` (trilha própria, sem foley), `animacao-estudio:pos-producao-e-som` (mix, -14 LUFS).
+- `anthropic-skills:originalidade-e-risco-ia` (autoria visível; esta versão precisa ser claramente diferente das outras 8 em desenho e estrutura de planos, não só troca de filtro).
+- Por fim `animacao-estudio:revisao-de-animacao`: rode a ficha de notas (0-14) no seu vídeo final, corrija o que for prioridade 1-2 se der tempo, e inclua a nota e as prioridades restantes na sua resposta.

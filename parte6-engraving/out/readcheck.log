@@ -1,0 +1,18 @@
+[note] WebGL runs on software rendering (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftSh): 3D/CRT demos will be slow. macOS: LEMO_ANGLE=metal; Linux: needs GPU drivers. See core/README.md.
+OK  title0             at 1.90s   13 chars  need 2.37s  got 3.60s  "SAI DA TUA TERRA"
+OK  title1             at 6.00s   11 chars  need 2.23s  got 5.00s  "ABRÃO E SARAI"
+OK  title2             at 11.40s   27 chars  need 3.30s  got 7.60s  "DEIXA TUDO UMA TERRA QUE"
+OK  title3             at 19.50s   15 chars  need 2.50s  got 7.60s  "NAÇÃO NOME BÊNÇÃO"
+OK  title4             at 27.70s    6 chars  need 1.90s  got 3.50s  "75 ANOS"
+OK  title5             at 31.80s   14 chars  need 2.43s  got 6.60s  "SARAI, LÓ E TODOS"
+OK  title6             at 38.70s   10 chars  need 2.17s  got 3.40s  "RUMO A CANAÃ"
+OK  title7             at 42.60s   18 chars  need 2.70s  got 6.70s  "SIQUÉM JÁ HAVIA GENTE"
+OK  title8             at 49.80s   16 chars  need 2.57s  got 4.10s  "À TUA DESCENDÊNCIA"
+OK  title9             at 54.20s   15 chars  need 2.50s  got 3.80s  "TORRE NÃO. ALTAR."
+OK  title10            at 58.70s    5 chars  need 1.83s  got 5.20s  "BETEL"
+OK  title11            at 64.30s    9 chars  need 2.10s  got 3.30s  "RUMO AO SUL"
+OK  title12            at 68.10s    9 chars  need 2.10s  got 2.80s  "HOUVE FOME"
+OK  title13            at 71.40s   13 chars  need 2.37s  got 5.00s  "PARTE 7 EM BREVE"
+OK  title14            at 76.80s   11 chars  need 2.23s  got 3.22s  "UMA PROMESSA"
+--  head               at 0.00s  passing (pass: true), not timed  "DA CRIAÇÃO À CRUZ · PART"
+exit 0
